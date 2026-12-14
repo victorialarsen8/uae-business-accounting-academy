@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { AcademyProvider } from "@/components/academy/AcademyProvider";
+import { AppShell } from "@/components/shell/AppShell";
+import "./globals.css";
+
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+});
+
+export const metadata: Metadata = {
+  title: "UAE Business Accounting Academy",
+  description: "A practical academy in UAE accounting, VAT and corporate tax for owners and directors. Educational, not tax advice.",
+};
+
+const themeBoot = `
+try {
+  var raw = localStorage.getItem("uaa.v1");
+  var theme = "system";
+  if (raw) theme = JSON.parse(raw).theme || "system";
+  var dark = theme === "dark" || (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+  document.documentElement.style.colorScheme = dark ? "dark" : "light";
+} catch (e) {}
+`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${outfit.variable} ${display.variable} h-full`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
+      </head>
+      <body className="min-h-full antialiased">
+        <AcademyProvider>
+          <AppShell>{children}</AppShell>
+        </AcademyProvider>
+      </body>
+    </html>
+  );
+}

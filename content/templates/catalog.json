@@ -1,0 +1,23 @@
+[
+  {"id": "chart-of-accounts", "title": "Chart of accounts", "format": "xlsx", "blurb": "A short UAE-oriented chart for a trading or services company."},
+  {"id": "tax-invoice", "title": "Tax invoice", "format": "pdf", "blurb": "A labelled sample with the full-invoice particulars. Not a live invoice."},
+  {"id": "commercial-invoice", "title": "Commercial invoice", "format": "pdf", "blurb": "A trade invoice sample for an import file."},
+  {"id": "quotation", "title": "Quotation", "format": "pdf", "blurb": "Net, VAT and gross, with a validity date."},
+  {"id": "purchase-order", "title": "Purchase order", "format": "pdf", "blurb": "An order you can match to a supplier bill."},
+  {"id": "expense-tracker", "title": "Expense tracker", "format": "xlsx", "blurb": "Date, supplier, net, VAT and whether the VAT is recoverable."},
+  {"id": "petty-cash", "title": "Petty cash register", "format": "xlsx", "blurb": "A float, each voucher, and a running balance."},
+  {"id": "bank-reconciliation", "title": "Bank reconciliation", "format": "xlsx", "blurb": "Statement balance, book balance, and the items that explain the gap."},
+  {"id": "profit-and-loss", "title": "Profit and loss", "format": "xlsx", "blurb": "A monthly skeleton from revenue to net profit."},
+  {"id": "balance-sheet", "title": "Balance sheet", "format": "xlsx", "blurb": "Assets, liabilities and equity, with a tie-out line."},
+  {"id": "cash-flow", "title": "Cash flow statement", "format": "xlsx", "blurb": "Operating, investing and financing columns."},
+  {"id": "vat-register", "title": "VAT transaction register", "format": "xlsx", "blurb": "Sales and purchases with treatment and emirate."},
+  {"id": "vat-reconciliation", "title": "VAT reconciliation", "format": "xlsx", "blurb": "Ledger VAT against the return boxes."},
+  {"id": "ap-tracker", "title": "Accounts payable tracker", "format": "xlsx", "blurb": "Supplier, invoice, due date, paid."},
+  {"id": "ar-tracker", "title": "Accounts receivable tracker", "format": "xlsx", "blurb": "Customer, invoice, due date, collected."},
+  {"id": "management-report", "title": "Monthly management report", "format": "xlsx", "blurb": "Profit, cash, debtors and one decision."},
+  {"id": "annual-budget", "title": "Annual budget", "format": "xlsx", "blurb": "Twelve months of income and cost."},
+  {"id": "audit-checklist", "title": "Audit preparation checklist", "format": "pdf", "blurb": "What to have ready before the auditor arrives."},
+  {"id": "month-end-checklist", "title": "Month-end close checklist", "format": "pdf", "blurb": "The close, in order."},
+  {"id": "approval-matrix", "title": "Financial approval matrix", "format": "pdf", "blurb": "Who can spend, and who must countersign."},
+  {"id": "ct-checklist", "title": "Corporate tax preparation checklist", "format": "pdf", "blurb": "The file behind a nine-month deadline."}
+]

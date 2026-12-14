@@ -1,0 +1,259 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { useAcademy } from "@/components/academy/AcademyProvider";
+import { FactList, VisualBlock } from "@/components/content/Blocks";
+import { factsForLesson, getModule, nextLesson } from "@/lib/content/index";
+import type { Lesson, LessonExercise, QuizQuestion } from "@/lib/content/types";
+
+export function LessonView({ lesson }: { lesson: Lesson }) {
+  const course = getModule(lesson.moduleId);
+  const { data, update } = useAcademy();
+  const bookmarked = data.bookmarks.includes(lesson.id);
+  const note = data.notes[lesson.id] ?? "";
+  const following = nextLesson(lesson);
+
+  return (
+    <article className="mx-auto max-w-3xl space-y-8">
+      <header>
+        <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.difficulty} · {lesson.minutes} min</p>
+        <h1 className="font-display mt-2 text-4xl md:text-5xl">{lesson.title}</h1>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="rounded-full border border-line px-3 py-1 text-sm"
+            onClick={() =>
+              update((current) => ({
+                ...current,
+                bookmarks: bookmarked ? current.bookmarks.filter((id) => id !== lesson.id) : [...current.bookmarks, lesson.id],
+              }))
+            }
+          >
+            {bookmarked ? "Bookmarked" : "Bookmark"}
+          </button>
+          <Link href="/simulator" className="rounded-full border border-line px-3 py-1 text-sm">Open the simulator</Link>
+        </div>
+      </header>
+
+      <section className="space-y-3">
+        <h2 className="font-display text-3xl">In plain English</h2>
+        {lesson.plainEnglish.map((paragraph) => <p key={paragraph.slice(0, 40)} className="leading-7">{paragraph}</p>)}
+      </section>
+
+      <section>
+        <h2 className="font-display text-3xl">The words</h2>
+        <dl className="mt-3 space-y-3">
+          {lesson.terminology.map((item) => (
+            <div key={item.term}>
+              <dt className="font-medium">{item.term}</dt>
+              <dd className="text-sm leading-6 text-muted">{item.definition}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="panel p-5">
+        <h2 className="font-display text-3xl">Why it matters</h2>
+        <p className="mt-2 leading-7">{lesson.whyItMatters}</p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-3xl">Do it in order</h2>
+        <ol className="mt-3 space-y-3">
+          {lesson.steps.map((step, index) => (
+            <li key={step.title} className="panel p-4">
+              <p className="text-xs text-gold">Step {index + 1}</p>
+              <p className="font-medium">{step.title}</p>
+              <p className="mt-1 text-sm leading-6">{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="panel p-5">
+        <p className="text-xs tracking-[0.16em] text-gold uppercase">{lesson.scenario.place}</p>
+        <h2 className="font-display text-3xl">{lesson.scenario.title}</h2>
+        <p className="mt-2 leading-7">{lesson.scenario.narrative}</p>
+        <dl className="mt-4 grid gap-2 sm:grid-cols-2">
+          {lesson.scenario.rows.map((row) => (
+            <div key={row.label} className="rounded-xl bg-bg px-3 py-2">
+              <dt className="text-xs text-muted">{row.label}</dt>
+              <dd className="font-medium">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <VisualBlock visual={lesson.visual} />
+      <Exercise exercise={lesson.exercise} />
+
+      <section>
+        <h2 className="font-display text-3xl">Common mistakes</h2>
+        <ul className="mt-3 space-y-3">
+          {lesson.mistakes.map((mistake) => (
+            <li key={mistake.title} className="panel p-4">
+              <p className="font-medium">{mistake.title}</p>
+              <p className="mt-1 text-sm leading-6">{mistake.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <Quiz lessonId={lesson.id} questions={lesson.quiz} />
+
+      <section>
+        <h2 className="font-display text-3xl">Take with you</h2>
+        <ul className="mt-3 list-disc space-y-2 pl-5 leading-7">
+          {lesson.takeaways.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-3xl">Sourced facts used here</h2>
+        <div className="mt-3">
+          {lesson.factIds.length === 0 ? <p className="text-sm text-muted">This lesson is accounting craft. It does not state a tax rate.</p> : <FactList facts={factsForLesson(lesson)} />}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="font-display text-3xl">Your note</h2>
+        <textarea
+          value={note}
+          onChange={(event) => update((current) => ({ ...current, notes: { ...current.notes, [lesson.id]: event.target.value } }))}
+          className="mt-3 min-h-28 w-full rounded-2xl border border-line bg-paper p-3"
+          placeholder="What will you ask your accountant?"
+        />
+      </section>
+
+      {following ? (
+        <Link href={`/learn/${following.moduleId}/${following.id}`} className="inline-block rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]">
+          Next: {following.title}
+        </Link>
+      ) : null}
+    </article>
+  );
+}
+
+function Exercise({ exercise }: { exercise: LessonExercise }) {
+  const [choice, setChoice] = useState<number | null>(null);
+  const [amount, setAmount] = useState("");
+  const [sides, setSides] = useState<Record<number, string>>({});
+  let feedback: string | null = null;
+  let ok = false;
+  if (exercise.type === "choice" && choice !== null) {
+    ok = choice === exercise.answer;
+    feedback = exercise.why;
+  }
+  if (exercise.type === "numeric" && amount !== "") {
+    const value = Number(amount);
+    const tolerance = exercise.toleranceAed ?? 0.5;
+    ok = Number.isFinite(value) && Math.abs(value - exercise.answerAed) <= tolerance;
+    feedback = exercise.why;
+  }
+  if (exercise.type === "journal" && Object.keys(sides).length === exercise.lines.length) {
+    ok = exercise.lines.every((line, index) => sides[index] === line.side);
+    feedback = exercise.why;
+  }
+
+  return (
+    <section className="panel p-5">
+      <h2 className="font-display text-3xl">Try it</h2>
+      <p className="mt-2 leading-7">{exercise.prompt}</p>
+      {exercise.type === "choice" ? (
+        <div className="mt-3 space-y-2">
+          {exercise.choices.map((option, index) => (
+            <button key={option} type="button" className="block w-full rounded-xl border border-line px-3 py-2 text-left text-sm hover:bg-bg" onClick={() => setChoice(index)}>
+              {option}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {exercise.type === "numeric" ? (
+        <input value={amount} onChange={(event) => setAmount(event.target.value)} inputMode="decimal" className="mt-3 w-full rounded-xl border border-line bg-bg px-3 py-2" placeholder="Your figure" />
+      ) : null}
+      {exercise.type === "journal" ? (
+        <div className="mt-3 space-y-2">
+          {exercise.lines.map((line, index) => (
+            <div key={`${line.account}-${line.amountAed}`} className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="min-w-40">{line.account}</span>
+              <span>AED {line.amountAed.toLocaleString("en-US")}</span>
+              <select className="rounded-lg border border-line bg-bg px-2 py-1" value={sides[index] ?? ""} onChange={(event) => setSides((current) => ({ ...current, [index]: event.target.value }))}>
+                <option value="">Debit or credit?</option>
+                <option value="debit">Debit</option>
+                <option value="credit">Credit</option>
+              </select>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {feedback ? <p className={`mt-3 text-sm leading-6 ${ok ? "text-good" : "text-bad"}`}>{ok ? "That holds." : "Not yet."} {feedback}</p> : null}
+    </section>
+  );
+}
+
+function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuestion[] }) {
+  const { update } = useAcademy();
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const [done, setDone] = useState(false);
+  const question = questions[index];
+
+  function choose(option: number) {
+    if (picked !== null || !question) return;
+    setPicked(option);
+    if (option === question.answer) setScore((current) => current + 1);
+  }
+
+  function next() {
+    if (!question || picked === null) return;
+    if (index + 1 >= questions.length) {
+      update((current) => ({
+        ...current,
+        quizResults: { ...current.quizResults, [lessonId]: { score, total: questions.length, at: new Date().toISOString() } },
+        completedLessons: { ...current.completedLessons, [lessonId]: new Date().toISOString() },
+      }));
+      setDone(true);
+      return;
+    }
+    setIndex((current) => current + 1);
+    setPicked(null);
+  }
+
+  if (done) {
+    return (
+      <section className="panel p-5">
+        <h2 className="font-display text-3xl">Quiz saved</h2>
+        <p className="mt-2">You scored {score} out of {questions.length}. The lesson is marked complete on this device.</p>
+      </section>
+    );
+  }
+
+  if (!question) return null;
+
+  return (
+    <section className="panel p-5">
+      <h2 className="font-display text-3xl">A short quiz</h2>
+      <p className="mt-1 text-xs text-muted">Question {index + 1} of {questions.length}</p>
+      <p className="mt-3 leading-7">{question.prompt}</p>
+      <div className="mt-3 space-y-2">
+        {question.choices.map((option, optionIndex) => (
+          <button key={option} type="button" className="block w-full rounded-xl border border-line px-3 py-2 text-left text-sm" onClick={() => choose(optionIndex)}>
+            {option}
+          </button>
+        ))}
+      </div>
+      {picked !== null ? (
+        <div className="mt-3">
+          <p className={`text-sm leading-6 ${picked === question.answer ? "text-good" : "text-bad"}`}>
+            {picked === question.answer ? "Correct." : `The better answer is: ${question.choices[question.answer]}`} {question.why}
+          </p>
+          <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={next}>
+            {index + 1 === questions.length ? "Save score" : "Next question"}
+          </button>
+        </div>
+      ) : null}
+    </section>
+  );
+}

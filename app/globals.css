@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f3eee4;
+  --paper: #fbf7f0;
+  --ink: #1e1a17;
+  --muted: #5e564e;
+  --burgundy: #6e1d2b;
+  --gold: #8d6b32;
+  --line: #e4d8c6;
+  --good: #1d5c3d;
+  --bad: #8c2a2a;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #12100e;
+  --paper: #1c1916;
+  --ink: #f6f1e8;
+  --muted: #c9bbaa;
+  --burgundy: #f0c2c8;
+  --gold: #e3c78d;
+  --line: #3a332c;
+  --good: #9ddec0;
+  --bad: #ffb4b4;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), Georgia, "Times New Roman", serif;
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-burgundy: var(--burgundy);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+::selection {
+  background: #e7c9a2;
+  color: #2a1216;
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
