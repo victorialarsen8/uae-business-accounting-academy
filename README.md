@@ -31,6 +31,18 @@ If `OPENAI_API_KEY` is absent and `XAI_API_KEY` is set, the route uses the xAI A
 
 Copy `.env.example` to `.env.local`. Never put a key in client code.
 
+## Listen recaps
+
+Each lesson has a recorded recap in `public/audio/`, spoken by Kokoro-82M voice `af_heart` (Apache-2.0). The player follows those timings. If a file is missing, the browser reads the script aloud.
+
+After a lesson change, regenerate the files that drifted:
+
+```bash
+npm run listen:audio
+```
+
+The first run downloads the Kokoro ONNX weights into `~/.cache/kokoro`. It needs `ffmpeg`, `espeak-ng`, and `pip install kokoro-onnx soundfile`.
+
 ## Where the rules live
 
 Regulatory figures used by calculators are in `content/regulatory/rates.json`. The human-readable cards, each with a source URL, effective date, last-verified date and a Federal / Emirate-specific / Free zone tag, are in `content/regulatory/facts.json`. Lessons are structured data in `content/curriculum/`, separate from the page components.

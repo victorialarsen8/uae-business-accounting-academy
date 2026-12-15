@@ -1,3 +1,4 @@
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { MISSIONS, scoreMission } from "@/content/missions";
 import { SCENARIOS, bestChoiceIds, maxScenarioScore, walkScenario } from "@/content/scenarios";
@@ -5,7 +6,8 @@ import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { SIGN_IN_LIMIT, rateDecision } from "@/lib/auth/rate";
 import { foregroundOn, normalizeCompletionColor } from "@/lib/completion";
 import { lessons, modules } from "@/lib/content/index";
-import { listenScript } from "@/lib/listen/script";
+import { cardIndexAt } from "@/lib/listen/cues";
+import { listenScript, listenScriptHash } from "@/lib/listen/script";
 import { PATHS } from "@/lib/paths";
 import { lessonDone, moduleDone } from "@/lib/progress";
 import { hasLearnerProgress, resolveFirstSignIn } from "@/lib/progress/sync";
@@ -101,6 +103,47 @@ describe("levels, listen, stories and missions", () => {
     }
     const advanced = PATHS.find((path) => path.id === "advanced");
     expect(advanced?.lessonIds).toContain("m13-separate-books");
+  });
+
+  it("follows the recorded recap by the spoken span, not by an even split", () => {
+    const cues = [
+      { title: "In a minute", start: 0, end: 4 },
+      { title: "The idea", start: 4, end: 20 },
+      { title: "Before you go", start: 20, end: 23 },
+    ];
+    expect(cardIndexAt(0, cues)).toBe(0);
+    expect(cardIndexAt(3.9, cues)).toBe(0);
+    expect(cardIndexAt(4, cues)).toBe(1);
+    expect(cardIndexAt(19.9, cues)).toBe(1);
+    expect(cardIndexAt(21, cues)).toBe(2);
+    expect(cardIndexAt(30, cues)).toBe(2);
+  });
+
+  it("ships a Kokoro recap whose timings match every lesson script", () => {
+    for (const lesson of lessons) {
+      const script = listenScript(lesson);
+      const mp3 = `public/audio/${lesson.id}.mp3`;
+      const metaPath = `public/audio/${lesson.id}.json`;
+      expect(existsSync(mp3), lesson.id).toBe(true);
+      expect(statSync(mp3).size).toBeGreaterThan(8_000);
+      const meta = JSON.parse(readFileSync(metaPath, "utf8")) as {
+        model: string;
+        voice: string;
+        license: string;
+        hash: string;
+        cards: { title: string; start: number; end: number }[];
+      };
+      expect(meta.model).toBe("Kokoro-82M");
+      expect(meta.voice).toBe("af_heart");
+      expect(meta.license).toBe("Apache-2.0");
+      expect(meta.hash).toBe(listenScriptHash(script.cards));
+      expect(meta.cards.map((card) => card.title)).toEqual(script.cards.map((card) => card.title));
+      expect(meta.cards[0].start).toBe(0);
+      for (const card of meta.cards) expect(card.end).toBeGreaterThan(card.start);
+      for (let index = 1; index < meta.cards.length; index += 1) {
+        expect(meta.cards[index].start).toBeGreaterThanOrEqual(meta.cards[index - 1].start);
+      }
+    }
   });
 
   it("keeps contrast on a light or dark completion colour", () => {

@@ -10,6 +10,17 @@ export function wordCount(text: string): number {
   return text.split(/\s+/).filter(Boolean).length;
 }
 
+/** Stable fingerprint of the spoken cards, so a lesson edit invalidates its recap. */
+export function listenScriptHash(cards: ListenCard[]): string {
+  const data = cards.map((card) => `${card.title}\n${card.text}`).join("\n\n");
+  let hash = 2166136261;
+  for (let index = 0; index < data.length; index += 1) {
+    hash ^= data.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0).toString(16).padStart(8, "0");
+}
+
 export function listenScript(lesson: Lesson): { cards: ListenCard[]; words: number } {
   const unverified = factsForLesson(lesson).filter((fact) => fact.status === "to-be-verified");
   const cards: ListenCard[] = [

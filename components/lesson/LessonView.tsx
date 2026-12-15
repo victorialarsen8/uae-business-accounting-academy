@@ -48,7 +48,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         </div>
       </header>
 
-      <ListenPlayer lesson={lesson} />
+      <ListenPlayer key={lesson.id} lesson={lesson} />
       <LessonSimulation lessonId={lesson.id} />
       {story ? <p className="text-sm"><Link className="text-gold" href={`/scenarios/${story.id}`}>What would you do? {story.title}</Link></p> : null}
 
