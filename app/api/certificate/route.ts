@@ -10,7 +10,7 @@ export async function POST(request: Request) {
   return new Response(Buffer.from(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="academy-${module.id}.pdf"`,
+      "Content-Disposition": `attachment; filename="academy-${course.id}.pdf"`,
     },
   });
 }

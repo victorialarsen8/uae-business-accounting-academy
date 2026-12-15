@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { doneCardStyle, DoneMark } from "@/components/completion/DoneMark";
+import { LevelProgress } from "@/components/learn/LevelProgress";
 import { lessons, modules } from "@/lib/content/index";
-import { completionRatio, levelName, moduleProgress, quizAverage, recommendedLesson, strengthsAndGaps } from "@/lib/progress";
+import { completionRatio, levelName, moduleDone, moduleProgress, quizAverage, recommendedLesson, strengthsAndGaps } from "@/lib/progress";
 
 export function Dashboard() {
   const { data } = useAcademy();
@@ -31,7 +33,7 @@ export function Dashboard() {
           <div className="mt-4 h-2 rounded-full bg-bg">
             <div className="h-2 rounded-full bg-[#6e1d2b]" style={{ width: `${Math.round(ratio * 100)}%` }} />
           </div>
-          <p className="mt-2 text-sm text-muted">{Math.round(ratio * 100)}% of lessons completed on this device.</p>
+          <p className="mt-2 text-sm text-muted">{Math.round(ratio * 100)}% of lessons finished.</p>
           <p className="mt-2 text-sm">Quiz average: {average === null ? "No quizzes yet" : `${Math.round(average * 100)}%`}</p>
         </div>
       </header>
@@ -46,14 +48,18 @@ export function Dashboard() {
         <p className="panel p-5">You have finished every lesson on this device. The certificates on the progress page are still non-accredited.</p>
       )}
 
+      <LevelProgress />
+
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {modules.map((module) => {
           const progress = moduleProgress(data, module.id);
+          const done = moduleDone(data, module.id);
           return (
-            <Link key={module.id} href={`/learn/${module.id}`} className="panel p-4">
-              <p className="text-xs text-gold">0{module.number}</p>
+            <Link key={module.id} href={`/learn/${module.id}`} className="panel p-4" style={doneCardStyle(done, data.completionColor)}>
+              <p className="text-xs text-gold">{String(module.number).padStart(2, "0")}</p>
               <p className="mt-1 font-medium">{module.title}</p>
               <p className="mt-2 text-sm text-muted">{progress.done}/{progress.total} lessons · {module.level}</p>
+              {done ? <div className="mt-2"><DoneMark color={data.completionColor} label="Module complete" /></div> : null}
             </Link>
           );
         })}

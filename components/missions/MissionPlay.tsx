@@ -1,0 +1,123 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useAcademy } from "@/components/academy/AcademyProvider";
+import { scoreMission, type Mission } from "@/content/missions";
+
+export function MissionPlay({ mission }: { mission: Mission }) {
+  const { data, update } = useAcademy();
+  const saved = data.missions[mission.id];
+  const [step, setStep] = useState(0);
+  const [choices, setChoices] = useState<Record<string, string>>(saved?.choices ?? {});
+  const [bank, setBank] = useState<string[]>(saved?.bank ?? []);
+  const [outputAed, setOutputAed] = useState(saved ? String(saved.outputAed) : "");
+  const [inputAed, setInputAed] = useState(saved ? String(saved.inputAed) : "");
+  const [result, setResult] = useState<ReturnType<typeof scoreMission> | null>(saved?.completed ? scoreMission(mission, saved) : null);
+
+  function toggleBank(id: string) {
+    setBank((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  }
+
+  function finish() {
+    const scored = scoreMission(mission, {
+      choices,
+      bank,
+      outputAed: Number(outputAed),
+      inputAed: Number(inputAed),
+    });
+    setResult(scored);
+    update((current) => ({
+      ...current,
+      missions: {
+        ...current.missions,
+        [mission.id]: {
+          choices,
+          bank,
+          outputAed: Number(outputAed) || 0,
+          inputAed: Number(inputAed) || 0,
+          score: scored.score,
+          total: scored.total,
+          completed: true,
+          at: new Date().toISOString(),
+        },
+      },
+    }));
+  }
+
+  return (
+    <article className="mx-auto max-w-3xl space-y-4">
+      <p className="text-xs tracking-[0.16em] text-gold uppercase">{mission.difficulty} · {mission.place}</p>
+      <h1 className="font-display text-5xl">{mission.title}</h1>
+      <p className="leading-7">{mission.brief}</p>
+      <p className="text-sm text-muted">{mission.companyName} · {mission.period}</p>
+      <div className="flex gap-2 text-sm">
+        {["Inbox", "Bank", "VAT"].map((label, index) => (
+          <button key={label} type="button" className={`rounded-full border px-3 py-1 ${step === index ? "border-[#6e1d2b]" : "border-line"}`} onClick={() => setStep(index)}>{label}</button>
+        ))}
+      </div>
+      {step === 0 ? (
+        <div className="space-y-3">
+          {mission.documents.map((doc) => (
+            <section key={doc.id} className="panel p-4">
+              <p className="text-xs text-gold">{doc.from}{doc.trap ? " · look twice" : ""}</p>
+              <h2 className="font-display text-2xl">{doc.title}</h2>
+              <p className="mt-2 leading-7">{doc.text}</p>
+              <p className="mt-1 text-sm">{doc.amountLabel}</p>
+              <div className="mt-3 space-y-2">
+                {doc.choices.map((choice) => (
+                  <button key={choice.id} type="button" aria-pressed={choices[doc.id] === choice.id} className={`block w-full rounded-xl border px-3 py-2 text-left text-sm ${choices[doc.id] === choice.id ? "border-[#6e1d2b]" : "border-line"}`} onClick={() => setChoices((current) => ({ ...current, [doc.id]: choice.id }))}>
+                    {choice.label}
+                  </button>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      ) : null}
+      {step === 1 ? (
+        <section className="panel p-4">
+          <h2 className="font-display text-3xl">Bank lines</h2>
+          <p className="mt-2 text-sm leading-6">Tick a line only if it is already in the books.</p>
+          <ul className="mt-3 space-y-2">
+            {mission.bank.map((line) => (
+              <li key={line.id}>
+                <label className="flex items-start gap-2 text-sm">
+                  <input type="checkbox" checked={bank.includes(line.id)} onChange={() => toggleBank(line.id)} />
+                  <span>{line.text}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {step === 2 ? (
+        <section className="panel p-4">
+          <h2 className="font-display text-3xl">VAT for the period</h2>
+          <p className="mt-2 text-sm leading-6">Use 5% only where the document supports it. Dirhams, no fils.</p>
+          <label className="mt-3 block text-sm">Output VAT
+            <input className="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2" inputMode="decimal" value={outputAed} onChange={(event) => setOutputAed(event.target.value)} />
+          </label>
+          <label className="mt-3 block text-sm">Recoverable input VAT
+            <input className="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2" inputMode="decimal" value={inputAed} onChange={(event) => setInputAed(event.target.value)} />
+          </label>
+          <button type="button" className="mt-4 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={finish}>Score this mission</button>
+        </section>
+      ) : null}
+      {result ? (
+        <section className="panel p-5" aria-live="polite">
+          <h2 className="font-display text-3xl">Score {result.score} of {result.total}</h2>
+          <p className="mt-2 leading-7">Profit AED {mission.statements.profitAed.toLocaleString("en-US")}. Assets AED {mission.statements.assetsAed.toLocaleString("en-US")}. Liabilities AED {mission.statements.liabilitiesAed.toLocaleString("en-US")}. Equity AED {mission.statements.equityAed.toLocaleString("en-US")}.</p>
+          <p className="mt-2 text-sm leading-6">{mission.statements.note}</p>
+          {result.mistakes.length ? (
+            <ul className="mt-3 space-y-2 text-sm">
+              {result.mistakes.map((mistake) => <li key={mistake.id}>{mistake.why}</li>)}
+            </ul>
+          ) : <p className="mt-3 text-sm">Every mark matched the model answer.</p>}
+          <p className="mt-3 text-sm text-muted">{saved ? "Saved with your progress." : "Saving with your progress."}</p>
+          <Link className="mt-3 inline-block text-sm text-gold" href="/missions">All missions</Link>
+        </section>
+      ) : null}
+    </article>
+  );
+}

@@ -31,7 +31,7 @@ export function ProgressPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <h1 className="font-display text-5xl">Notes and progress</h1>
-      <p className="text-sm leading-6 text-muted">Stored in this browser under the key uaa.v1. There is no account. A later backend can replace the storage adapter without rewriting the lessons. Certificates are not accredited.</p>
+      <p className="text-sm leading-6 text-muted">On this device the key is uaa.v1. Sign in and the same progress follows the account. Certificates are not accredited.</p>
       <label className="block text-sm">Name on certificates
         <input className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2" value={data.displayName} onChange={(event) => update((current) => ({ ...current, displayName: event.target.value }))} />
       </label>

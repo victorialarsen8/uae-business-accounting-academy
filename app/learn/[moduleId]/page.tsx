@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getModule, lessonsInModule, modules } from "@/lib/content/index";
+import { difficultyLabel } from "@/lib/paths";
 
 export function generateStaticParams() {
   return modules.map((module) => ({ moduleId: module.id }));
@@ -20,7 +21,7 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleI
         {items.map((lesson, index) => (
           <li key={lesson.id}>
             <Link href={`/learn/${course.id}/${lesson.id}`} className="panel block p-4">
-              <span className="text-xs text-gold">{index + 1} · {lesson.difficulty}</span>
+              <span className="text-xs text-gold">{index + 1} · {difficultyLabel(lesson.difficulty)}</span>
               <span className="mt-1 block text-lg">{lesson.title}</span>
             </Link>
           </li>

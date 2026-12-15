@@ -62,5 +62,9 @@
   {"term": "Capex", "definition": "Capital expenditure. Buying equipment or another long-lived asset. It hits the balance sheet first and profit later, through depreciation.", "moduleId": "m05"},
   {"term": "Internal control", "definition": "The checks that make fraud and error harder: two people on a payment, a purchase order before an invoice, a bank reconciliation someone else reviews.", "moduleId": "m12"},
   {"term": "Segregation of duties", "definition": "The person who requests a payment should not be the only person who approves it and records it.", "moduleId": "m12"},
-  {"term": "AED", "definition": "UAE dirham, the currency of these books. One dirham is 100 fils. This academy keeps money in fils so debits and credits do not drift.", "moduleId": "m01"}
+  {"term": "AED", "definition": "UAE dirham, the currency of these books. One dirham is 100 fils. This academy keeps money in fils so debits and credits do not drift.", "moduleId": "m01"},
+  {"term": "Consolidation", "definition": "Adding the accounts of a parent and its subsidiaries, then removing the transactions and balances they have with each other, so the group is not shown selling to itself.", "moduleId": "m13"},
+  {"term": "Intercompany balance", "definition": "An amount one company in a group owes another company in the same group. It is real in each set of books and drops out when the group is consolidated.", "moduleId": "m13"},
+  {"term": "Realised exchange difference", "definition": "The gain or loss that appears when a foreign-currency amount is actually received or paid, because the rate on that day is not the rate at which it was first recorded.", "moduleId": "m13"},
+  {"term": "Unrealised exchange difference", "definition": "The gain or loss from revaluing a foreign-currency balance that is still open at the period end. No cash has moved yet.", "moduleId": "m13"}
 ]

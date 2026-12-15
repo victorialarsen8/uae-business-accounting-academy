@@ -10,7 +10,7 @@ import { NAV, navActive } from "@/components/shell/nav";
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { data, update } = useAcademy();
+  const { data, update, user } = useAcademy();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -70,13 +70,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button type="button" className="flex-1 rounded-full border border-line bg-paper px-4 py-2 text-left text-sm text-muted" onClick={() => setSearchOpen(true)}>
             Search lessons and the dictionary
           </button>
+          <Link href={user ? "/account" : "/sign-in"} className="rounded-full border border-line px-3 py-1 text-sm">{user?.name || data.displayName || "Sign in"}</Link>
           <button type="button" className="rounded-full border border-line px-3 py-1 text-sm" onClick={cycleTheme}>
             {data.theme === "dark" ? "Dark" : data.theme === "light" ? "Light" : "Auto"}
           </button>
         </header>
         <main className="px-4 py-6 md:px-8 md:py-8">{children}</main>
         <footer className="px-4 pb-8 text-xs leading-5 text-muted md:px-8">
-          Verified against official sources on 14 December 2026. Figures live in the regulatory files, not in the calculators&apos; code. Progress is stored only in this browser. Academy owner: Victoria Larsen, COO, Diva Dubai.
+          Verified against official sources on 14 December 2026, with later cards dated on the card. Figures live in the regulatory files. Progress stays in this browser until you sign in, then it follows the account. Academy owner: Victoria Larsen, COO, Diva Dubai.
         </footer>
       </div>
       {searchOpen ? (

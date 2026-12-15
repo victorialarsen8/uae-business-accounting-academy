@@ -63,6 +63,32 @@ export function strengthsAndGaps(data: AcademyData): { strong: string[]; weak: s
   return { strong, weak };
 }
 
+const PASS = 0.7;
+
+export function lessonPassed(data: AcademyData, lessonId: string): boolean {
+  const result = data.quizResults[lessonId];
+  return Boolean(result && result.total > 0 && result.score / result.total >= PASS);
+}
+
+export function lessonDone(data: AcademyData, lessonId: string): boolean {
+  return Boolean(data.completedLessons[lessonId]) || lessonPassed(data, lessonId);
+}
+
+export function moduleDone(data: AcademyData, moduleId: string): boolean {
+  const items = lessonsInModule(moduleId);
+  return items.length > 0 && items.every((lesson) => lessonDone(data, lesson.id));
+}
+
+export function levelDone(data: AcademyData, difficulty: "beginner" | "intermediate" | "advanced"): boolean {
+  const items = lessons.filter((lesson) => lesson.difficulty === difficulty);
+  return items.length > 0 && items.every((lesson) => lessonDone(data, lesson.id));
+}
+
+export function difficultyProgress(data: AcademyData, difficulty: "beginner" | "intermediate" | "advanced"): { done: number; total: number } {
+  const items = lessons.filter((lesson) => lesson.difficulty === difficulty);
+  return { done: items.filter((lesson) => lessonDone(data, lesson.id)).length, total: items.length };
+}
+
 export function moduleCertificateReady(data: AcademyData, moduleId: string): boolean {
   const items = lessonsInModule(moduleId);
   if (items.length === 0) return false;

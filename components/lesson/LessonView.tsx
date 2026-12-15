@@ -4,20 +4,32 @@ import Link from "next/link";
 import { useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { FactList, VisualBlock } from "@/components/content/Blocks";
+import { DoneMark, doneCardStyle } from "@/components/completion/DoneMark";
+import { ListenPlayer } from "@/components/listen/ListenPlayer";
+import { LessonSimulation } from "@/components/simulations/Sims";
+import { scenarioForModule } from "@/content/scenarios";
 import { factsForLesson, getModule, nextLesson } from "@/lib/content/index";
+import { difficultyLabel } from "@/lib/paths";
+import { lessonDone } from "@/lib/progress";
 import type { Lesson, LessonExercise, QuizQuestion } from "@/lib/content/types";
 
 export function LessonView({ lesson }: { lesson: Lesson }) {
   const course = getModule(lesson.moduleId);
   const { data, update } = useAcademy();
+  const finished = lessonDone(data, lesson.id);
+  const story = scenarioForModule(lesson.moduleId);
   const bookmarked = data.bookmarks.includes(lesson.id);
   const note = data.notes[lesson.id] ?? "";
   const following = nextLesson(lesson);
 
   return (
     <article className="mx-auto max-w-3xl space-y-8">
-      <header>
-        <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.difficulty} · {lesson.minutes} min</p>
+      <header className="rounded-3xl p-1" style={doneCardStyle(finished, data.completionColor)}>
+        <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span className="rounded-full border border-line px-2 py-0.5 text-xs">{difficultyLabel(lesson.difficulty)}</span>
+          {finished ? <DoneMark color={data.completionColor} /> : null}
+        </div>
         <h1 className="font-display mt-2 text-4xl md:text-5xl">{lesson.title}</h1>
         <div className="mt-4 flex flex-wrap gap-2">
           <button
@@ -35,6 +47,10 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           <Link href="/simulator" className="rounded-full border border-line px-3 py-1 text-sm">Open the simulator</Link>
         </div>
       </header>
+
+      <ListenPlayer lesson={lesson} />
+      <LessonSimulation lessonId={lesson.id} />
+      {story ? <p className="text-sm"><Link className="text-gold" href={`/scenarios/${story.id}`}>What would you do? {story.title}</Link></p> : null}
 
       <section className="space-y-3">
         <h2 className="font-display text-3xl">In plain English</h2>

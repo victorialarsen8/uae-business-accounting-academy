@@ -1,0 +1,273 @@
+import type { Lesson } from "@/lib/content/types";
+
+export const lessonsD: Lesson[] = [
+  {
+    id: "m13-separate-books",
+    moduleId: "m13",
+    title: "Several companies, one owner",
+    difficulty: "advanced",
+    minutes: 22,
+    plainEnglish: [
+      "Each company with its own licence is its own legal person. It has its own bank account, its own ledger, its own VAT registration if it is registered, and its own corporate tax position. An owner who runs a holding company and a trading company does not get one blended spreadsheet. The holding company's books record the investment and any management fee. The trading company's books record the sales, the stock and the fee it was charged.",
+      "When one company invoices the other, both must record the same event. The seller records revenue and a receivable. The buyer records an expense, or an asset, and a payable. The two balances have to match. If Holding says Trading owes AED 20,000 and Trading says it owes AED 18,000, somebody missed a credit note or used a different date. You reconcile intercompany the way you reconcile a bank: list the items until the two sides tell the same story.",
+      "A management fee or a recharge of shared rent is not free money. The company that paid the supplier records the cost, then invoices the others for their share. Each company records its own share. For the owner looking at the group, that internal invoice is not extra profit. Consolidation adds the companies and then eliminates the internal sale, the internal cost, and the receivable against the payable. The cash that really came from a customer stays. The cash that only moved from one group company to another does not become new wealth.",
+    ],
+    terminology: [
+      { term: "Legal person", definition: "The company itself, separate from the owner and from its sister companies." },
+      { term: "Intercompany", definition: "A transaction or balance between companies in the same group." },
+      { term: "Elimination", definition: "Removing an internal transaction so the consolidated total does not count it twice." },
+    ],
+    whyItMatters: "A group that looks profitable because the holding company billed the subsidiary, and nobody eliminated the fee, will make a decision on a number that is not there.",
+    steps: [
+      { title: "Open one ledger per company", detail: "Name, bank, TRN and tax period stay on that company's file. Do not post Trading's customer into Holding's receivables." },
+      { title: "Mirror every internal invoice", detail: "Same date, same amount, opposite sides. Reconcile the two intercompany accounts to nil difference before you close." },
+      { title: "Recharge shared costs on an invoice", detail: "The company that paid the landlord invoices the others. Keep the supplier invoice with the company that received it." },
+      { title: "Eliminate only on the consolidated view", detail: "Do not delete the entries from the individual books. The elimination lives on the consolidation worksheet." },
+    ],
+    scenario: {
+      title: "Lumen Holding and Lumen Trading",
+      place: "Dubai",
+      narrative: "Hajar owns both. Holding's books show an investment of AED 50,000 in Trading, and cash of AED 30,000. Trading's books show share capital of AED 50,000 and cash of AED 50,000. Trading then invoices Holding AED 20,000 for a management service. Each company records the invoice. The consolidated column only becomes honest after the fee and the investment are eliminated. The figures in the simulation are a classroom example, not a tax threshold.",
+      rows: [
+        { label: "Holding cash", value: "AED 30,000" },
+        { label: "Trading cash", value: "AED 50,000" },
+        { label: "Internal fee", value: "AED 20,000" },
+      ],
+    },
+    visual: {
+      type: "equation",
+      title: "What consolidation is doing",
+      caption: "Individual books stay intact. The worksheet removes what the group did with itself.",
+      left: "Holding + Trading",
+      right: "Eliminations = the group",
+    },
+    exercise: {
+      type: "choice",
+      prompt: "Trading invoices Holding AED 20,000 and both record it. Before any elimination, what is wrong with adding the two profit figures and calling that the group's profit?",
+      choices: [
+        "Nothing. The group really earned an extra AED 20,000",
+        "The fee is inside the group, so adding both profits counts it as income the group did not receive from outside",
+        "VAT law forbids a management fee",
+      ],
+      answer: 1,
+      why: "The group did not sell AED 20,000 to a customer. One company billed the other. Consolidation removes that internal income and the matching expense.",
+    },
+    mistakes: [
+      { title: "One bank account for two licences", detail: "You cannot tell whose cash it is, and you cannot support two tax files." },
+      { title: "Deleting the intercompany invoice from the subsidiary's books to 'clean up'", detail: "The subsidiary's own accounts become false. Eliminate on the worksheet." },
+      { title: "Recharging a cost with no invoice and no split", detail: "The company that paid looks too expensive, and the company that benefited looks too profitable." },
+    ],
+    quiz: [
+      { prompt: "Intercompany receivables and payables should be", choices: ["Left in the consolidated totals, because they are real debts", "Reconciled to the same amount, then eliminated on consolidation", "Posted only in the parent's books"], answer: 1, why: "Each company records its own side. The group worksheet removes the pair so the group does not owe itself." },
+      { prompt: "A management fee inside the group", choices: ["Is extra profit for the owner", "Is recorded in both companies and eliminated when you consolidate", "Is always exempt from every tax"], answer: 1, why: "It is real in each set of books and internal to the group. Tax treatment is a separate question from the consolidation entry." },
+    ],
+    takeaways: [
+      "One legal person, one set of books.",
+      "Internal invoices are mirrored, reconciled, and eliminated only on the group view.",
+      "Consolidation is addition plus elimination, not a new set of inventions.",
+    ],
+    factIds: [],
+  },
+  {
+    id: "m13-uae-groups",
+    moduleId: "m13",
+    title: "VAT groups, tax groups and related parties",
+    difficulty: "advanced",
+    minutes: 20,
+    plainEnglish: [
+      "Three different ideas wear the word group. A VAT tax group asks the FTA to treat two or more persons as one taxable person for VAT. One member represents the group and files the return. Supplies between members are generally disregarded. The law wants a control relationship and an establishment in the UAE. This edition does not quote a control percentage. The fact card is marked to be verified on that point.",
+      "A corporate tax group is a different application. The parent can file one corporate tax return for itself and subsidiaries when it holds at least 95% of the share capital, 95% of the voting rights, and 95% of the profits and net assets, and the other conditions on the fact card are met. None of the members is an exempt person or a Qualifying Free Zone Person. They share a year end and the same accounting standards.",
+      "Qualifying group relief is a third idea. It lets a transfer of an asset or liability between two taxable persons be treated as no gain and no loss when the ownership test is at least 75%. It does not, by itself, make them one taxpayer. The card is marked to be verified because the clawback period is not quoted here. Related-party prices, including management fees, still have to be at arm's length. The revenue level at which a master file is required is not quoted in this edition.",
+    ],
+    terminology: [
+      { term: "Representative member", definition: "The VAT group member that files the return for the group." },
+      { term: "Tax group", definition: "For corporate tax, a parent and subsidiaries that the FTA taxes on one return when the 95% tests and the other conditions are met." },
+      { term: "Qualifying group", definition: "A 75% ownership relationship that can allow a no-gain, no-loss transfer. It is not the same as a tax group." },
+    ],
+    whyItMatters: "Owners hear 'we are a group' and assume one VAT return, one corporate tax return, and tax-free internal fees. Those are three applications, with different tests, and none of them is automatic.",
+    steps: [
+      { title: "Name which group you mean", detail: "VAT group, corporate tax group, or qualifying group relief. Write the test next to the name." },
+      { title: "Check the percentages on the fact cards", detail: "95% is the corporate tax group. 75% is qualifying group relief. Do not swap them." },
+      { title: "Price the internal fee as if the other company were a stranger", detail: "Arm's length is the rule. The documentation threshold is marked to be verified, so do not invent one." },
+    ],
+    scenario: {
+      title: "One word, three tests",
+      place: "Dubai",
+      narrative: "Lumen Holding owns 100% of Lumen Trading. Someone in the office says the management fee can be ignored for VAT and for corporate tax because they are a group. They have not applied to the FTA. Ownership might let them apply. It does not complete the application, and it does not pick the right regime.",
+      rows: [
+        { label: "Ownership", value: "100% in this story" },
+        { label: "Corporate tax group test", value: "At least 95%, plus the other conditions" },
+        { label: "Qualifying group test", value: "At least 75%, and the card flags the clawback" },
+      ],
+    },
+    visual: {
+      type: "table",
+      title: "Do not mix the groups",
+      caption: "Figures are the ones on the fact cards. Where a card says to be verified, the table does not add a number.",
+      headers: ["Idea", "What it changes", "Figure this edition will quote"],
+      rows: [
+        ["VAT group", "One VAT person, internal supplies generally disregarded", "No control percentage"],
+        ["Corporate tax group", "One corporate tax return", "95%"],
+        ["Qualifying group", "No gain or loss on a transfer", "75%, clawback period not quoted"],
+      ],
+    },
+    exercise: {
+      type: "choice",
+      prompt: "A parent owns 80% of a subsidiary. Which statement matches the fact cards?",
+      choices: [
+        "80% is enough for a corporate tax group, because it is above 75%",
+        "80% can meet the 75% qualifying-group test and does not meet the 95% corporate tax group test",
+        "80% creates a VAT group with no application",
+      ],
+      answer: 1,
+      why: "The corporate tax group card says 95%. The qualifying group card says 75%. A VAT group is an application, and this edition does not quote a VAT control percentage.",
+    },
+    mistakes: [
+      { title: "Using 75% for the tax group and 95% for the transfer", detail: "The two tests are not interchangeable." },
+      { title: "Ignoring arm's length because a fee is internal", detail: "Related-party pricing still applies. The documentation threshold is to be verified, which means you do not invent a revenue number." },
+      { title: "Treating a VAT group as a consolidation", detail: "Disregarding an internal supply for VAT is not the same as the accounting elimination, and it is not a corporate tax group." },
+    ],
+    quiz: [
+      { prompt: "The corporate tax group ownership, voting and profit tests quoted in this course are", choices: ["75%", "95%", "Left unquoted"], answer: 1, why: "The fact card states at least 95% for each of those three. 75% is the qualifying group test." },
+      { prompt: "The master-file revenue threshold is", choices: ["AED 375,000", "Not quoted in this edition", "AED 3 million"], answer: 1, why: "The transfer-pricing card says the documentation threshold is still to be confirmed, so no figure is given." },
+    ],
+    takeaways: [
+      "VAT group, tax group and qualifying group are three applications.",
+      "95% is the corporate tax group. 75% is qualifying group relief. The VAT control percentage is not quoted.",
+      "Arm's length still applies between related parties.",
+    ],
+    factIds: ["vat-tax-group", "ct-tax-group", "ct-qualifying-group", "ct-transfer-pricing", "ct-tax-loss"],
+  },
+  {
+    id: "m13-foreign-currency",
+    moduleId: "m13",
+    title: "Invoices in dollars and euros",
+    difficulty: "advanced",
+    minutes: 18,
+    plainEnglish: [
+      "A Dubai company can invoice a client in US dollars or euros. The books of a UAE company are still kept in dirhams. On the day you earn the income, you translate the foreign amount at the rate you actually obtained, or at the rate your policy uses for that day if the cash has not moved yet. That dirham amount is the revenue and, if unpaid, the receivable.",
+      "At the period end, money you are still owed or still owe in a foreign currency is revalued at the closing rate. The difference is an unrealised gain or loss. No cash has arrived. When the customer later pays, you translate the receipt at that day's rate. The difference between the dirhams you recorded and the dirhams that hit the bank is realised. Unrealised and realised are not the same line.",
+      "The UAE dirham is pegged to the US dollar. This course does not quote a dealing rate. The peg is why a dollar invoice barely moves against the dirham, and why a euro invoice still does. The fact card is marked to be verified because the exact fixing is not printed here. Do not type a peg rate from memory into a statutory account when you have the bank's rate in front of you.",
+    ],
+    terminology: [
+      { term: "Transaction rate", definition: "The rate used on the day the sale, purchase or cash movement is first recorded." },
+      { term: "Closing rate", definition: "The rate used to revalue an open foreign-currency monetary balance at the period end." },
+      { term: "Monetary item", definition: "Cash, or a right to receive or an obligation to pay a fixed amount of currency. A receivable is monetary. A building is not." },
+    ],
+    whyItMatters: "A euro receivable recorded once and never revalued makes profit, and the debtors listing, quietly wrong. A dollar balance that you revalue with a dramatic rate you found on a blog will invent a gain the peg would not have given you.",
+    steps: [
+      { title: "Record the invoice in dirhams at the transaction rate", detail: "Keep the foreign-currency amount on the invoice and in the receivable subledger." },
+      { title: "Revalue what is still open at the period end", detail: "Unrealised gain or loss. Do not pretend the cash arrived." },
+      { title: "When cash arrives, compute the realised difference", detail: "Clear the unrealised amount and book the rate you actually got." },
+    ],
+    scenario: {
+      title: "A euro fee, in the classroom",
+      place: "Dubai",
+      narrative: "Lumen Trading invoices a French client EUR 10,000. The classroom rate on the invoice day is AED 4.00, so the books show AED 40,000. That 4.00 is a teaching rate, not an official fixing. At month end the classroom closing rate is different, and the receivable is still unpaid. The simulation shows the unrealised difference, then what happens if the client pays.",
+      rows: [
+        { label: "Invoice", value: "EUR 10,000" },
+        { label: "Classroom rate", value: "AED 4.00, not an official rate" },
+        { label: "First recording", value: "AED 40,000" },
+      ],
+    },
+    visual: {
+      type: "equation",
+      title: "Where the difference sits",
+      caption: "Classroom arithmetic. The peg card does not quote a dollar rate.",
+      left: "Dirhams at the closing rate",
+      right: "Dirhams first recorded = unrealised difference",
+    },
+    exercise: {
+      type: "choice",
+      prompt: "The euro receivable is still unpaid at month end and the closing rate has moved. What do you record?",
+      choices: [
+        "Nothing until the cash arrives",
+        "An unrealised gain or loss, and you leave the cash account alone",
+        "Revenue again, for the same invoice",
+      ],
+      answer: 1,
+      why: "The open monetary balance is revalued. Cash has not moved, so the difference is unrealised. Recording the revenue again would double the sale.",
+    },
+    mistakes: [
+      { title: "Leaving the receivable at the invoice rate for a year", detail: "The dirham amount of what you are owed is then wrong." },
+      { title: "Calling every exchange difference realised", detail: "Realised means the cash moved. A revaluation of an open balance is unrealised." },
+      { title: "Using a dramatic dollar rate", detail: "The dirham is pegged to the dollar. This edition does not quote the fixing. Use the rate you obtained." },
+    ],
+    quiz: [
+      { prompt: "An unpaid foreign-currency receivable revalued at the period end creates", choices: ["A realised gain or loss", "An unrealised gain or loss", "Extra revenue"], answer: 1, why: "The balance is still open. The difference is unrealised until cash moves." },
+      { prompt: "This course quotes the official dirham-dollar dealing rate as", choices: ["AED 3.67", "It does not quote a dealing rate", "AED 4.00"], answer: 1, why: "The peg card says the dirham is pegged and does not print a rate. AED 4.00 in the lesson is a classroom euro example." },
+    ],
+    takeaways: [
+      "Book the invoice at the transaction rate, in dirhams.",
+      "Revalue open monetary items at the closing rate. That difference is unrealised.",
+      "The dollar peg is real. The exact fixing is not quoted here.",
+    ],
+    factIds: ["aed-usd-peg"],
+  },
+  {
+    id: "m13-cross-border",
+    moduleId: "m13",
+    title: "Exports, imports, foreign accounts and treaties",
+    difficulty: "advanced",
+    minutes: 20,
+    plainEnglish: [
+      "A service sold to a client outside the UAE can be zero-rated when the conditions in Article 45 and the Executive Regulations are met. The same is true of a qualifying export of goods. Zero-rated still means taxable at 0%, so input VAT can generally be recovered. Writing 'export' on the invoice does not create the zero rate. The fact card does not restate every condition. An exempt supply is a different thing: input VAT on an exempt activity is blocked.",
+      "When a UAE taxable person imports services for the business, the reverse charge treats them as making the supply to themselves. They account for the VAT and, if the purchase relates to taxable supplies, they generally recover the same amount as input VAT. They do not pay that VAT to the foreign supplier, and they do not issue themselves a tax invoice. Goods that cross the border also bring import VAT, and often customs duty. Duty is usually a cost. Recoverable import VAT is not.",
+      "A foreign bank account or a payment platform is still the company's cash if the company owns it. It belongs in the books, in dirhams, reconciled like any other bank. Withholding tax on state-sourced income of a non-resident that is not tied to a permanent establishment is 0% unless a Cabinet decision sets another rate. A 0% rate means there is nothing to deduct today. The Cabinet can change it. Double tax treaties exist. This edition does not quote a treaty rate or a list of countries. The treaty card is marked to be verified.",
+    ],
+    terminology: [
+      { term: "Zero-rated export", definition: "A taxable supply at 0% when the export conditions are met. Input VAT can generally still be recovered." },
+      { term: "Reverse charge", definition: "The UAE customer accounts for VAT on an imported service as output and, where allowed, as input." },
+      { term: "Withholding tax", definition: "Tax deducted from a payment to a non-resident. The rate on the fact card is 0% unless the Cabinet sets another rate." },
+    ],
+    whyItMatters: "Calling an export exempt blocks input VAT you may be allowed to recover. Ignoring a foreign currency account hides cash. Inventing a treaty rate is worse than saying the card does not quote one.",
+    steps: [
+      { title: "Decide zero-rated, exempt, or out of scope before you print the invoice", detail: "Read the export card. The word export is not itself the condition." },
+      { title: "For an imported service, post the reverse charge", detail: "Output VAT and recoverable input VAT often match. The foreign supplier's invoice has no UAE VAT on it." },
+      { title: "Put every company account on the books", detail: "Including the one in another country and the balance sitting on a payment platform." },
+      { title: "Do not invent a treaty benefit", detail: "The card says the edition does not quote a rate. Ask which treaty, which article, and which person is resident." },
+    ],
+    scenario: {
+      title: "A design fee and a software subscription",
+      place: "Dubai",
+      narrative: "Lumen Trading bills a client in France and pays a software company abroad. The French invoice may be zero-rated if the export conditions hold. The software payment is a reverse-charge question, not a second UAE invoice from the supplier. The euro receipt lands in a euro account that still belongs on Trading's balance sheet.",
+      rows: [
+        { label: "Export of the design fee", value: "Zero-rated only if the conditions hold" },
+        { label: "Imported software", value: "Reverse charge" },
+        { label: "Withholding on the card", value: "0% unless the Cabinet changes it" },
+      ],
+    },
+    visual: {
+      type: "flow",
+      title: "Two different VAT questions",
+      caption: "One is the sale leaving the UAE. The other is the purchase coming in.",
+      steps: ["Design fee to a foreign client", "Test the export conditions", "Software bought from abroad", "Reverse charge in the UAE return"],
+    },
+    exercise: {
+      type: "choice",
+      prompt: "A registrant pays a foreign software supplier that did not charge UAE VAT. What does the reverse-charge card describe?",
+      choices: [
+        "Ignore it, because the supplier is abroad",
+        "Account for the VAT yourself, and recover it if the purchase relates to taxable supplies",
+        "Withhold 9% and send it to the FTA",
+      ],
+      answer: 1,
+      why: "The reverse charge puts the VAT on the UAE customer. Withholding tax on the corporate tax card is 0% for the income it describes, and 9% is the corporate tax rate, not a withholding rate quoted here.",
+    },
+    mistakes: [
+      { title: "Treating every foreign sale as exempt", detail: "A qualifying export is zero-rated. Exempt blocks input VAT." },
+      { title: "Leaving a Wise or bank balance in another country off the trial balance", detail: "It is still the company's cash." },
+      { title: "Quoting a treaty rate from memory", detail: "This edition does not. The card is marked to be verified." },
+    ],
+    quiz: [
+      { prompt: "Withholding tax, as quoted on the fact card for the income it describes, is", choices: ["9%", "0%, unless the Cabinet sets another rate", "5%"], answer: 1, why: "The corporate tax card states 0%. Five percent is VAT. Nine percent is the headline corporate tax rate above the zero band." },
+      { prompt: "A qualifying export and an exempt supply differ because", choices: ["They are the same for input VAT", "A zero-rated export can still allow input VAT recovery, and an exempt supply blocks it", "Exports are always out of scope"], answer: 1, why: "Zero-rated is taxable at 0%. Exempt is not taxed and the related input VAT is not recoverable." },
+    ],
+    takeaways: [
+      "Test the export conditions before you zero-rate. Do not rely on the word export.",
+      "Imported services are a reverse charge. Foreign cash accounts still go on the books.",
+      "Withholding is 0% on the card. Treaty rates are not quoted.",
+    ],
+    factIds: ["vat-export-zero", "vat-zero-rated", "vat-reverse-charge", "ct-wht", "ct-treaties"],
+  },
+];

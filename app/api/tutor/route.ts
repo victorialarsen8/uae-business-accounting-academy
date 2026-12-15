@@ -1,82 +1,81 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { createHash, randomBytes } from "node:crypto";
+import { cookies } from "next/headers";
+import { readSession } from "@/lib/auth/http";
+import { rpc } from "@/lib/data/rpc";
+import { composeTutorReply } from "@/lib/tutor/reply";
 
-interface Incoming {
-  messages?: { role: "user" | "assistant"; content: string }[];
-  explainLikeBeginner?: boolean;
+const MODEL = process.env.CLOUDFLARE_AI_MODEL || "@cf/meta/llama-3.1-8b-instruct";
+const GUEST_COOKIE = "uaa_guest";
+
+function dayKey(): string {
+  return new Date().toISOString().slice(0, 10);
 }
 
-function configured() {
-  if (process.env.OPENAI_API_KEY) {
-    return {
-      key: process.env.OPENAI_API_KEY,
-      base: process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1",
-      model: process.env.OPENAI_MODEL ?? "gpt-4o-mini",
-    };
-  }
-  if (process.env.XAI_API_KEY) {
-    return {
-      key: process.env.XAI_API_KEY,
-      base: process.env.XAI_BASE_URL ?? "https://api.x.ai/v1",
-      model: process.env.XAI_MODEL ?? "grok-3",
-    };
-  }
-  return null;
+function aiConfigured(): boolean {
+  return Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN);
+}
+
+async function guestId(): Promise<string> {
+  const jar = await cookies();
+  const existing = jar.get(GUEST_COOKIE)?.value;
+  if (existing) return existing;
+  const created = randomBytes(16).toString("hex");
+  jar.set(GUEST_COOKIE, created, { httpOnly: true, sameSite: "lax", secure: true, path: "/", maxAge: 60 * 60 * 24 * 400 });
+  return created;
+}
+
+async function workersComplete(system: string, user: string): Promise<string | null> {
+  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
+  const token = process.env.CLOUDFLARE_API_TOKEN;
+  if (!account || !token) return null;
+  const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${MODEL}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
+  });
+  if (!response.ok) return null;
+  const payload = (await response.json()) as { result?: { response?: string } };
+  return payload.result?.response ?? null;
 }
 
 export async function GET() {
-  return Response.json({ configured: Boolean(process.env.OPENAI_API_KEY || process.env.XAI_API_KEY) });
+  return Response.json({ configured: aiConfigured(), mode: aiConfigured() ? "workers-ai" : "course-library" });
 }
 
 export async function POST(request: Request) {
-  const settings = configured();
-  if (!settings) {
-    return Response.json(
-      { configured: false, message: "The tutor is not configured. Set OPENAI_API_KEY, or XAI_API_KEY, on the server." },
-      { status: 503 },
-    );
+  const body = (await request.json().catch(() => ({}))) as { messages?: { role?: string; content?: string }[]; explainLikeBeginner?: boolean };
+  const question = (body.messages ?? []).filter((message) => message?.role === "user" && typeof message.content === "string").at(-1)?.content?.trim() ?? "";
+  if (!question) {
+    const empty = await composeTutorReply({
+      question: "lesson",
+      beginner: false,
+      role: "guest",
+      personal: 0,
+      global: 0,
+      configured: false,
+      complete: async () => null,
+    });
+    return Response.json({ ...empty, answer: "Ask a question about a debit, a VAT invoice, a tax group, or a foreign-currency sale." });
   }
 
-  const body = (await request.json()) as Incoming;
-  const messages = (body.messages ?? [])
-    .filter((message) => message && (message.role === "user" || message.role === "assistant") && typeof message.content === "string")
-    .slice(-12)
-    .map((message) => ({ role: message.role, content: message.content.slice(0, 4000) }));
+  const user = await readSession();
+  const subject = user ? `user:${user.id}` : `guest:${createHash("sha256").update(await guestId()).digest("hex").slice(0, 16)}`;
+  const usage = await rpc<{ personal: number; global: number }>("getUsage", { day: dayKey(), subject });
+  const personal = usage?.personal ?? 0;
+  const global = usage?.global ?? 0;
+  const configured = aiConfigured() && usage !== null;
 
-  if (messages.length === 0 || messages[messages.length - 1]?.role !== "user") {
-    return Response.json({ configured: true, message: "Send a question first." }, { status: 400 });
-  }
-
-  const promptPath = path.join(process.cwd(), "content/tutor/system-prompt.txt");
-  let system = readFileSync(promptPath, "utf8");
-  if (body.explainLikeBeginner) {
-    system += "\n\nThe learner pressed Explain Like I'm a Beginner. Use a very simple story, short sentences, and one AED example. Keep the required opening sentence.";
-  }
-
-  const response = await fetch(`${settings.base}/chat/completions`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${settings.key}`,
-      "Content-Type": "application/json",
+  const reply = await composeTutorReply({
+    question: question.slice(0, 2000),
+    beginner: Boolean(body.explainLikeBeginner),
+    role: user ? "learner" : "guest",
+    personal,
+    global,
+    configured,
+    complete: async (system, text) => {
+      await rpc("bumpUsage", { day: dayKey(), subject });
+      return workersComplete(system, text);
     },
-    body: JSON.stringify({
-      model: settings.model,
-      temperature: 0.3,
-      messages: [{ role: "system", content: system }, ...messages],
-    }),
   });
-
-  if (!response.ok) {
-    return Response.json(
-      { configured: true, message: "The tutor service rejected the request. Check the API key and model. No answer was invented." },
-      { status: 502 },
-    );
-  }
-
-  const payload = (await response.json()) as { choices?: { message?: { content?: string } }[] };
-  const answer = payload.choices?.[0]?.message?.content?.trim();
-  if (!answer) {
-    return Response.json({ configured: true, message: "The tutor returned an empty answer." }, { status: 502 });
-  }
-  return Response.json({ configured: true, answer });
+  return Response.json(reply);
 }

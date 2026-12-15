@@ -4,6 +4,8 @@ export const NAV = [
   { href: "/vat", label: "UAE VAT Academy" },
   { href: "/corporate-tax", label: "Corporate Tax Academy" },
   { href: "/simulator", label: "Business Simulator" },
+  { href: "/scenarios", label: "Branching Stories" },
+  { href: "/missions", label: "Case Missions" },
   { href: "/calculators", label: "Financial Calculators" },
   { href: "/tutor", label: "AI Accounting Tutor" },
   { href: "/templates", label: "Financial Templates" },

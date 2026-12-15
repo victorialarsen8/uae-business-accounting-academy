@@ -4,12 +4,13 @@ import modulesJson from "@/content/curriculum/modules.json";
 import { lessonsA } from "@/content/curriculum/lessons-a";
 import { lessonsB } from "@/content/curriculum/lessons-b";
 import { lessonsC } from "@/content/curriculum/lessons-c";
+import { lessonsD } from "@/content/curriculum/lessons-d";
 import type { DictionaryTerm, Lesson, ModuleMeta, RegulatoryFact } from "@/lib/content/types";
 
 export const facts = factsJson as RegulatoryFact[];
 export const terms = termsJson as DictionaryTerm[];
 export const modules = modulesJson as ModuleMeta[];
-export const lessons: Lesson[] = [...lessonsA, ...lessonsB, ...lessonsC];
+export const lessons: Lesson[] = [...lessonsA, ...lessonsB, ...lessonsC, ...lessonsD];
 
 export function getModule(id: string): ModuleMeta | undefined {
   return modules.find((module) => module.id === id);

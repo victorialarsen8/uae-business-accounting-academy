@@ -574,5 +574,77 @@
     "lastVerified": "2026-12-14",
     "scope": "Federal",
     "status": "verified"
+  },
+  {
+    "id": "ct-tax-group",
+    "title": "Corporate tax group ownership",
+    "statement": "A resident parent and one or more resident subsidiaries may apply to be taxed as one tax group when the parent holds at least 95% of the share capital, at least 95% of the voting rights, and at least 95% of the profits and net assets. The members are juridical persons, none of them is an exempt person or a Qualifying Free Zone Person, and they share a financial year and the same accounting standards. The parent files one return for the group. This is not the same thing as a VAT group.",
+    "legalBasis": "Federal Decree-Law No. 47 of 2022, tax group provisions",
+    "sourceName": "Ministry of Finance consolidated corporate tax law",
+    "sourceUrl": "https://mof.gov.ae/wp-content/uploads/2026/01/Federal-Decree-Law-No.-47-of-2022-and-its-amendments-en-v13.1.26.pdf",
+    "effectiveDate": "2023-06-01",
+    "lastVerified": "2026-12-15",
+    "scope": "Federal",
+    "status": "verified"
+  },
+  {
+    "id": "ct-qualifying-group",
+    "title": "Qualifying group relief",
+    "statement": "A transfer of assets or liabilities between two taxable persons can be treated as at no gain and no loss when they are members of a qualifying group. The ownership test in the law is at least 75%, held directly or indirectly by one in the other, or by a third person in both. Exempt persons and Qualifying Free Zone Persons are outside the relief. The law can claw the relief back if the asset or the relationship leaves the group. This edition does not quote that clawback period. A qualifying group is not, by itself, a tax group.",
+    "legalBasis": "Federal Decree-Law No. 47 of 2022, qualifying group provisions",
+    "sourceName": "Ministry of Finance consolidated corporate tax law",
+    "sourceUrl": "https://mof.gov.ae/wp-content/uploads/2026/01/Federal-Decree-Law-No.-47-of-2022-and-its-amendments-en-v13.1.26.pdf",
+    "effectiveDate": "2023-06-01",
+    "lastVerified": "2026-12-15",
+    "scope": "Federal",
+    "status": "to-be-verified"
+  },
+  {
+    "id": "vat-tax-group",
+    "title": "VAT tax group",
+    "statement": "Two or more persons may apply to the FTA to be treated as a single taxable person. One member is the representative and files the return. Supplies between members are generally disregarded for VAT. The law and the Executive Regulations require a connection of control and an establishment in the UAE. This edition does not quote a control percentage. A VAT group does not consolidate the companies' profit for the owners, and it is not a corporate tax group.",
+    "legalBasis": "Federal Decree-Law No. 8 of 2017, tax group provisions, and the Executive Regulations",
+    "sourceName": "Federal Tax Authority consolidated VAT Decree-Law",
+    "sourceUrl": "https://tax.gov.ae/datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%208%20of%202017%20and%20amendments%20-%20publishing%2028%2011%202025.pdf",
+    "effectiveDate": "2018-01-01",
+    "lastVerified": "2026-12-15",
+    "scope": "Federal",
+    "status": "to-be-verified"
+  },
+  {
+    "id": "vat-export-zero",
+    "title": "Zero-rating of exports",
+    "statement": "Qualifying exports of goods and of services can be zero-rated under Article 45 when the conditions in that article and the Executive Regulations are met. A zero rate is still a taxable supply, so input VAT can generally be recovered. An invoice that merely says export does not create the zero rate. This card does not restate every condition.",
+    "legalBasis": "Federal Decree-Law No. 8 of 2017, Article 45, and the Executive Regulations",
+    "sourceName": "Federal Tax Authority consolidated VAT Decree-Law",
+    "sourceUrl": "https://tax.gov.ae/datafolder/Files/Legislation/2025/Federal%20Decree-Law%20No.%208%20of%202017%20and%20amendments%20-%20publishing%2028%2011%202025.pdf",
+    "effectiveDate": "2018-01-01",
+    "lastVerified": "2026-12-15",
+    "scope": "Federal",
+    "status": "verified"
+  },
+  {
+    "id": "aed-usd-peg",
+    "title": "The dirham and the US dollar",
+    "statement": "The UAE dirham is pegged to the US dollar by the Central Bank of the UAE. This academy does not quote a dealing rate. Book each foreign-currency transaction at the rate actually obtained, and revalue open monetary balances at the closing rate used in the accounts. A dollar balance usually moves very little against the dirham because of the peg. A euro or sterling balance does not have that peg.",
+    "legalBasis": "Central Bank of the UAE exchange-rate policy",
+    "sourceName": "Central Bank of the UAE",
+    "sourceUrl": "https://www.centralbank.ae/en/forex-eibor/exchange-rates/",
+    "effectiveDate": "2023-06-01",
+    "lastVerified": "2026-12-15",
+    "scope": "Federal",
+    "status": "to-be-verified"
+  },
+  {
+    "id": "ct-treaties",
+    "title": "Double tax treaties",
+    "statement": "The UAE has double tax treaties with other countries. Whether a treaty changes the tax depends on residence, the type of income, and the treaty text. This edition does not quote a treaty rate or a list of countries. Read the treaty and the corporate tax law together before relying on relief.",
+    "legalBasis": "UAE double tax treaty network, read with Federal Decree-Law No. 47 of 2022",
+    "sourceName": "Ministry of Finance",
+    "sourceUrl": "https://mof.gov.ae/en/public-finance/international-relations/double-taxation-agreements/",
+    "effectiveDate": "2023-06-01",
+    "lastVerified": "2026-12-15",
+    "scope": "Federal",
+    "status": "to-be-verified"
   }
 ]
