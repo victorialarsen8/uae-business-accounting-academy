@@ -1,10 +1,10 @@
 import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { readSession } from "@/lib/auth/http";
-import { rpc } from "@/lib/data/rpc";
+import { dataConfigured, rpc } from "@/lib/data/rpc";
 import { composeTutorReply } from "@/lib/tutor/reply";
 
-const MODEL = process.env.CLOUDFLARE_AI_MODEL || "@cf/meta/llama-3.1-8b-instruct";
+const MODEL = process.env.CLOUDFLARE_AI_MODEL || "@cf/meta/llama-3.1-8b-instruct-fast";
 const GUEST_COOKIE = "uaa_guest";
 
 function dayKey(): string {
@@ -12,7 +12,7 @@ function dayKey(): string {
 }
 
 function aiConfigured(): boolean {
-  return Boolean(process.env.CLOUDFLARE_ACCOUNT_ID && process.env.CLOUDFLARE_API_TOKEN);
+  return dataConfigured();
 }
 
 async function guestId(): Promise<string> {
@@ -25,17 +25,9 @@ async function guestId(): Promise<string> {
 }
 
 async function workersComplete(system: string, user: string): Promise<string | null> {
-  const account = process.env.CLOUDFLARE_ACCOUNT_ID;
-  const token = process.env.CLOUDFLARE_API_TOKEN;
-  if (!account || !token) return null;
-  const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${MODEL}`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
-  });
-  if (!response.ok) return null;
-  const payload = (await response.json()) as { result?: { response?: string } };
-  return payload.result?.response ?? null;
+  const result = await rpc<{ ok?: boolean; text?: string }>("complete", { system, user, model: MODEL });
+  const text = result?.text?.trim();
+  return text || null;
 }
 
 export async function GET() {

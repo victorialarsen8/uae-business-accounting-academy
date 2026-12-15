@@ -11,6 +11,39 @@ function json(body, status = 200) {
   return Response.json(body, { status });
 }
 
+async function audioBytes(audio) {
+  if (!audio) return null;
+  if (audio instanceof Uint8Array) return audio;
+  if (audio instanceof ArrayBuffer) return new Uint8Array(audio);
+  if (typeof audio.getReader === "function") {
+    const reader = audio.getReader();
+    const chunks = [];
+    let total = 0;
+    while (true) {
+      const step = await reader.read();
+      if (step.done) break;
+      chunks.push(step.value);
+      total += step.value.byteLength;
+    }
+    const bytes = new Uint8Array(total);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return bytes;
+  }
+  if (typeof audio.arrayBuffer === "function") return new Uint8Array(await audio.arrayBuffer());
+  const encoded = audio.audio || audio.result;
+  if (typeof encoded === "string") {
+    const binary = atob(encoded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     if (request.method !== "POST") return json({ ok: false }, 405);
@@ -82,6 +115,26 @@ export default {
         const global = await env.DB.prepare("SELECT count FROM tutor_usage WHERE day = ? AND subject = ?").bind(body.day, "__global__").first();
         return json({ ok: true, personal: personal?.count ?? 0, global: global?.count ?? 0 });
       }
+      if (op === "complete") {
+        const model = String(body.model || "@cf/meta/llama-3.1-8b-instruct-fast");
+        const result = await env.AI.run(model, {
+          messages: [
+            { role: "system", content: String(body.system || "").slice(0, 12000) },
+            { role: "user", content: String(body.user || "").slice(0, 4000) },
+          ],
+        });
+        const text = typeof result === "string" ? result : (result && (result.response || result.text)) || "";
+        return json({ ok: true, text: String(text).slice(0, 8000) });
+      }
+      if (op === "speak") {
+        const text = String(body.text || "").slice(0, 500);
+        if (!text) return json({ ok: false, error: "empty" }, 400);
+        const voice = String(body.model || "@cf/myshell-ai/melotts");
+        const audio = await env.AI.run(voice, { prompt: text, lang: "en", text });
+        const bytes = await audioBytes(audio);
+        if (!bytes || !bytes.length) return json({ ok: false, error: "audio" }, 502);
+        return new Response(bytes, { headers: { "content-type": "audio/mpeg", "cache-control": "no-store" } });
+      }
       if (op === "bumpUsage") {
         await env.DB.prepare(
           "INSERT INTO tutor_usage (day, subject, count) VALUES (?, ?, 1) ON CONFLICT(day, subject) DO UPDATE SET count = count + 1",
@@ -97,7 +150,7 @@ export default {
     } catch (error) {
       const message = String(error && error.message ? error.message : error);
       if (message.includes("UNIQUE")) return json({ ok: false, error: "exists" }, 409);
-      return json({ ok: false, error: "store" }, 500);
+      return json({ ok: false, error: message.slice(0, 300) }, 500);
     }
   },
 };
