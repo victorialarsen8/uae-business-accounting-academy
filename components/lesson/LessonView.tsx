@@ -11,6 +11,7 @@ import { NextCue } from "@/components/guidance/NextCue";
 import { FactList, VisualBlock } from "@/components/content/Blocks";
 import { DoneMark, doneCardStyle } from "@/components/completion/DoneMark";
 import { BankStatementNote, firstBankAccountParagraph } from "@/components/lesson/BankStatementNote";
+import { VatRecoveryNote } from "@/components/lesson/VatRecoveryNote";
 import { GuestPulse } from "@/components/guests/GuestPulse";
 import { ListenPlayer } from "@/components/listen/ListenPlayer";
 import { LessonSimulation } from "@/components/simulations/Sims";
@@ -217,6 +218,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
             </div>
           ))}
         </dl>
+        {lesson.id === "m03-debits-credits" ? <VatRecoveryNote /> : null}
       </section>
 
       <VisualBlock visual={lesson.visual} />

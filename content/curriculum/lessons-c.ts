@@ -202,7 +202,7 @@ export const lessonsC: Lesson[] = [
       { term: "WPS", definition: "Wage Protection System." },
       { term: "Advance", definition: "Money lent to the employee. An asset until it is repaid or deducted." },
     ],
-    whyItMatters: "Payroll is often the largest cost in a services or events company, and the one most likely to be paid from the wrong legal entity.",
+    whyItMatters: "Payroll is often the largest cost in a clinic, a shop or a restaurant, and the one most likely to be paid from the wrong legal entity.",
     steps: [
       { title: "Split basic and allowances in the contract and in the sheet", detail: "Gratuity uses basic wage only." },
       { title: "Post the gross as an expense", detail: "Do not net it against capital." },
@@ -391,10 +391,10 @@ export const lessonsC: Lesson[] = [
       { term: "Working capital", definition: "Current assets minus current liabilities." },
       { term: "Variance", definition: "Actual minus budget." },
     ],
-    whyItMatters: "Events businesses are lumpy. A budget that assumes even months will not warn you about the empty summer. A cash forecast will.",
+    whyItMatters: "Restaurants and shops are lumpy. A budget that assumes even months will not warn you about the empty summer. A cash forecast will.",
     steps: [
       { title: "Budget revenue net of VAT", detail: "VAT is not income and is not a cost if it is recoverable." },
-      { title: "Budget the direct costs of that revenue", detail: "Then the overheads you will have even if a show is cancelled." },
+      { title: "Budget the direct costs of that revenue", detail: "Then the overheads you will have even if a booking is cancelled." },
       { title: "Forecast cash from invoices' due dates", detail: "Not from the month you hope the client feels generous." },
     ],
     scenario: {
@@ -443,17 +443,17 @@ export const lessonsC: Lesson[] = [
     difficulty: "intermediate",
     minutes: 18,
     plainEnglish: [
-      "Contribution is the selling price minus the variable cost of one unit. Fixed costs are the costs you have anyway: a year's rent, a salaried coordinator. Break-even units equal fixed costs divided by contribution. If contribution is zero or negative, no volume saves you. Price above the sum of variable cost, a share of fixed cost, and the profit you actually want. A cost-benefit note for a new show is the same arithmetic with a name on it.",
-      "A department's profit depends on how you allocate shared costs. If you dump all the rent on the events team and none on talent management, events looks weak and talent looks brilliant. Write the allocation rule down: headcount, revenue, or floor area. ROI is the gain divided by what you invested. A camera bought for AED 20,000 that saves AED 5,000 of hire fees a year has a simple payback of four years. That is not a full valuation.",
+      "Contribution is the selling price minus the variable cost of one unit. Fixed costs are the costs you have anyway: a year's rent, a salaried manager. Break-even units equal fixed costs divided by contribution. If contribution is zero or negative, no volume saves you. Price above the sum of variable cost, a share of fixed cost, and the profit you actually want. A cost note for a new shop, a new clinic service, or a new dish is the same arithmetic with a name on it.",
+      "A department's profit depends on how you allocate shared costs. If you dump all the rent on the café and none on the retail counter, the café looks weak and the shop looks brilliant. Write the allocation rule down: headcount, revenue, or floor area. ROI is the gain divided by what you invested. A delivery van bought for AED 20,000 that saves AED 5,000 of hire fees a year has a simple payback of four years. That is not a full valuation.",
     ],
     terminology: [
       { term: "Contribution", definition: "Price minus variable cost." },
       { term: "Break-even", definition: "The sales volume where contribution equals fixed costs." },
       { term: "ROI", definition: "Gain divided by the amount invested." },
     ],
-    whyItMatters: "Agencies discount to win the logo and then discover the show did not cover the coordinator's salary. The break-even sum would have said so before the contract.",
+    whyItMatters: "A shop discounts to win the order and then discovers the sale did not cover the manager's salary. The break-even sum would have said so before the contract.",
     steps: [
-      { title: "Separate variable and fixed", detail: "Freelance talent for that show is variable. The office rent is fixed." },
+      { title: "Separate variable and fixed", detail: "Ingredients for that dish, or the goods in that sale, are variable. The shop rent is fixed." },
       { title: "Compute contribution per job or per unit", detail: "If it is thin, volume will not help much." },
       { title: "Add the profit you need, then look at the market", detail: "A calculated price the market will not pay is a different business, not a rounding error." },
     ],
@@ -643,7 +643,7 @@ export const lessonsC: Lesson[] = [
     scenario: {
       title: "The new IBAN",
       place: "Dubai",
-      narrative: "A regular venue emails a new bank account from a slightly different address. The production manager is about to pay AED 80,000. The control is a phone call to the venue's known number before the transfer. The email was not the venue.",
+      narrative: "A regular supplier emails a new bank account from a slightly different address. The shop manager is about to pay AED 80,000. The control is a phone call to the supplier's known number before the transfer. The email was not the supplier.",
       rows: [
         { label: "Amount at risk", value: "AED 80,000" },
         { label: "Control", value: "Call-back on a known number" },

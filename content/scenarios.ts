@@ -46,12 +46,12 @@ export const SCENARIOS: Scenario[] = [
         choices: [
           { id: "expense", label: "Book it as a business meal", next: "expense-end", points: 0, consequence: "The company just paid for a private dinner, and the books call it a cost." },
           { id: "shareholder", label: "Book it as owed by the shareholder", next: "good-end", points: 2, consequence: "The company is repaid in the books. Profit is not touched." },
-          { id: "ignore", label: "Leave it until year end", next: "ignore-end", points: 0, consequence: "The bank will not match, and the dinner hides inside the difference." },
+          { id: "ignore", label: "Leave it until year end", next: "ignore-end", points: 0, consequence: "The company bank account will not match, and the dinner hides inside the difference." },
         ],
       },
       "good-end": { type: "end", title: "The company stays separate", debrief: "The best path is to record the private spend as owed by the owner, not as an expense. A company card does not turn a family dinner into a business cost.", best: true },
       "expense-end": { type: "end", title: "Profit is too low", debrief: "Calling it a business meal understates profit and mixes two people. The best path was a shareholder balance.", best: false },
-      "ignore-end": { type: "end", title: "The bank will not tie", debrief: "Waiting hides the item. Record it now, as owed by the shareholder.", best: false },
+      "ignore-end": { type: "end", title: "The bank account will not tie", debrief: "Waiting hides the item. Record it now, as owed by the shareholder.", best: false },
     },
   },
   {
@@ -137,7 +137,7 @@ export const SCENARIOS: Scenario[] = [
         ],
       },
       good: { type: "end", title: "Two pictures", debrief: "The best path keeps profit and cash apart. The invoice can be revenue before the dirham arrives. Say both.", best: true },
-      bad: { type: "end", title: "The bank is not the profit", debrief: "A quiet bank can sit next to a real profit, or the reverse. Start with the accrual picture, then explain the cash.", best: false },
+      bad: { type: "end", title: "The bank account is not the profit", debrief: "A quiet bank account can sit next to a real profit, or the reverse. Start with the accrual picture, then explain the cash.", best: false },
     },
   },
   {
@@ -260,13 +260,13 @@ export const SCENARIOS: Scenario[] = [
     moduleId: "m11",
     title: "The quote that cannot pay the rent",
     difficulty: "intermediate",
-    intro: "A job would bring AED 40,000 of revenue. Direct costs are AED 36,000. The monthly rent, shared across jobs, needs more than the AED 4,000 left.",
+    intro: "A café catering job would bring AED 40,000 of revenue. Direct costs, the food and the extra staff, are AED 36,000. The monthly rent, shared across jobs, needs more than the AED 4,000 left.",
     start: "start",
     nodes: {
       start: {
         type: "choice",
         prompt: "What do you tell the owner before they sign?",
-        scene: "The quote is on the screen, exclusive of VAT.",
+        scene: "A café in Dubai. The catering quote is on the screen, exclusive of VAT.",
         choices: [
           { id: "gross", label: "Gross profit is positive, so take it", next: "bad", points: 0, consequence: "The job does not cover its share of the office." },
           { id: "full", label: "Show the AED 4,000 left, then the rent it still has to help pay", next: "good", points: 2, consequence: "They see contribution, not a victory." },
