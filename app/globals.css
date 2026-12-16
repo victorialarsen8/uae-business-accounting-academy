@@ -48,6 +48,11 @@ body {
   font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
 
+:focus-visible {
+  outline: 2px solid #8d6b32;
+  outline-offset: 2px;
+}
+
 h1, h2, .font-display {
   font-family: var(--font-display), Georgia, serif;
 }

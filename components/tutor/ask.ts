@@ -16,7 +16,7 @@ export async function askTutor(input: {
   });
   const payload = (await response.json()) as { answer?: string; links?: { title: string; href: string }[]; remaining?: number };
   return {
-    answer: payload.answer?.trim() || "Here is the closest place to start: open Learn Accounting and search for one word from your question.",
+    answer: payload.answer?.trim() || "The tutor did not answer. Open Lessons and search for one word from your question.",
     links: payload.links,
     remaining: payload.remaining,
   };

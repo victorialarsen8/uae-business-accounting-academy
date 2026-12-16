@@ -16,7 +16,8 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleI
   const items = lessonsInModule(course.id);
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-xs tracking-[0.18em] text-gold uppercase">Module {course.number}</p>
+      <Link href="/learn" className="text-sm text-gold">Back to lessons</Link>
+      <p className="mt-3 text-xs tracking-[0.18em] text-gold uppercase">Module {course.number}</p>
       <h1 className="font-display mt-2 text-5xl">{course.title}</h1>
       <p className="mt-3 leading-7">{course.summary}</p>
       <p className="mt-3 text-sm text-muted">{course.level} · {moduleMinutes(course.id)} min from the lesson estimates · {course.prerequisites}</p>

@@ -6,7 +6,7 @@ import { SCENARIOS } from "@/content/scenarios";
 const origin = "https://uae-business-accounting-academy.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "/start", "/dashboard", "/learn", "/sign-in", "/sign-up", "/vat", "/corporate-tax", "/simulator", "/scenarios", "/missions", "/calculators", "/tutor", "/templates", "/compliance", "/dictionary", "/quizzes", "/progress"];
+  const staticPaths = ["", "/start", "/welcome", "/dashboard", "/learn", "/sign-in", "/sign-up", "/account", "/vat", "/corporate-tax", "/simulator", "/scenarios", "/missions", "/calculators", "/tutor", "/templates", "/compliance", "/dictionary", "/quizzes", "/progress"];
   return [
     ...staticPaths.map((path) => ({ url: `${origin}${path || "/"}`, changeFrequency: "weekly" as const, priority: path === "" ? 1 : 0.7 })),
     ...modules.map((module) => ({ url: `${origin}/learn/${module.id}`, changeFrequency: "monthly" as const, priority: 0.6 })),

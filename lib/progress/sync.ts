@@ -23,6 +23,7 @@ export function sanitizeAcademyData(input: unknown): AcademyData {
     scenarios: raw.scenarios && typeof raw.scenarios === "object" ? raw.scenarios : {},
     pathId: raw.pathId === "beginner" || raw.pathId === "owner" || raw.pathId === "advanced" ? raw.pathId : undefined,
     guideId: typeof raw.guideId === "string" && /^[a-z0-9-]{1,40}$/.test(raw.guideId) ? raw.guideId : undefined,
+    welcomed: raw.welcomed === true,
   };
 }
 

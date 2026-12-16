@@ -3,6 +3,7 @@ import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_LINE, OWNER_NAME } fro
 import { DEFAULT_GUIDE_ID, GUIDE_CHARACTERS } from "@/lib/characters";
 import { sanitizeAcademyData } from "@/lib/progress/sync";
 import { courseAction, lessonCanComplete, lessonStepLabel, moduleAction } from "@/lib/learn/flow";
+import { accountStartLabel, emptyProgressCopy, firstLessonMinutes, postAuthPath } from "@/lib/welcome";
 import { questionsLeft } from "@/lib/tutor/allowance";
 import { tutorPageContext } from "@/lib/tutor/page-context";
 import { isNextLesson } from "@/lib/guidance";
@@ -198,6 +199,19 @@ describe("levels, listen, stories and missions", () => {
     expect(lessonCanComplete(3, false)).toBe(false);
     expect(lessonCanComplete(3, true)).toBe(true);
     expect(lessonStepLabel(1)).toBe("Step 2 of 5");
+    expect(postAuthPath("sign-up", fresh)).toBe("/welcome");
+    expect(postAuthPath("sign-in", fresh)).toBe("/welcome");
+    expect(postAuthPath("sign-in", { ...fresh, welcomed: true })).toBe("/dashboard");
+    const withProgress = { ...fresh, completedLessons: { "m01-what-accounting-is": "2026-12-16" } };
+    expect(postAuthPath("sign-in", withProgress)).toBe("/dashboard");
+    expect(postAuthPath("sign-up", withProgress)).toBe("/welcome");
+    expect(accountStartLabel(fresh).label).toBe("Start course");
+    expect(accountStartLabel(fresh).href).toBe("/learn/m01/m01-what-accounting-is");
+    expect(accountStartLabel(withProgress).label.startsWith("Continue: ")).toBe(true);
+    expect(firstLessonMinutes()).toBe(16);
+    expect(emptyProgressCopy()).toContain("16 minutes");
+    expect(readFileSync("app/account/page.tsx", "utf8")).toContain("Settings");
+    expect(readFileSync("components/auth/AuthCard.tsx", "utf8")).toContain("postAuthPath");
     expect(GUIDE_CHARACTERS.map((character) => character.id)).toEqual([DEFAULT_GUIDE_ID]);
     expect(GUIDE_CHARACTERS[0].poses).toEqual(["introduce", "teach", "calculate", "celebrate", "think", "complete"]);
     expect(sanitizeAcademyData({ guideId: "founder-default" }).guideId).toBe("founder-default");

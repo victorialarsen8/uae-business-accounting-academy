@@ -56,7 +56,8 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   return (
     <article className="mx-auto max-w-3xl space-y-8 pb-28 md:pb-0">
       <header className={`rounded-3xl p-1 ${justDone ? "just-done" : ""}`} style={doneCardStyle(finished, data.completionColor)}>
-        <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
+        <p className="text-sm"><Link className="text-gold" href={course ? `/learn/${course.id}` : "/learn"}>{course ? `Back to ${course.title}` : "Back to lessons"}</Link></p>
+        <p className="mt-3 text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-line px-2 py-0.5 text-xs">{difficultyLabel(lesson.difficulty)}</span>
           {recorded || finished ? <DoneMark color={data.completionColor} /> : null}

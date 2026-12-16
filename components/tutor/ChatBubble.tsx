@@ -42,7 +42,7 @@ export function ChatBubble() {
       if (typeof result.remaining === "number") setRemaining(result.remaining);
       setTurns([...history, { role: "assistant", content: result.answer, links: result.links }]);
     } catch {
-      setTurns([...history, { role: "assistant", content: "The course library is the place to look. Open Learn Accounting and search for one word from your question." }]);
+      setTurns([...history, { role: "assistant", content: "The tutor could not be reached. Try again, or open Lessons and search for one word from your question." }]);
     }
     setBusy(false);
   }
