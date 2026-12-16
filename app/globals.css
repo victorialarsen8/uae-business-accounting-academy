@@ -123,6 +123,61 @@ h1, h2, .font-display {
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
+@keyframes guide-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes guide-bounce {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-8px); }
+}
+
+@keyframes guide-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes guide-say-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.guide {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.guide-avatar {
+  gap: 0;
+}
+
+.guide-idle img,
+.guide-think img {
+  animation: guide-float 3.2s ease-in-out infinite;
+}
+
+.guide-celebrate img {
+  animation: guide-bounce 0.7s ease;
+}
+
+.guide-introduce img {
+  animation: guide-in 0.45s ease both;
+}
+
+.guide-say {
+  max-width: 16rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem 1rem 1rem 0.35rem;
+  background: var(--paper);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  animation: guide-say-in 0.4s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .next-cue > a,
   .next-cue > button,
@@ -139,5 +194,13 @@ h1, h2, .font-display {
   .next-cue > button,
   .next-up {
     box-shadow: 0 0 0 2px #8d6b32;
+  }
+
+  .guide-idle img,
+  .guide-think img,
+  .guide-celebrate img,
+  .guide-introduce img,
+  .guide-say {
+    animation: none;
   }
 }

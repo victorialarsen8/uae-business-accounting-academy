@@ -7,6 +7,7 @@ import { useAcademy } from "@/components/academy/AcademyProvider";
 import { modules } from "@/lib/content/index";
 import { PATHS } from "@/lib/paths";
 import { CourseCta } from "@/components/actions/Actions";
+import { Guide } from "@/components/guide/Guide";
 import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_PURPOSE } from "@/lib/brand";
 import { courseAction } from "@/lib/learn/flow";
 import { recommendedLesson } from "@/lib/progress";
@@ -70,6 +71,7 @@ export function Landing() {
             <p className="font-display mt-4 text-3xl leading-tight md:text-4xl">Learn the books behind a UAE business.</p>
             <p className="mt-5 max-w-xl text-lg leading-8 text-muted">{AUDIENCE_LINE}</p>
             <p className="mt-3 text-sm text-muted">In dirhams. Educational, not a filing.</p>
+            <Guide pose="introduce" say="I'll walk you through the books." className="mt-6" />
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {returning ? (
                 <Link href={continueHref} className="rounded-full bg-[#6e1d2b] px-5 py-3 text-sm text-[#fbf7f0]">Continue where you left off</Link>

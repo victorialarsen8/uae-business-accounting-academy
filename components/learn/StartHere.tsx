@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { CourseCta, PathButton } from "@/components/actions/Actions";
+import { Guide } from "@/components/guide/Guide";
+import { GuidePicker } from "@/components/guide/GuidePicker";
 import { AUDIENCE_LINE } from "@/lib/brand";
 import { lessons, modules } from "@/lib/content/index";
 import { moduleMinutes } from "@/lib/learn/intro";
@@ -22,6 +26,10 @@ export function StartHere({ compact = false }: { compact?: boolean }) {
           The academy teaches the books of a UAE company: the accounting equation, documents, the three statements, VAT at 5%, corporate tax at 0% up to AED 375,000 and 9% above, and the group questions that come after that. It is educational. It does not file anything with the FTA.
         </p>
         <p className="mt-4 max-w-2xl leading-7">{AUDIENCE_LINE}</p>
+        <Guide pose="introduce" say="Pick a path, then tap Start course." className="mt-6" />
+        <div className="mt-6">
+          <GuidePicker prompt />
+        </div>
         <div className="mt-6">
           <CourseCta />
         </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { primaryClass, secondaryClass } from "@/components/actions/Actions";
+import { Guide } from "@/components/guide/Guide";
 import { ChoiceOption } from "@/components/choices/ChoiceOption";
 import { NextCue } from "@/components/guidance/NextCue";
 import { FactList, VisualBlock } from "@/components/content/Blocks";
@@ -84,6 +85,11 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           <Link href="/simulator" className="rounded-full border border-line px-3 py-1 text-sm">Open the simulator</Link>
         </div>
       </header>
+
+      <Guide
+        pose={recorded ? "celebrate" : !begun ? "introduce" : step === 3 ? "calculate" : "teach"}
+        say={!begun ? "Tap Start to begin" : recorded ? "Lesson complete." : undefined}
+      />
 
       {!begun ? (
         <NextCue cueKey={`start-${lesson.id}`}>
@@ -199,7 +205,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       </div>
 
       {begun ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-2 border-t border-line bg-paper px-4 py-3 md:static md:border-0 md:bg-transparent md:px-0">
+        <div className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-2 border-t border-line bg-paper px-4 py-3 md:static md:z-auto md:mr-96 md:border-0 md:bg-transparent md:px-0">
           {step > 0 ? <button type="button" className={secondaryClass} onClick={() => setStep((current) => current - 1)}>Back</button> : null}
           {step < LESSON_STEP_COUNT - 1 ? (
             <NextCue cueKey={`next-${lesson.id}-${step}`}>
@@ -305,7 +311,12 @@ function Exercise({ exercise }: { exercise: LessonExercise }) {
           ))}
         </div>
       ) : null}
-      {feedback ? <p className={`mt-3 text-sm leading-6 ${ok ? "text-good" : "text-bad"}`}>{ok ? "That holds." : "Not yet."} {feedback}</p> : null}
+      {feedback ? (
+        <div className="mt-3">
+          <Guide pose={ok ? "celebrate" : "think"} say={ok ? "That holds." : "Let's check that."} />
+          <p className={`mt-2 text-sm leading-6 ${ok ? "text-good" : "text-bad"}`}>{ok ? "That holds." : "Not yet."} {feedback}</p>
+        </div>
+      ) : null}
     </section>
   );
 }
@@ -376,7 +387,8 @@ function Quiz({ lessonId, questions, onAnswered }: { lessonId: string; questions
       {picked === null && selected !== null ? <NextCue cueKey={`${index}-${selected}`}><button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={reveal}>Check answer</button></NextCue> : null}
       {picked !== null ? (
         <div className="mt-3">
-          <p className={`text-sm leading-6 ${picked === question.answer ? "text-good" : "text-bad"}`}>
+          <Guide pose={picked === question.answer ? "celebrate" : "think"} say={picked === question.answer ? "That's the one." : "Let's check that."} />
+          <p className={`mt-2 text-sm leading-6 ${picked === question.answer ? "text-good" : "text-bad"}`}>
             {picked === question.answer ? "Correct." : `The better answer is: ${question.choices[question.answer]}`} {question.why}
           </p>
           <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={next}>

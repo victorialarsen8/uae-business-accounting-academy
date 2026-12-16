@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { Guide } from "@/components/guide/Guide";
 import {
   breakEven,
   budgetVariance,
@@ -56,6 +57,7 @@ export function Calculators() {
     <div className="mx-auto max-w-5xl">
       <p className="text-xs tracking-[0.18em] text-gold uppercase">Dirhams, fils, and the sourced rates</p>
       <h1 className="font-display mt-2 text-5xl">Financial calculators</h1>
+      <Guide pose="calculate" say="Change a figure and watch the result." className="mt-4" />
       <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
         Standard VAT is {formatPercent(RATES.vatStandardRate)}. Corporate tax is {formatPercent(RATES.ctHeadlineRate)} above AED {RATES.ctZeroBandAed.toLocaleString("en-US")}. Each tool shows the formula and what the result means. None of them files a return.
       </p>

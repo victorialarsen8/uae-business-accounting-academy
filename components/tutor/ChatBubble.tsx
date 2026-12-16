@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { tutorPageContext } from "@/lib/tutor/page-context";
+import { Guide } from "@/components/guide/Guide";
 import { askTutor, type TutorTurn } from "@/components/tutor/ask";
 
 export function ChatBubble() {
@@ -73,12 +74,10 @@ export function ChatBubble() {
       <button
         type="button"
         aria-label="Open The Financial Founder chat"
-        className="fixed right-4 bottom-28 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#6e1d2b] text-[#fbf7f0] shadow-lg md:bottom-8"
+        className="fixed right-4 bottom-28 z-30 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#6e1d2b] text-[#fbf7f0] shadow-lg md:bottom-8"
         onClick={() => { setOpen(true); setMinimised(false); }}
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-current stroke-[1.7]">
-          <path d="M5 6.5h14v9H8l-3 3z" />
-        </svg>
+        <Guide pose="teach" size="avatar" />
       </button>
     );
   }
@@ -101,6 +100,7 @@ export function ChatBubble() {
       className="fixed inset-x-0 bottom-16 z-30 flex max-h-[70vh] flex-col rounded-t-3xl border border-line bg-paper shadow-2xl md:inset-x-auto md:right-4 md:bottom-8 md:w-96 md:rounded-3xl"
     >
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
+        <Guide pose="teach" size="avatar" />
         <p className="min-w-0 flex-1 truncate text-sm"><span className="block text-[0.65rem] tracking-[0.14em] text-gold uppercase">The Financial Founder</span>Ask about {page.title}</p>
         <button type="button" className="text-sm text-muted" onClick={() => setMinimised(true)}>Minimise</button>
         <button type="button" className="text-sm" aria-label="Close tutor chat" onClick={() => { setOpen(false); setMinimised(false); }}>Close</button>

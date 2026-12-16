@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { CompletionSettings } from "@/components/completion/CompletionSettings";
+import { GuidePicker } from "@/components/guide/GuidePicker";
 import { LevelProgress } from "@/components/learn/LevelProgress";
 import { completionRatio, quizAverage } from "@/lib/progress";
 
@@ -58,6 +59,7 @@ export default function AccountPage() {
         <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => void saveName()}>Save name</button>
         {message ? <p className="mt-2 text-sm">{message}</p> : null}
       </section>
+      <GuidePicker />
       <CompletionSettings />
       {user ? (
         <section className="panel p-5">

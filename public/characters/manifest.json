@@ -1,0 +1,11 @@
+{
+  "characters": [
+    {
+      "id": "founder-default",
+      "label": "The Founder",
+      "gender": "female",
+      "thumbnail": "/characters/founder-default/avatar.webp",
+      "poses": ["introduce", "teach", "calculate", "celebrate", "think"]
+    }
+  ]
+}

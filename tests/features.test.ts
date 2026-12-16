@@ -1,5 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_LINE, OWNER_NAME } from "@/lib/brand";
+import { DEFAULT_GUIDE_ID, GUIDE_CHARACTERS } from "@/lib/characters";
+import { sanitizeAcademyData } from "@/lib/progress/sync";
 import { courseAction, lessonCanComplete, lessonStepLabel, moduleAction } from "@/lib/learn/flow";
 import { questionsLeft } from "@/lib/tutor/allowance";
 import { tutorPageContext } from "@/lib/tutor/page-context";
@@ -196,6 +198,12 @@ describe("levels, listen, stories and missions", () => {
     expect(lessonCanComplete(3, false)).toBe(false);
     expect(lessonCanComplete(3, true)).toBe(true);
     expect(lessonStepLabel(1)).toBe("Step 2 of 5");
+    expect(GUIDE_CHARACTERS.map((character) => character.id)).toEqual([DEFAULT_GUIDE_ID]);
+    expect(sanitizeAcademyData({ guideId: "founder-default" }).guideId).toBe("founder-default");
+    expect(sanitizeAcademyData({ guideId: "../nope" }).guideId).toBeUndefined();
+    expect(readFileSync("components/guide/Guide.tsx", "utf8")).toContain("base.webp");
+    expect(readFileSync("app/globals.css", "utf8")).toContain("guide-float");
+    expect(readFileSync("app/globals.css", "utf8")).toContain(".guide-say");
     const lessonView = readFileSync("components/lesson/LessonView.tsx", "utf8");
     expect(lessonView).toContain("Start lesson");
     expect(lessonView).toContain("Complete lesson");
