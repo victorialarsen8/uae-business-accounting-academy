@@ -405,10 +405,10 @@ export const lessonsA: Lesson[] = [
     terminology: [
       { term: "LLC", definition: "Limited liability company, the usual mainland company form for more than one owner, and often for one." },
       { term: "FZ-LLC", definition: "A free zone limited liability company. The zone's exact name for it is to be verified." },
-      { term: "FZE", definition: "An older single-shareholder free zone label in some zones. Not a separate tax category. To be verified for the zone." },
-      { term: "FZCO", definition: "An older multiple-shareholder free zone label in some zones. Not a separate tax category. To be verified for the zone." },
+      { term: "FZE", definition: "An older one-shareholder free zone label. Not a separate tax category. To be verified." },
+      { term: "FZCO", definition: "An older several-shareholder free zone label. Not a separate tax category. To be verified." },
       { term: "Branch", definition: "An office of a parent company. Not a separate legal person." },
-      { term: "Sole establishment", definition: "A business owned by one natural person, without a separate share capital in the same way as a company." },
+      { term: "Sole establishment", definition: "A business owned by one natural person, without separate share capital." },
       { term: "Activity", definition: "The licensed business the authority has approved." },
     ],
     whyItMatters: "Corporate tax registration, VAT, and whether you need audited accounts all start from who the person is. Guessing from the trade name is how groups miss a filing.",
@@ -479,7 +479,7 @@ export const lessonsA: Lesson[] = [
     takeaways: [
       "Each legal person has its own books. A branch is not a new person.",
       "FZ-LLC, FZE and FZCO are licence labels, not a tax category.",
-      "Mainland trading rights, office rules and a zone's extra audit rule are to be verified.",
+      "Trading rights and extra zone rules are to be verified.",
     ],
     factIds: ["licence-authorities", "ct-transfer-pricing", "ct-qfzp", "ct-de-minimis", "vat-free-zone-not-exempt", "vat-designated-zone-list"],
   },
@@ -609,7 +609,12 @@ export const lessonsA: Lesson[] = [
     },
     exercise: {
       type: "journal",
-      prompt: "Record the rent payment above.",
+      prompt: "Record this rent payment. Assign each line a debit or a credit.",
+      facts: [
+        { label: "Rent, excluding VAT", value: "AED 18,000" },
+        { label: "VAT at 5%, recoverable", value: "AED 900" },
+        { label: "Paid from the company bank account", value: "AED 18,900" },
+      ],
       lines: [
         { account: "Rent expense", side: "debit", amountAed: 18000 },
         { account: "Input VAT", side: "debit", amountAed: 900 },
@@ -636,7 +641,7 @@ export const lessonsA: Lesson[] = [
         why: "Registered, tax invoice, and use for taxable supplies. The AED 900 is input VAT. An unregistered business, or a cost used only for exempt supplies such as residential rent, could not recover it.",
       },
       {
-        prompt: "In that same entry, share capital is:",
+        prompt: "Shareholders pay AED 10,000 of share capital into the company bank account. In that entry, share capital is:",
         choices: ["Debited", "Credited", "An expense"],
         answer: 1,
         why: "Equity increased. Equity increases with a credit.",

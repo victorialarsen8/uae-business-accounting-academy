@@ -20,6 +20,7 @@ import { lessons, modules } from "@/lib/content/index";
 import { choiceOptionClass, choiceVisual } from "@/lib/choices";
 import { cardIndexAt } from "@/lib/listen/cues";
 import { lessonObjectives, moduleMinutes, whyLine } from "@/lib/learn/intro";
+import { LISTEN_SPEEDS } from "@/lib/listen/playback";
 import { listenScript, listenScriptHash } from "@/lib/listen/script";
 import { PATHS } from "@/lib/paths";
 import { courseSize, courseSizeLabel, courseSizeModulesLead, courseSizeShort } from "@/lib/learn/outline";
@@ -161,6 +162,19 @@ describe("levels, listen, stories and missions", () => {
     }
     const advanced = PATHS.find((path) => path.id === "advanced");
     expect(advanced?.lessonIds).toContain("m13-separate-books");
+    const player = readFileSync("components/listen/ListenPlayer.tsx", "utf8");
+    expect(LISTEN_SPEEDS).toEqual([0.75, 1, 1.25]);
+    expect(player).toContain("LISTEN_SPEEDS");
+    expect(player).toContain("{value}×");
+    expect(player).toContain("times speed");
+    expect(player).not.toContain("0.85");
+    for (const lesson of lessons) {
+      const closing = listenScript(lesson).cards.find((card) => card.title === "Before you go");
+      expect(closing?.text, lesson.id).toContain(`Now try the Try it in step 4 of 5: ${lesson.exercise.prompt.trim()}`);
+      expect(closing?.text, lesson.id).toContain("0.75 times speed button on the audio bar to hear it more slowly");
+      const earlier = listenScript(lesson).cards.filter((card) => card.title !== "Before you go").map((card) => card.text).join(" ");
+      expect(earlier, lesson.id).not.toMatch(/try the exercise|try this exercise|replay this more slowly|replay more slowly/i);
+    }
   });
 
   it("introduces the course, each module and each lesson from material already in the course", () => {

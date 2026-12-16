@@ -9,7 +9,7 @@ export const lessonsB: Lesson[] = [
     minutes: 18,
     plainEnglish: [
       "The profit and loss account takes the income and expense balances off the trial balance and subtracts. Revenue at the top, then the cost of goods sold, then gross profit, then operating costs, then net profit. Depreciation is an operating cost even though nobody was paid. VAT accounts do not appear here when the VAT is only collected and recovered.",
-      "A management profit and loss can be monthly. It uses the same logic as the annual one. If you change a figure, the statements in this academy's statement lab recalculate, and they tell you when the balance sheet no longer ties. That is the point of the exercise: a profit figure that does not land in equity is a broken set of books.",
+      "A management profit and loss can be monthly. It uses the same logic as the annual one. If you change a figure, the statement lab on the calculators page recalculates, and it tells you when the balance sheet no longer ties. A profit figure that does not land in equity is a broken set of books.",
     ],
     terminology: [
       { term: "Profit and loss", definition: "The report of income, expenses and profit for a period." },
@@ -561,21 +561,21 @@ export const lessonsB: Lesson[] = [
   {
     id: "m07-return-boxes",
     moduleId: "m07",
-    title: "The VAT return, box by box",
+    title: "The VAT return in plain words",
     difficulty: "advanced",
     minutes: 22,
     plainEnglish: [
       "The standard tax period is three calendar months ending on the date the FTA assigns. Do not assume you are on a calendar quarter. The return and the payment are due on the 28th day after the period ends, unless the FTA sets another date. The August 2021 FTA user guide describes the form this academy copies. If the live screen differs, the live screen wins. The guide's date is shown on the fact card so you are not misled.",
-      "Box 1 is standard-rated supplies, split by emirate, net of VAT, plus the VAT. For a business with a fixed establishment, you report the emirate of the establishment most closely connected to the supply. Box 2 is tourist refunds. Box 3 is reverse-charge supplies. Box 4 is zero-rated. Box 5 is exempt. Box 6 is goods imported through customs. Box 7 adjusts those imports. Box 9 is standard-rated expenses you recover. Box 10 is the reverse-charge VAT you recover, which cannot exceed the VAT you declared on the reverse charge and imports. The net of due tax and recoverable tax is what you pay, or the refund position.",
+      "The return lists sales and purchases in ordinary words. Standard-rated sales at 5% are split by emirate. For a business with a fixed establishment, report them in the emirate of the establishment most closely connected to the supply. Imported services, where you account for the VAT yourself, are their own line. So are tourist refunds, zero-rated sales, exempt sales, and goods that came through customs, with a separate line when the customs figures need an adjustment. On the expenses side you list the VAT on ordinary business costs you can claim back, and the reverse-charge VAT you can claim back. You cannot claim back more reverse-charge VAT than you declared as due. What you pay is the VAT due minus the VAT you can claim back. If that difference is negative, you are in a refund position. The numbered lines on the official form are listed once in this lesson, under When you file your VAT return. If the live EmaraTax screen uses different words, the live screen wins.",
     ],
     terminology: [
-      { term: "Output box", definition: "A box that reports VAT you owe." },
-      { term: "Recoverable tax", definition: "Input VAT the return allows you to deduct." },
+      { term: "VAT due", definition: "The VAT a registered business accounts for on its sales, on reverse-charge supplies, and on imports." },
+      { term: "Recoverable tax", definition: "Input VAT the return allows you to deduct from the VAT due." },
     ],
-    whyItMatters: "Directors sign returns they have never read. You should be able to point at box 1 and say which sales it came from.",
+    whyItMatters: "Directors sign returns they have never read. You should be able to point at the Dubai sales line and say which invoices it came from.",
     steps: [
       { title: "Export the sales ledger by treatment and emirate", detail: "Net and VAT separately." },
-      { title: "Export purchases and imports", detail: "Only recoverable VAT goes in boxes 9 and 10." },
+      { title: "Export purchases and imports", detail: "Only VAT you can claim back goes with the expenses and the reverse-charge recovery." },
       { title: "Cross-cast to the VAT control account", detail: "The net payable should equal output VAT minus input VAT in the ledger, after blocked VAT has been kept out." },
     ],
     scenario: {
@@ -594,17 +594,24 @@ export const lessonsB: Lesson[] = [
       caption: "Dubai VAT 10,000 plus RAK VAT 1,000 plus reverse charge 1,500, minus expenses 4,000, minus reverse-charge recovery 1,500.",
       headers: ["Piece", "VAT AED"],
       rows: [
-        ["Box 1 Dubai", "10,000"],
-        ["Box 1 Ras Al Khaimah", "1,000"],
-        ["Box 3 reverse charge", "1,500"],
-        ["Box 9 expenses", "(4,000)"],
-        ["Box 10 recovery", "(1,500)"],
-        ["Net payable", "7,000"],
+        ["Sales in Dubai (5% VAT)", "10,000"],
+        ["Sales in Ras Al Khaimah (5% VAT)", "1,000"],
+        ["VAT due on imported services (reverse charge)", "1,500"],
+        ["VAT on business expenses you can claim back", "(4,000)"],
+        ["Reverse-charge VAT claimed back", "(1,500)"],
+        ["Net VAT payable", "7,000"],
       ],
     },
     exercise: {
       type: "numeric",
-      prompt: "Using the scenario, what is the net VAT payable in dirhams?",
+      prompt: "What is the net VAT payable in dirhams?",
+      facts: [
+        { label: "Sales in Dubai (5% VAT)", value: "AED 10,000" },
+        { label: "Sales in Ras Al Khaimah (5% VAT)", value: "AED 1,000" },
+        { label: "VAT due on imported services (reverse charge)", value: "AED 1,500" },
+        { label: "VAT on business expenses you can claim back", value: "AED 4,000" },
+        { label: "Reverse-charge VAT claimed back", value: "AED 1,500" },
+      ],
       answerAed: 7000,
       why: "12,500 of output minus 5,500 of recovery is 7,000.",
       commonMistakes: [
@@ -619,7 +626,7 @@ export const lessonsB: Lesson[] = [
       { title: "Filing on the wrong stagger", detail: "Use the period in your EmaraTax account." },
     ],
     quiz: [
-      { prompt: "Box 1 is reported:", choices: ["As one UAE total only", "By emirate", "Only for Dubai"], answer: 1, why: "Standard-rated supplies are identified by emirate." },
+      { prompt: "Standard-rated sales at 5% are reported:", choices: ["As one UAE total only", "By emirate", "Only for Dubai"], answer: 1, why: "They are identified by emirate." },
       { prompt: "The return is due:", choices: ["28 days after the period ends, unless the FTA directs otherwise", "Nine months after year end", "On the last day of the period"], answer: 0, why: "Nine months is the corporate tax deadline, not the VAT deadline." },
     ],
     takeaways: ["Know your stagger and the 28-day date.", "Net in the amount column, VAT beside it.", "The ledger's VAT accounts should explain the net payable."],
@@ -633,7 +640,7 @@ export const lessonsB: Lesson[] = [
     minutes: 16,
     plainEnglish: [
       "You pay the net VAT with the return, by the same 28th day, through the means the FTA specifies. If recoverable VAT is higher, you are in a refund position. A refund is a request. It is not an automatic deposit into your bank account on the day you file. Excess can also be carried forward, and the law limits how long an unclaimed excess survives. Deregistration, when it applies, still needs a final return. It does not wipe old tax.",
-      "If you find an error, the voluntary disclosure is the formal way to correct a filed return when the error is outside the small corrections the return itself allows. Read the current guide before you decide which route. An FTA audit is a check of the records behind the boxes: invoices, customs declarations, the ledger, and the bank statements. The person who can produce them in a week is having a different experience from the person who cannot. Penalties for a late return and for missing records are on the fact cards. Do not invent a settlement with the auditor in the corridor.",
+      "If you find an error, the voluntary disclosure is the formal way to correct a filed return when the error is outside the small corrections the return itself allows. Read the current guide before you decide which route. An FTA audit is a check of the records behind the return: invoices, customs declarations, the ledger, and the bank statements. The person who can produce them in a week is having a different experience from the person who cannot. Penalties for a late return and for missing records are on the fact cards. Do not invent a settlement with the auditor in the corridor.",
     ],
     terminology: [
       { term: "Voluntary disclosure", definition: "A formal correction of a filed return, used when the law requires it." },

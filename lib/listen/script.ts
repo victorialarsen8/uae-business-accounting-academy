@@ -1,5 +1,6 @@
 import type { Lesson } from "@/lib/content/types";
 import { factsForLesson } from "@/lib/content/index";
+import { SLOW_LISTEN_WORDS } from "@/lib/listen/playback";
 
 export interface ListenCard {
   title: string;
@@ -53,8 +54,16 @@ export function listenScript(lesson: Lesson): { cards: ListenCard[]; words: numb
   }
   cards.push({
     title: "Before you go",
-    text: "That is the recap. The numbers in this course come from the fact cards, not from memory. When you are ready, try the exercise, or replay this more slowly.",
+    text: closingLine(lesson),
   });
   const words = wordCount(cards.map((card) => card.text).join(" "));
   return { cards, words };
+}
+
+/** Names the Try it on step 4 of 5, and the slow button on the audio bar. */
+export function closingLine(lesson: Lesson): string {
+  const prompt = lesson.exercise.prompt.trim();
+  const asked = /[.?!]$/.test(prompt) ? prompt : `${prompt}.`;
+  const where = lesson.exercise.type === "choice" ? "The choices are shown there." : "The figures are shown there.";
+  return `That is the recap. The numbers in this course come from the fact cards, not from memory. Now try the Try it in step 4 of 5: ${asked} ${where} Use the ${SLOW_LISTEN_WORDS} speed button on the audio bar to hear it more slowly.`;
 }

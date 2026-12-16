@@ -3,9 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Lesson } from "@/lib/content/types";
 import { cardIndexAt, type ListenCue } from "@/lib/listen/cues";
+import { LISTEN_SPEEDS } from "@/lib/listen/playback";
 import { listenScript } from "@/lib/listen/script";
-
-const SPEEDS = [0.85, 1, 1.15, 1.3];
 
 export function ListenPlayer({ lesson }: { lesson: Lesson }) {
   const script = useMemo(() => listenScript(lesson), [lesson]);
@@ -143,9 +142,7 @@ export function ListenPlayer({ lesson }: { lesson: Lesson }) {
         ) : (
           <button type="button" className="rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={play}>Play</button>
         )}
-        {SPEEDS.map((value) => (
-          <button key={value} type="button" aria-pressed={speed === value} className={`rounded-full border px-3 py-1 text-sm ${speed === value ? "border-[#6e1d2b]" : "border-line"}`} onClick={() => chooseSpeed(value)}>{value}×</button>
-        ))}
+        <SpeedButtons speed={speed} onChoose={chooseSpeed} />
       </div>
       {fileOk ? (
         <audio
@@ -170,10 +167,21 @@ export function ListenPlayer({ lesson }: { lesson: Lesson }) {
           <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4">
             <button type="button" className="shrink-0 rounded-full bg-[#6e1d2b] px-3 py-2 text-sm text-[#fbf7f0]" onClick={() => (playing ? stop() : play())}>{playing ? "Stop" : "Play"}</button>
             <p className="min-w-0 flex-1 truncate text-sm">{lesson.title} · {card?.title}</p>
+            <SpeedButtons speed={speed} onChoose={chooseSpeed} />
             <button type="button" className="text-sm text-muted" onClick={() => { stop(); setMini(false); }}>Close</button>
           </div>
         </div>
       ) : null}
     </section>
+  );
+}
+
+function SpeedButtons({ speed, onChoose }: { speed: number; onChoose: (next: number) => void }) {
+  return (
+    <div className="flex flex-wrap gap-1" role="group" aria-label="Playback speed">
+      {LISTEN_SPEEDS.map((value) => (
+        <button key={value} type="button" aria-pressed={speed === value} aria-label={`${value} times speed`} className={`rounded-full border px-3 py-1 text-sm ${speed === value ? "border-[#6e1d2b]" : "border-line"}`} onClick={() => onChoose(value)}>{value}×</button>
+      ))}
+    </div>
   );
 }

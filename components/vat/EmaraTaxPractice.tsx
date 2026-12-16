@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { EMIRATES, calculateVatReturn, emptyVatReturn, type EmirateId, type VatReturnInput } from "@/lib/vat/return";
 import { formatAed } from "@/lib/money";
 
@@ -29,12 +30,12 @@ export function EmaraTaxPractice() {
   return (
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="rounded-2xl border border-[#8c2a2a] bg-paper p-4 text-sm leading-6">
-        Classroom only. This screen is not EmaraTax, it does not use your TRN, and it does not submit a return to the Federal Tax Authority. The boxes follow the FTA VAT Returns User Guide of August 2021. If the live form differs, the live form wins.
+        Classroom only. This screen is not EmaraTax, it does not use your TRN, and it does not submit a return to the Federal Tax Authority. The lines follow the FTA VAT Returns User Guide of August 2021. If the live form differs, the live form wins. The numbered lines are listed once, in the VAT return lesson, under When you file your VAT return.
       </div>
       <h1 className="font-display text-5xl">VAT return practice</h1>
-      <p className="text-sm text-muted">The sample is a Dubai and Ras Al Khaimah mix. Change any figure. The net is recalculated here and nowhere else.</p>
+      <p className="text-sm text-muted">The sample is a Dubai and Ras Al Khaimah mix. Change any figure. The net is recalculated here and nowhere else. <Link className="text-gold" href="/learn/m07/m07-return-boxes">Open the VAT return lesson</Link></p>
       <div className="panel p-4">
-        <h2 className="font-medium">Box 1 — standard-rated supplies by emirate</h2>
+        <h2 className="font-medium">Sales by emirate (5% VAT)</h2>
         <div className="mt-3 space-y-2">
           {EMIRATES.map((emirate) => (
             <div key={emirate.id} className="grid gap-2 sm:grid-cols-[10rem_1fr_1fr]">
@@ -46,16 +47,16 @@ export function EmaraTaxPractice() {
         </div>
       </div>
       <div className="grid gap-3 md:grid-cols-2">
-        <NumberField label="Box 3 reverse charge, net" value={input.reverseChargeAmountAed} onChange={(value) => setInput({ ...input, reverseChargeAmountAed: value })} />
-        <NumberField label="Box 3 VAT" value={input.reverseChargeVatAed} onChange={(value) => setInput({ ...input, reverseChargeVatAed: value })} />
-        <NumberField label="Box 4 zero-rated net" value={input.zeroRatedAed} onChange={(value) => setInput({ ...input, zeroRatedAed: value })} />
-        <NumberField label="Box 5 exempt net" value={input.exemptAed} onChange={(value) => setInput({ ...input, exemptAed: value })} />
-        <NumberField label="Box 6 imports, net" value={input.importsAmountAed} onChange={(value) => setInput({ ...input, importsAmountAed: value })} />
-        <NumberField label="Box 6 import VAT" value={input.importsVatAed} onChange={(value) => setInput({ ...input, importsVatAed: value })} />
-        <NumberField label="Box 9 expenses, net" value={input.standardExpensesAmountAed} onChange={(value) => setInput({ ...input, standardExpensesAmountAed: value })} />
-        <NumberField label="Box 9 recoverable VAT" value={input.standardExpensesVatAed} onChange={(value) => setInput({ ...input, standardExpensesVatAed: value })} />
-        <NumberField label="Box 10 reverse charge recovered, net" value={input.reverseChargeRecoverableAmountAed} onChange={(value) => setInput({ ...input, reverseChargeRecoverableAmountAed: value })} />
-        <NumberField label="Box 10 recoverable VAT" value={input.reverseChargeRecoverableVatAed} onChange={(value) => setInput({ ...input, reverseChargeRecoverableVatAed: value })} />
+        <NumberField label="VAT due on imported services (reverse charge), net" value={input.reverseChargeAmountAed} onChange={(value) => setInput({ ...input, reverseChargeAmountAed: value })} />
+        <NumberField label="VAT due on imported services (reverse charge)" value={input.reverseChargeVatAed} onChange={(value) => setInput({ ...input, reverseChargeVatAed: value })} />
+        <NumberField label="Zero-rated sales, net" value={input.zeroRatedAed} onChange={(value) => setInput({ ...input, zeroRatedAed: value })} />
+        <NumberField label="Exempt sales, net" value={input.exemptAed} onChange={(value) => setInput({ ...input, exemptAed: value })} />
+        <NumberField label="Goods imported through customs, net" value={input.importsAmountAed} onChange={(value) => setInput({ ...input, importsAmountAed: value })} />
+        <NumberField label="VAT on those imported goods" value={input.importsVatAed} onChange={(value) => setInput({ ...input, importsVatAed: value })} />
+        <NumberField label="Business expenses you can claim VAT on, net" value={input.standardExpensesAmountAed} onChange={(value) => setInput({ ...input, standardExpensesAmountAed: value })} />
+        <NumberField label="VAT on business expenses you can claim back" value={input.standardExpensesVatAed} onChange={(value) => setInput({ ...input, standardExpensesVatAed: value })} />
+        <NumberField label="Reverse-charge purchases, net" value={input.reverseChargeRecoverableAmountAed} onChange={(value) => setInput({ ...input, reverseChargeRecoverableAmountAed: value })} />
+        <NumberField label="Reverse-charge VAT claimed back" value={input.reverseChargeRecoverableVatAed} onChange={(value) => setInput({ ...input, reverseChargeRecoverableVatAed: value })} />
       </div>
       <section className="panel p-4">
         <p>Due tax {formatAed(result.outputVatFils)}</p>

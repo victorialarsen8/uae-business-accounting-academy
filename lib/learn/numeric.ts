@@ -38,7 +38,7 @@ export function reviewNumeric(input: {
     return { phase: "answer", hint: "" };
   }
   if (value === null) {
-    return { phase: "hint", hint: "Enter the figure as a number, such as 90,000 or AED 90,000. Then try again." };
+    return { phase: "hint", hint: "Enter the figure as a number, such as 12,500 or AED 12,500. Then try again." };
   }
   const known = (input.commonMistakes ?? []).find((mistake) => amountsClose(value, mistake.valueAed, tolerance));
   if (known) return { phase: "hint", hint: known.hint };
