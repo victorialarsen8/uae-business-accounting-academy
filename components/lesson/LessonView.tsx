@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { reviewNumeric } from "@/lib/learn/numeric";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { primaryClass, secondaryClass } from "@/components/actions/Actions";
 import { Guide } from "@/components/guide/Guide";
@@ -275,24 +276,33 @@ function ScrollCue() {
 }
 
 function Exercise({ exercise, onCue }: { exercise: LessonExercise; onCue: (cue: { pose: GuidePose; say?: string }) => void }) {
+  const amountRef = useRef<HTMLInputElement>(null);
   const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [amount, setAmount] = useState("");
   const [sides, setSides] = useState<Record<number, string>>({});
+  const [numericPhase, setNumericPhase] = useState<"idle" | "hint" | "answer" | "correct">("idle");
+  const [numericHint, setNumericHint] = useState("");
+  const [wrongAttempts, setWrongAttempts] = useState(0);
   let feedback: string | null = null;
   let ok = false;
   useEffect(() => {
     if (!feedback) return;
     onCue({ pose: ok ? "celebrate" : "think", say: ok ? "That holds." : "Let's check that." });
   }, [feedback, ok, onCue]);
+  useEffect(() => {
+    if (exercise.type !== "numeric" || numericPhase === "idle") return;
+    if (numericPhase === "hint") {
+      amountRef.current?.focus();
+      amountRef.current?.select();
+    }
+    onCue({
+      pose: numericPhase === "correct" ? "celebrate" : "think",
+      say: numericPhase === "correct" ? "That holds." : numericPhase === "hint" ? "Close! Here's a hint." : "Here's the worked answer.",
+    });
+  }, [numericPhase, exercise.type, onCue]);
   if (exercise.type === "choice" && checked && choice !== null) {
     ok = choice === exercise.answer;
-    feedback = exercise.why;
-  }
-  if (exercise.type === "numeric" && amount !== "") {
-    const value = Number(amount);
-    const tolerance = exercise.toleranceAed ?? 0.5;
-    ok = Number.isFinite(value) && Math.abs(value - exercise.answerAed) <= tolerance;
     feedback = exercise.why;
   }
   if (exercise.type === "journal" && Object.keys(sides).length === exercise.lines.length) {
@@ -321,7 +331,57 @@ function Exercise({ exercise, onCue }: { exercise: LessonExercise; onCue: (cue: 
         </div>
       ) : null}
       {exercise.type === "numeric" ? (
-        <input value={amount} onChange={(event) => setAmount(event.target.value)} inputMode="decimal" className="mt-3 w-full rounded-xl border border-line bg-bg px-3 py-2" placeholder="Your figure" />
+        <div className="mt-3">
+          <label className="block text-sm" htmlFor="try-it-amount">Your figure
+            <input id="try-it-amount" ref={amountRef} value={amount} onChange={(event) => setAmount(event.target.value)} inputMode="decimal" autoComplete="off" className="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2" placeholder="90,000" />
+          </label>
+          {numericPhase !== "correct" && numericPhase !== "answer" ? (
+            <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0] disabled:opacity-40" disabled={!amount.trim()} onClick={() => {
+              const result = reviewNumeric({
+                raw: amount,
+                answerAed: exercise.answerAed,
+                toleranceAed: exercise.toleranceAed,
+                priorWrongAttempts: wrongAttempts,
+                commonMistakes: exercise.commonMistakes,
+              });
+              if (result.phase === "correct") {
+                setNumericPhase("correct");
+                return;
+              }
+              setWrongAttempts((current) => current + 1);
+              if (result.phase === "hint") {
+                setNumericHint(result.hint);
+                setNumericPhase("hint");
+                return;
+              }
+              setNumericPhase("answer");
+            }}>Check</button>
+          ) : null}
+          <div className="mt-3" aria-live="polite" aria-atomic="true">
+            {numericPhase === "hint" ? (
+              <div className="rounded-2xl border border-[#8d6b32] bg-[#f3eee4] p-4">
+                <Guide layout="hint" pose="think" say="Close! Here's a hint." />
+                <p className="mt-2 text-sm leading-6"><span className="text-gold">Hint. </span>{numericHint}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" className="rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => { amountRef.current?.focus(); amountRef.current?.select(); }}>Try again</button>
+                  <button type="button" className="rounded-full border border-line px-4 py-2 text-sm" onClick={() => setNumericPhase("answer")}>Show the answer</button>
+                </div>
+              </div>
+            ) : null}
+            {numericPhase === "correct" ? (
+              <div>
+                <Guide layout="hint" pose="celebrate" say="That holds." />
+                <p className="mt-2 text-sm leading-6 text-good"><span aria-hidden="true">✓ </span>That holds. {exercise.why}</p>
+              </div>
+            ) : null}
+            {numericPhase === "answer" ? (
+              <div className="rounded-2xl border border-[#8d6b32] bg-[#f3eee4] p-4">
+                <Guide layout="hint" pose="think" say="Here's the worked answer." />
+                <p className="mt-2 text-sm leading-6"><span className="text-gold">Worked answer. </span>AED {exercise.answerAed.toLocaleString("en-US")}. {exercise.why}</p>
+              </div>
+            ) : null}
+          </div>
+        </div>
       ) : null}
       {exercise.type === "journal" ? (
         <div className="mt-3 space-y-2">

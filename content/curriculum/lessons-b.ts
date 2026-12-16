@@ -47,6 +47,13 @@ export const lessonsB: Lesson[] = [
       prompt: "Revenue AED 100,000, cost of goods AED 40,000, operating costs AED 25,000. What is net profit in dirhams?",
       answerAed: 35000,
       why: "100,000 minus 40,000 is 60,000 gross profit. Minus 25,000 is 35,000 net profit.",
+      commonMistakes: [
+        { valueAed: 60000, hint: "That's gross profit. Net profit also subtracts the operating costs. Try again." },
+        { valueAed: 100000, hint: "That's the revenue, before any costs. Try again." },
+        { valueAed: 75000, hint: "The cost of the goods is still in that figure. Net profit takes off both costs. Try again." },
+        { valueAed: 40000, hint: "That's the cost of goods, not the profit. Try again." },
+        { valueAed: 25000, hint: "That's the operating costs, not the profit. Try again." },
+      ],
     },
     mistakes: [
       { title: "Putting output VAT in revenue", detail: "Profit is overstated and the liability is missing." },
@@ -101,6 +108,13 @@ export const lessonsB: Lesson[] = [
       prompt: "Opening equity AED 300,000, profit AED 80,000, distribution AED 20,000. What is closing equity in dirhams?",
       answerAed: 360000,
       why: "300,000 plus 80,000 minus 20,000.",
+      commonMistakes: [
+        { valueAed: 300000, hint: "That's the opening equity. Profit is added and the distribution comes off. Try again." },
+        { valueAed: 380000, hint: "The profit was added, but the distribution still has to come off. Try again." },
+        { valueAed: 400000, hint: "The distribution was added. A distribution reduces equity. Try again." },
+        { valueAed: 280000, hint: "The profit was left out. Equity rises by the profit, then falls by the distribution. Try again." },
+        { valueAed: 80000, hint: "That's the profit for the period, not the closing equity. Try again." },
+      ],
     },
     mistakes: [
       { title: "Showing profit only on the profit and loss and forgetting equity", detail: "The balance sheet will not balance." },
@@ -224,6 +238,11 @@ export const lessonsB: Lesson[] = [
       prompt: "Net profit is AED 40,000 and depreciation is AED 30,000. There is no interest or tax in the profit figure. What is EBITDA in dirhams?",
       answerAed: 70000,
       why: "Add back the depreciation. 40,000 + 30,000 = 70,000. You have not created cash.",
+      commonMistakes: [
+        { valueAed: 40000, hint: "That's the net profit. EBITDA adds the depreciation back. Try again." },
+        { valueAed: 30000, hint: "That's the depreciation on its own. Add it back to the net profit. Try again." },
+        { valueAed: 10000, hint: "Depreciation was subtracted again. For EBITDA it is added back. Try again." },
+      ],
     },
     mistakes: [
       { title: "Using EBITDA as the corporate tax base", detail: "The law starts from accounting profit and then has its own adjustments, including an interest cap linked to EBITDA. That is not the same as taxing EBITDA." },
@@ -407,6 +426,11 @@ export const lessonsB: Lesson[] = [
       prompt: "A price is AED 210,000 including 5% VAT. How much of that is VAT, in dirhams?",
       answerAed: 10000,
       why: "210,000 times 5/105 is 10,000. The net is 200,000.",
+      commonMistakes: [
+        { valueAed: 10500, hint: "That's 5% of the VAT-inclusive price. VAT inside a gross price is the price times 5/105, not times 5%. Try again." },
+        { valueAed: 200000, hint: "That's the price excluding VAT. The question asks for the VAT amount. Try again." },
+        { valueAed: 210000, hint: "That's the whole VAT-inclusive price. Only the VAT slice is asked for. Try again." },
+      ],
     },
     mistakes: [
       { title: "Taking 5% of an inclusive price", detail: "That overstates the VAT. Use 5/105." },
@@ -461,6 +485,11 @@ export const lessonsB: Lesson[] = [
       prompt: "CIF is AED 100,000 and duty is 5%. Import VAT is 5% of CIF plus duty. How much is the import VAT, in dirhams? Assume it is recoverable, so it is not part of inventory.",
       answerAed: 5250,
       why: "Duty is 5,000. The VAT base is 105,000. Five percent is 5,250.",
+      commonMistakes: [
+        { valueAed: 5000, hint: "That's the duty, or 5% of the CIF alone. Import VAT is 5% of CIF plus duty. Try again." },
+        { valueAed: 100000, hint: "That's the CIF. The question asks for the import VAT. Try again." },
+        { valueAed: 105000, hint: "That's the VAT base, CIF plus duty. The VAT is 5% of that base. Try again." },
+      ],
     },
     mistakes: [
       { title: "Recovering VAT on a client party", detail: "Article 53 blocks entertainment for non-employees." },
@@ -578,6 +607,11 @@ export const lessonsB: Lesson[] = [
       prompt: "Using the scenario, what is the net VAT payable in dirhams?",
       answerAed: 7000,
       why: "12,500 of output minus 5,500 of recovery is 7,000.",
+      commonMistakes: [
+        { valueAed: 12500, hint: "That's the output VAT. The recoverable VAT still comes off. Try again." },
+        { valueAed: 5500, hint: "That's the recoverable VAT, not the net payable. Try again." },
+        { valueAed: 18000, hint: "Output and recovery were added. The payable is output minus recovery. Try again." },
+      ],
     },
     mistakes: [
       { title: "Reporting inclusive amounts in the 'amount' column", detail: "The guide wants the net. VAT has its own column." },
@@ -692,6 +726,12 @@ export const lessonsB: Lesson[] = [
       prompt: "Taxable income is AED 500,000. Using the 0% band of AED 375,000 and 9% above it, how much corporate tax is due, in dirhams? Ignore reliefs.",
       answerAed: 11250,
       why: "500,000 minus 375,000 is 125,000. Nine percent is 11,250.",
+      commonMistakes: [
+        { valueAed: 45000, hint: "That's 9% of the whole taxable income. The first 375,000 is at 0%. Try again." },
+        { valueAed: 125000, hint: "That's the income above the 0% band, not the tax on it. Try again." },
+        { valueAed: 500000, hint: "That's the taxable income, not the tax. Try again." },
+        { valueAed: 375000, hint: "That's the 0% band, not the tax due. Try again." },
+      ],
     },
     mistakes: [
       { title: "Adding 9% to a quotation", detail: "Corporate tax is not VAT and is not a line on the customer invoice." },
@@ -804,6 +844,10 @@ export const lessonsB: Lesson[] = [
       prompt: "A Qualifying Free Zone Person has AED 150,000 of taxable income that is not qualifying income, and the de minimis test is met. How much tax is due on that slice at 9%, in dirhams? Do not apply a AED 375,000 band.",
       answerAed: 13500,
       why: "150,000 times 0.09 is 13,500. The ordinary band is not available on this slice.",
+      commonMistakes: [
+        { valueAed: 0, hint: "The ordinary 0% band does not apply to this slice. The question asks for 9% of it. Try again." },
+        { valueAed: 150000, hint: "That's the income, not the 9% tax on it. Try again." },
+      ],
     },
     mistakes: [
       { title: "Assuming every RAKEZ activity is qualifying income", detail: "The lists of qualifying and excluded activities are specific." },
