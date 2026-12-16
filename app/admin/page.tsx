@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { loadAdminReport } from "@/lib/admin/load";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Admin",
   robots: { index: false, follow: false },
