@@ -146,7 +146,8 @@ describe("tutor", () => {
     const bubble = readFileSync("components/tutor/ChatBubble.tsx", "utf8");
     expect(bubble).not.toContain("disabled={busy || turns.length === 0}");
     expect(bubble).toContain("simplerPrompt");
-    expect(bubble).toContain("h-14 w-14 shrink-0");
+    expect(bubble).toContain("chat-float chat-launcher fixed right-4 z-50 flex shrink-0 items-end justify-center bg-transparent p-0");
+    expect(bubble).not.toContain("overflow-hidden rounded-full bg-[#6e1d2b]");
   });
 });
 

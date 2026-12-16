@@ -25,13 +25,15 @@ export function GuidePicker({ prompt = false }: { prompt?: boolean }) {
               role="option"
               aria-selected={chosen}
               aria-label={`${character.name}. ${character.description}`}
-              className={`relative flex min-h-12 flex-col items-center gap-2 rounded-2xl border px-3 py-3 text-center ${chosen ? "border-[#6e1d2b] bg-[#6e1d2b] text-[#fbf7f0]" : "border-line bg-bg"}`}
+              className={`relative flex h-full min-h-12 flex-col items-center gap-2 rounded-2xl border px-2 pt-2 pb-3 text-center ${chosen ? "border-[#6e1d2b] bg-[#6e1d2b] text-[#fbf7f0]" : "border-line bg-bg"}`}
               onClick={() => update((current) => ({ ...current, guideId: character.id }))}
             >
               {chosen ? (
                 <span className="absolute top-2 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#fbf7f0] text-xs font-semibold text-[#6e1d2b]" aria-hidden="true">✓</span>
               ) : null}
-              <Image src={character.thumbnail} alt={`${character.name}. ${character.description}`} width={96} height={115} unoptimized loading="lazy" className="h-16 w-16 rounded-full object-cover object-top" />
+              <span className="guide-picker-slot">
+                <Image src={character.thumbnail} alt={`${character.name}. ${character.description}`} width={192} height={160} unoptimized loading="lazy" className="guide-picker-figure" />
+              </span>
               <span className="text-sm font-medium leading-5">{character.name}</span>
             </button>
           );

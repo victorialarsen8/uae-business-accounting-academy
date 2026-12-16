@@ -108,7 +108,7 @@ export function ChatBubble() {
         type="button"
         aria-label={`Open chat with ${guide.name}`}
         aria-expanded={false}
-        className="chat-float chat-launcher fixed right-4 z-50 flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#6e1d2b] text-[#fbf7f0] shadow-lg"
+        className="chat-float chat-launcher fixed right-4 z-50 flex shrink-0 items-end justify-center bg-transparent p-0"
         onClick={() => { setOpen(true); setMinimised(false); }}
       >
         <Guide pose="teach" size="avatar" />
