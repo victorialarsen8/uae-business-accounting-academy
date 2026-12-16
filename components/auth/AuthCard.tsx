@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { primaryClass } from "@/components/actions/Actions";
 import { sanitizeAcademyData } from "@/lib/progress/sync";
 import { STORAGE_KEY, emptyAcademyData } from "@/lib/storage/types";
@@ -62,8 +63,7 @@ export function AuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
   return (
     <div className="mx-auto max-w-md">
       <Image src="/brand/mark.webp" alt="" width={72} height={72} unoptimized className="h-[4.5rem] w-[4.5rem] rounded-xl" />
-      <p className="mt-4 text-xs tracking-[0.18em] text-gold uppercase">UAE business accounting academy</p>
-      <p className="font-display text-3xl">The Financial Founder</p>
+      <div className="mt-4"><BrandLockup /></div>
       <p className="mt-4 text-xs tracking-[0.18em] text-gold uppercase">Learner account</p>
       <h1 className="font-display mt-2 text-5xl">{signingIn ? "Sign in" : "Create an account"}</h1>
       <p className="mt-3 leading-7 text-muted">Guests can keep learning on this device. An account carries the same progress to the next one. The first sign-in imports what is already saved in this browser.</p>

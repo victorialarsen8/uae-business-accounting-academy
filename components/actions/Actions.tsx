@@ -30,7 +30,7 @@ export function ModuleCta({ moduleId }: { moduleId: string }) {
   const link = <Link href={action.href} className={className}>{action.label}</Link>;
   return (
     <div className="flex flex-wrap items-center gap-4">
-      {action.tone === "review" ? <Guide pose="complete" say="Module complete." /> : null}
+      {action.tone === "review" ? <Guide layout="hint" pose="complete" say="Module complete." /> : null}
       {action.tone === "primary" ? <NextCue cueKey={`${moduleId}-${action.label}`}>{link}</NextCue> : link}
     </div>
   );

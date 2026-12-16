@@ -74,7 +74,7 @@ export function ChatBubble() {
       <button
         type="button"
         aria-label="Open The Financial Founder chat"
-        className="fixed right-4 bottom-28 z-30 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#6e1d2b] text-[#fbf7f0] shadow-lg md:bottom-8"
+        className="chat-float chat-launcher fixed right-4 z-50 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#6e1d2b] text-[#fbf7f0] shadow-lg"
         onClick={() => { setOpen(true); setMinimised(false); }}
       >
         <Guide pose="teach" size="avatar" />
@@ -84,7 +84,7 @@ export function ChatBubble() {
 
   if (minimised) {
     return (
-      <button type="button" className="fixed right-4 bottom-28 z-30 rounded-full border border-line bg-paper px-4 py-2 text-sm shadow-lg md:bottom-8" onClick={() => setMinimised(false)}>
+      <button type="button" className="chat-float chat-launcher fixed right-4 z-50 rounded-full border border-line bg-paper px-4 py-2 text-sm shadow-lg" onClick={() => setMinimised(false)}>
         The Financial Founder
       </button>
     );
@@ -97,7 +97,7 @@ export function ChatBubble() {
       aria-label="The Financial Founder chat"
       aria-modal="true"
       onKeyDown={onKeyDown}
-      className="fixed inset-x-0 bottom-16 z-30 flex max-h-[70vh] flex-col rounded-t-3xl border border-line bg-paper shadow-2xl md:inset-x-auto md:right-4 md:bottom-8 md:w-96 md:rounded-3xl"
+      className="chat-float chat-panel fixed inset-x-0 z-50 flex max-h-[70vh] flex-col rounded-t-3xl border border-line bg-paper shadow-2xl md:inset-x-auto md:right-4 md:w-96 md:rounded-3xl"
     >
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <Guide pose="teach" size="avatar" />

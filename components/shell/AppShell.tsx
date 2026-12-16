@@ -9,6 +9,7 @@ import { searchAcademy } from "@/lib/search";
 import { OWNER_LINE } from "@/lib/brand";
 import { isLandingPath } from "@/lib/routes";
 import { NAV, navActive } from "@/components/shell/nav";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { ChatBubble } from "@/components/tutor/ChatBubble";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -46,10 +47,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex h-full w-[17.5rem] flex-col border-r border-line bg-paper p-5 lg:fixed lg:inset-y-0">
           <Link href="/" className="flex items-start gap-3">
             <Image src="/brand/mark.webp" alt="" width={48} height={48} unoptimized className="mt-0.5 h-12 w-12 shrink-0 rounded-lg" />
-            <span>
-              <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">UAE business accounting academy</p>
-              <p className="font-display mt-1 text-[1.35rem] leading-tight text-ink">The Financial Founder</p>
-            </span>
+            <BrandLockup />
           </Link>
           <div className="gold-rule my-4" />
           <nav className="flex flex-1 flex-col gap-1 overflow-y-auto text-sm">
@@ -74,8 +72,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-bg/90 px-4 py-3 backdrop-blur md:px-8">
-          <Link href="/" className="shrink-0 lg:hidden" aria-label="The Financial Founder">
-            <Image src="/brand/mark.webp" alt="" width={36} height={36} unoptimized className="h-9 w-9 rounded-md" />
+          <Link href="/" className="flex min-w-0 shrink items-center gap-2 lg:hidden" aria-label="The Financial Founder">
+            <Image src="/brand/mark.webp" alt="" width={36} height={36} unoptimized className="h-9 w-9 shrink-0 rounded-md" />
+            <span className="hidden min-[420px]:block"><BrandLockup variant="compact" /></span>
           </Link>
           <button type="button" className="rounded-full border border-line px-3 py-1 text-sm lg:hidden" onClick={() => setOpen(true)}>
             Menu

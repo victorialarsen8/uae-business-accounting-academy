@@ -3,6 +3,7 @@ import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_LINE, OWNER_NAME } fro
 import { DEFAULT_GUIDE_ID, GUIDE_CHARACTERS } from "@/lib/characters";
 import { sanitizeAcademyData } from "@/lib/progress/sync";
 import { courseAction, lessonCanComplete, lessonStepLabel, moduleAction } from "@/lib/learn/flow";
+import { scrollBehavior } from "@/lib/scroll";
 import { accountStartLabel, emptyProgressCopy, firstLessonMinutes, postAuthPath } from "@/lib/welcome";
 import { questionsLeft } from "@/lib/tutor/allowance";
 import { tutorPageContext } from "@/lib/tutor/page-context";
@@ -212,6 +213,13 @@ describe("levels, listen, stories and missions", () => {
     expect(emptyProgressCopy()).toContain("16 minutes");
     expect(readFileSync("app/account/page.tsx", "utf8")).toContain("Settings");
     expect(readFileSync("components/auth/AuthCard.tsx", "utf8")).toContain("postAuthPath");
+    expect(scrollBehavior(true)).toBe("auto");
+    expect(scrollBehavior(false)).toBe("smooth");
+    expect(readFileSync("app/globals.css", "utf8")).toContain("scroll-margin-top: 4.75rem");
+    expect(readFileSync("components/lesson/LessonView.tsx", "utf8")).toContain('aria-live="polite"');
+    expect(readFileSync("components/brand/BrandLockup.tsx", "utf8")).toContain("UAE Business Accounting Academy");
+    const lockup = readFileSync("components/brand/BrandLockup.tsx", "utf8");
+    expect(lockup.indexOf("The Financial Founder")).toBeLessThan(lockup.indexOf("UAE Business Accounting Academy"));
     expect(GUIDE_CHARACTERS.map((character) => character.id)).toEqual([DEFAULT_GUIDE_ID]);
     expect(GUIDE_CHARACTERS[0].poses).toEqual(["introduce", "teach", "calculate", "celebrate", "think", "complete"]);
     expect(sanitizeAcademyData({ guideId: "founder-default" }).guideId).toBe("founder-default");

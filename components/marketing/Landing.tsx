@@ -7,6 +7,7 @@ import { useAcademy } from "@/components/academy/AcademyProvider";
 import { modules } from "@/lib/content/index";
 import { PATHS } from "@/lib/paths";
 import { CourseCta } from "@/components/actions/Actions";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { Guide } from "@/components/guide/Guide";
 import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_PURPOSE } from "@/lib/brand";
 import { courseAction } from "@/lib/learn/flow";
@@ -53,9 +54,10 @@ export function Landing() {
   return (
     <div className="min-h-screen bg-bg text-ink">
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/brand/mark.webp" alt="" width={44} height={44} unoptimized className="h-11 w-11 rounded-xl" />
-          <span className="leading-tight"><span className="block text-[0.65rem] tracking-[0.16em] text-gold uppercase">UAE business accounting academy</span><span className="font-display text-lg">The Financial Founder</span></span>
+        <Link href="/" className="flex min-w-0 items-center gap-3">
+          <Image src="/brand/mark.webp" alt="" width={44} height={44} unoptimized className="h-11 w-11 shrink-0 rounded-xl" />
+          <span className="sm:hidden"><BrandLockup variant="compact" /></span>
+          <span className="hidden sm:block"><BrandLockup /></span>
         </Link>
         <nav className="flex items-center gap-3 text-sm">
           <Link href="/start" className="hidden sm:inline">Start here</Link>
@@ -66,8 +68,7 @@ export function Landing() {
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-16 md:grid-cols-[1.1fr_0.9fr] md:pt-16">
           <div>
-            <p className="text-xs tracking-[0.22em] text-gold uppercase">UAE business accounting academy</p>
-            <h1 className="font-display mt-3 text-5xl leading-none md:text-7xl">The Financial Founder</h1>
+            <BrandLockup variant="hero" />
             <p className="font-display mt-4 text-3xl leading-tight md:text-4xl">Learn the books behind a UAE business.</p>
             <p className="mt-5 max-w-xl text-lg leading-8 text-muted">{AUDIENCE_LINE}</p>
             <p className="mt-3 text-sm text-muted">In dirhams. Educational, not a filing.</p>
