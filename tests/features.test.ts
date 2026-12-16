@@ -305,7 +305,16 @@ describe("levels, listen, stories and missions", () => {
     expect(picker).not.toContain("More guides can be added later");
     expect(picker).toContain("grid-cols-2");
     expect(picker).toContain("aria-selected");
-    expect(GUIDE_CHARACTERS.find((character) => character.id === "male-kandura")?.label).toBe("White kandura");
+    expect(GUIDE_CHARACTERS.find((character) => character.id === "founder-default")?.name).toBe("The Founder");
+    expect(GUIDE_CHARACTERS.find((character) => character.id === "female-black-straight-olive")?.name).toBe("The Diva");
+    expect(GUIDE_CHARACTERS.find((character) => character.id === "male-brown-light")?.name).toBe("The Entrepreneur");
+    expect(GUIDE_CHARACTERS.find((character) => character.id === "male-wavy-southasian")?.name).toBe("The Intellect");
+    expect(GUIDE_CHARACTERS.find((character) => character.id === "male-kandura")?.name).toBe("The Investor");
+    expect(GUIDE_CHARACTERS.find((character) => character.id === "male-kandura")?.description).toBe("White kandura");
+    expect(picker).toContain("character.name");
+    expect(picker).toContain("character.description");
+    expect(picker).toContain("You'll learn with");
+    expect(readFileSync("components/tutor/ChatBubble.tsx", "utf8")).toContain("Ask {guide.name}");
     expect(GUIDE_CHARACTERS.find((character) => character.id === "female-hijab")?.poses).toEqual(["present"]);
     expect(GUIDE_CHARACTERS[0].poses).toEqual(["introduce", "teach", "calculate", "celebrate", "think", "complete"]);
     expect(sanitizeAcademyData({ guideId: "founder-default" }).guideId).toBe("founder-default");
