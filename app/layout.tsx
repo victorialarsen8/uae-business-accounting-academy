@@ -13,7 +13,10 @@ const display = Cormorant_Garamond({
 });
 
 const title = "The Financial Founder";
+const shareTitle = "The Financial Founder · UAE Business Accounting Academy";
 const description = "Learn UAE business accounting, VAT and corporate tax. Educational, not tax advice.";
+const siteUrl = "https://uae-business-accounting-academy.vercel.app";
+const shareImage = `${siteUrl}/og-v2.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://uae-business-accounting-academy.vercel.app"),
@@ -33,17 +36,18 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.webmanifest",
   openGraph: {
-    title,
+    title: shareTitle,
     description,
+    url: siteUrl,
     siteName: title,
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "The Financial Founder" }],
+    images: [{ url: shareImage, width: 1200, height: 630, alt: shareTitle }],
   },
   twitter: {
     card: "summary_large_image",
-    title,
+    title: shareTitle,
     description,
-    images: ["/og.png"],
+    images: [shareImage],
   },
 };
 
