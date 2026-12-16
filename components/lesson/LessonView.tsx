@@ -87,7 +87,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       </header>
 
       <Guide
-        pose={recorded ? "celebrate" : !begun ? "introduce" : step === 3 ? "calculate" : "teach"}
+        pose={recorded ? "complete" : !begun ? "introduce" : step === 3 ? "calculate" : "teach"}
         say={!begun ? "Tap Start to begin" : recorded ? "Lesson complete." : undefined}
       />
 

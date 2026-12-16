@@ -199,6 +199,7 @@ describe("levels, listen, stories and missions", () => {
     expect(lessonCanComplete(3, true)).toBe(true);
     expect(lessonStepLabel(1)).toBe("Step 2 of 5");
     expect(GUIDE_CHARACTERS.map((character) => character.id)).toEqual([DEFAULT_GUIDE_ID]);
+    expect(GUIDE_CHARACTERS[0].poses).toEqual(["introduce", "teach", "calculate", "celebrate", "think", "complete"]);
     expect(sanitizeAcademyData({ guideId: "founder-default" }).guideId).toBe("founder-default");
     expect(sanitizeAcademyData({ guideId: "../nope" }).guideId).toBeUndefined();
     expect(readFileSync("components/guide/Guide.tsx", "utf8")).toContain("base.webp");

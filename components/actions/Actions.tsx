@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { Guide } from "@/components/guide/Guide";
 import { NextCue } from "@/components/guidance/NextCue";
 import { courseAction, moduleAction } from "@/lib/learn/flow";
 
@@ -27,7 +28,12 @@ export function ModuleCta({ moduleId }: { moduleId: string }) {
   const action = moduleAction(data, moduleId);
   const className = action.tone === "review" ? reviewClass : primaryClass;
   const link = <Link href={action.href} className={className}>{action.label}</Link>;
-  return action.tone === "primary" ? <NextCue cueKey={`${moduleId}-${action.label}`}>{link}</NextCue> : link;
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      {action.tone === "review" ? <Guide pose="complete" say="Module complete." /> : null}
+      {action.tone === "primary" ? <NextCue cueKey={`${moduleId}-${action.label}`}>{link}</NextCue> : link}
+    </div>
+  );
 }
 
 export function PathButton({

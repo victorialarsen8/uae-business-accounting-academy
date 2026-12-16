@@ -159,7 +159,8 @@ h1, h2, .font-display {
   animation: guide-float 3.2s ease-in-out infinite;
 }
 
-.guide-celebrate img {
+.guide-celebrate img,
+.guide-complete img {
   animation: guide-bounce 0.7s ease;
 }
 
@@ -199,6 +200,7 @@ h1, h2, .font-display {
   .guide-idle img,
   .guide-think img,
   .guide-celebrate img,
+  .guide-complete img,
   .guide-introduce img,
   .guide-say {
     animation: none;

@@ -1,6 +1,6 @@
 import manifest from "@/public/characters/manifest.json";
 
-export const GUIDE_POSES = ["introduce", "teach", "calculate", "celebrate", "think"] as const;
+export const GUIDE_POSES = ["introduce", "teach", "calculate", "celebrate", "think", "complete"] as const;
 
 export type GuidePose = (typeof GUIDE_POSES)[number];
 

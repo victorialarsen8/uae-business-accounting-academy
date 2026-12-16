@@ -50,7 +50,7 @@ export function Guide({
   const id = guideIdOrDefault(data.guideId);
   const preferred = size === "avatar" ? `/characters/${id}/avatar.webp` : `/characters/${id}/${pose}.webp`;
   const fallback = size === "avatar" ? `/characters/${DEFAULT_GUIDE_ID}/avatar.webp` : `/characters/${id}/base.webp`;
-  const motion = pose === "celebrate" ? "guide-celebrate" : pose === "introduce" ? "guide-introduce" : pose === "think" ? "guide-think" : "guide-idle";
+  const motion = pose === "celebrate" ? "guide-celebrate" : pose === "complete" ? "guide-complete" : pose === "introduce" ? "guide-introduce" : pose === "think" ? "guide-think" : "guide-idle";
 
   return (
     <figure className={`guide ${motion} ${size === "avatar" ? "guide-avatar" : ""} ${className}`}>
