@@ -107,7 +107,7 @@ export function Guide({
   const imageClass = layout === "rail"
     ? "guide-rail-figure"
     : compact
-      ? "h-14 w-14 rounded-full object-cover object-top"
+      ? "guide-bust"
       : "h-auto w-28";
 
   const image = (

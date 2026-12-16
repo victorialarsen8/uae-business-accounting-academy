@@ -159,6 +159,35 @@ h1, h2, .font-display {
   gap: 0;
 }
 
+.guide-bust,
+.guide-picker-figure {
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  background: transparent;
+}
+
+.guide-bust {
+  height: 4.75rem;
+  width: 3.75rem;
+}
+
+.guide-picker-slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 7.25rem;
+  padding-top: 0.35rem;
+}
+
+.guide-picker-figure {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+}
+
 .guide-idle img,
 .guide-think img {
   animation: guide-float 3.2s ease-in-out infinite;
