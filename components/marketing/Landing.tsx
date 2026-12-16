@@ -54,7 +54,7 @@ export function Landing() {
 
   return (
     <div className="min-h-screen bg-bg text-ink">
-      <header className="landing-header mx-auto flex max-w-6xl items-center justify-between gap-4 px-5">
+      <header className="landing-header mx-auto flex max-w-7xl items-center justify-between gap-4 px-6">
         <Link href="/" className="flex min-w-0 items-center gap-3">
           <Image src="/brand/mark.webp" alt="" width={44} height={44} unoptimized className="h-11 w-11 shrink-0 rounded-xl" />
           <span className="sm:hidden"><BrandLockup variant="compact" /></span>
@@ -67,7 +67,7 @@ export function Landing() {
       </header>
 
       <main>
-        <section className="landing-hero mx-auto grid max-w-6xl items-center px-5">
+        <section className="landing-hero mx-auto grid max-w-7xl items-center px-6">
           <div className="landing-hero-copy">
             <BrandLockup variant="hero" />
             <p className="landing-hero-sub font-display">Learn the books behind a UAE business.</p>
