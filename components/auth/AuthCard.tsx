@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -36,7 +37,8 @@ export function AuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
 
   return (
     <div className="mx-auto max-w-md">
-      <p className="text-xs tracking-[0.18em] text-gold uppercase">Learner account</p>
+      <Image src="/brand/mark.png" alt="UAE Business Accounting Academy" width={72} height={72} unoptimized className="h-[4.5rem] w-[4.5rem] rounded-xl" />
+      <p className="mt-4 text-xs tracking-[0.18em] text-gold uppercase">Learner account</p>
       <h1 className="font-display mt-2 text-5xl">{signingIn ? "Sign in" : "Create an account"}</h1>
       <p className="mt-3 leading-7 text-muted">Guests can keep learning on this device. An account carries the same progress to the next one. The first sign-in imports what is already saved in this browser.</p>
       <form className="panel mt-6 space-y-3 p-5" onSubmit={submit}>

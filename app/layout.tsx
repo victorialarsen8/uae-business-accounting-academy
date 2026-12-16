@@ -11,9 +11,36 @@ const display = Cormorant_Garamond({
   variable: "--font-display",
 });
 
+const title = "UAE Business Accounting Academy";
+const description = "A practical academy in UAE accounting, VAT and corporate tax for owners and directors. Educational, not tax advice.";
+
 export const metadata: Metadata = {
-  title: "UAE Business Accounting Academy",
-  description: "A practical academy in UAE accounting, VAT and corporate tax for owners and directors. Educational, not tax advice.",
+  metadataBase: new URL("https://uae-business-accounting-academy.vercel.app"),
+  title,
+  description,
+  applicationName: title,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/favicon-16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
+  openGraph: {
+    title,
+    description,
+    siteName: title,
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "UAE Business Accounting Academy" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
+  },
 };
 
 const themeBoot = `
