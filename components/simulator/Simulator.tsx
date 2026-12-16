@@ -7,6 +7,7 @@ import { LedgerError, balanceSheet, cashFlow, profitAndLoss, reversal, trialBala
 import { formatAed } from "@/lib/money";
 import { estimateCorporateTax } from "@/lib/calculators";
 import { ChoiceOption } from "@/components/choices/ChoiceOption";
+import { NextCue } from "@/components/guidance/NextCue";
 import { choiceOptionClass } from "@/lib/choices";
 import { COMPANIES, buildYear, choiceToEntry, type CompanyProfile, type SimChoice } from "@/lib/simulator/year";
 import type { SimulatorSave } from "@/lib/storage/types";
@@ -106,7 +107,7 @@ export function Simulator() {
                     <ChoiceOption key={choice.id} label={choice.label} selected={entryId === choice.id} onSelect={() => setEntryId(choice.id)} />
                   ))}
                 </div>
-                {entryId ? <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => { const choice = [step.correct, ...step.mistakes].find((item) => item.id === entryId); if (choice) { post(choice); setEntryId(null); } }}>Post this entry</button> : null}
+                {entryId ? <NextCue cueKey={entryId}><button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => { const choice = [step.correct, ...step.mistakes].find((item) => item.id === entryId); if (choice) { post(choice); setEntryId(null); } }}>Post this entry</button></NextCue> : null}
               </>
             )}
           </>

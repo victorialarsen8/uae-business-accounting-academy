@@ -5,13 +5,15 @@ import { useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { doneCardStyle, DoneMark } from "@/components/completion/DoneMark";
 import { lessons, lessonsInModule, modules } from "@/lib/content/index";
+import { isNextLesson } from "@/lib/guidance";
 import { PATHS, difficultyLabel } from "@/lib/paths";
-import { lessonDone, moduleDone } from "@/lib/progress";
+import { lessonDone, moduleDone, recommendedLesson } from "@/lib/progress";
 
 const FILTERS = ["all", "beginner", "intermediate", "advanced"] as const;
 
 export function CourseCatalogue() {
   const { data } = useAcademy();
+  const nextHref = recommendedLesson(data)?.href ?? null;
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("all");
   const color = data.completionColor;
 
@@ -55,11 +57,14 @@ export function CourseCatalogue() {
               <ol className="mt-4 space-y-2 text-sm">
                 {items.map((lesson) => {
                   const finished = lessonDone(data, lesson.id);
+                  const href = `/learn/${module.id}/${lesson.id}`;
+                  const up = isNextLesson(href, nextHref);
                   return (
                     <li key={lesson.id}>
-                      <Link className="flex flex-wrap items-center gap-2 rounded-xl border border-transparent px-2 py-1 hover:border-line" href={`/learn/${module.id}/${lesson.id}`} style={doneCardStyle(finished, color)}>
+                      <Link className={`flex flex-wrap items-center gap-2 rounded-xl border border-transparent px-2 py-1 hover:border-line ${up ? "next-up" : ""}`} href={href} style={doneCardStyle(finished, color)}>
                         <span className="rounded-full border border-line px-2 py-0.5 text-xs">{difficultyLabel(lesson.difficulty)}</span>
                         <span className="underline">{lesson.title}</span>
+                        {up ? <span className="text-xs text-gold">Next up</span> : null}
                         {finished ? <DoneMark color={color} /> : null}
                       </Link>
                     </li>

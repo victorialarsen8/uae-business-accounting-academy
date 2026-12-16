@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { ChoiceOption } from "@/components/choices/ChoiceOption";
+import { NextCue } from "@/components/guidance/NextCue";
 import { FactList, VisualBlock } from "@/components/content/Blocks";
 import { DoneMark, doneCardStyle } from "@/components/completion/DoneMark";
 import { ListenPlayer } from "@/components/listen/ListenPlayer";
@@ -19,6 +20,16 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   const course = getModule(lesson.moduleId);
   const { data, update } = useAcademy();
   const finished = lessonDone(data, lesson.id);
+  const wasFinished = useRef(finished);
+  const [justDone, setJustDone] = useState(false);
+  useEffect(() => {
+    if (!wasFinished.current && finished) {
+      setJustDone(true);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.getElementById("next-lesson")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }
+    wasFinished.current = finished;
+  }, [finished]);
   const story = scenarioForModule(lesson.moduleId);
   const bookmarked = data.bookmarks.includes(lesson.id);
   const note = data.notes[lesson.id] ?? "";
@@ -26,7 +37,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
 
   return (
     <article className="mx-auto max-w-3xl space-y-8">
-      <header className="rounded-3xl p-1" style={doneCardStyle(finished, data.completionColor)}>
+      <header className={`rounded-3xl p-1 ${justDone ? "just-done" : ""}`} style={doneCardStyle(finished, data.completionColor)}>
         <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-line px-2 py-0.5 text-xs">{difficultyLabel(lesson.difficulty)}</span>
@@ -152,12 +163,27 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       </section>
 
       {following ? (
-        <Link href={`/learn/${following.moduleId}/${following.id}`} className="inline-block rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]">
-          Next: {following.title}
-        </Link>
+        <NextCue cueKey={following.id}>
+          <Link id="next-lesson" href={`/learn/${following.moduleId}/${following.id}`} className="inline-block rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]">
+            Next: {following.title}
+          </Link>
+        </NextCue>
       ) : null}
+      <ScrollCue />
     </article>
   );
+}
+
+function ScrollCue() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const update = () => setShow(document.documentElement.scrollHeight > window.innerHeight + 160 && window.scrollY < 32);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  if (!show) return null;
+  return <p className="scroll-cue pointer-events-none fixed bottom-28 left-1/2 z-20 -translate-x-1/2 text-xs text-gold">More below</p>;
 }
 
 function Exercise({ exercise }: { exercise: LessonExercise }) {
@@ -199,7 +225,7 @@ function Exercise({ exercise }: { exercise: LessonExercise }) {
             />
           ))}
           </div>
-          {choice !== null && !checked ? <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => setChecked(true)}>Check</button> : null}
+          {choice !== null && !checked ? <NextCue cueKey={String(choice)}><button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => setChecked(true)}>Check</button></NextCue> : null}
         </div>
       ) : null}
       {exercise.type === "numeric" ? (
@@ -288,7 +314,7 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
           />
         ))}
       </div>
-      {picked === null && selected !== null ? <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={reveal}>Check answer</button> : null}
+      {picked === null && selected !== null ? <NextCue cueKey={`${index}-${selected}`}><button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={reveal}>Check answer</button></NextCue> : null}
       {picked !== null ? (
         <div className="mt-3">
           <p className={`text-sm leading-6 ${picked === question.answer ? "text-good" : "text-bad"}`}>

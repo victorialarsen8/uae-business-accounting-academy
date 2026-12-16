@@ -24,6 +24,7 @@ export async function composeTutorReply(input: {
   personal: number;
   global: number;
   configured: boolean;
+  page?: { title: string; excerpt: string };
   complete: (system: string, user: string) => Promise<string | null>;
 }): Promise<TutorReply> {
   const grounding = groundQuestion(input.question);
@@ -42,9 +43,12 @@ export async function composeTutorReply(input: {
   const system = [
     "You teach inside the UAE Business Accounting Academy.",
     `Begin every answer with this exact sentence: "${OPENING}"`,
-    "Use only the course context below for rates, thresholds and legal tests. If the context says a point is to be verified, say that it is marked to be verified and do not invent a number.",
-    "Use AED. Do not claim to file a return. Say when a qualified person should confirm the position.",
-    input.beginner ? "Use short sentences and one small dirham example." : "",
+    "Write short, friendly answers in plain language. Define any accounting word you use, in the same sentence.",
+    "Where a small everyday UAE example helps, use AED. Do not invent a tax rate, threshold, deadline or penalty.",
+    "Use only the course context below for figures. If a figure is not in that context, say it is to be verified with the FTA.",
+    "Use AED. Do not claim to file a return.",
+    input.beginner ? "Explain it more simply: shorter sentences, one everyday analogy, and one tiny dirham example." : "",
+    input.page?.title ? `The student is looking at ${input.page.title}. ${input.page.excerpt}` : "",
     grounding.context,
   ]
     .filter(Boolean)

@@ -1,4 +1,9 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
+import { questionsLeft } from "@/lib/tutor/allowance";
+import { tutorPageContext } from "@/lib/tutor/page-context";
+import { isNextLesson } from "@/lib/guidance";
+import { DASHBOARD_PATH, isLandingPath } from "@/lib/routes";
+import { NAV, navActive } from "@/components/shell/nav";
 import { describe, expect, it } from "vitest";
 import { MISSIONS, scoreMission } from "@/content/missions";
 import { SCENARIOS, bestChoiceIds, maxScenarioScore, walkScenario } from "@/content/scenarios";
@@ -136,6 +141,39 @@ describe("levels, listen, stories and missions", () => {
     expect(choiceOptionClass("correct")).not.toContain("bg-[#6e1d2b]");
     expect(choiceOptionClass("incorrect")).toContain("#8c2a2a");
     expect(choiceOptionClass("correct")).toContain("#1d5c3d");
+  });
+
+  it("keeps the marketing page at the root and the academy home on the dashboard", () => {
+    expect(isLandingPath("/")).toBe(true);
+    expect(isLandingPath("/dashboard")).toBe(false);
+    expect(DASHBOARD_PATH).toBe("/dashboard");
+    expect(NAV.find((item) => item.label === "My Dashboard")?.href).toBe("/dashboard");
+    expect(NAV.find((item) => item.label === "About")?.href).toBe("/");
+    expect(navActive("/dashboard", "/dashboard")).toBe(true);
+    expect(navActive("/learn/m01", "/learn")).toBe(true);
+    expect(navActive("/dashboard", "/")).toBe(false);
+    expect(navActive("/", "/")).toBe(true);
+  });
+
+  it("points at the next lesson and keeps the gold cue finite", () => {
+    expect(isNextLesson("/learn/m01/m01-what-accounting-is", "/learn/m01/m01-what-accounting-is")).toBe(true);
+    expect(isNextLesson("/learn/m01/m01-equation", "/learn/m01/m01-what-accounting-is")).toBe(false);
+    expect(isNextLesson("/learn/m01/m01-what-accounting-is", null)).toBe(false);
+    const css = readFileSync("app/globals.css", "utf8");
+    expect(css).toContain("animation: gold-pulse 1.15s ease-out 3");
+    expect(css).toContain("prefers-reduced-motion: reduce");
+    expect(css).toContain("animation: none");
+  });
+
+  it("keeps the chat on the page the student is reading and counts the daily allowance", () => {
+    const page = tutorPageContext("/learn/m06/m06-what-vat-is");
+    expect(page.title.toLowerCase()).toContain("vat");
+    expect(page.starters.length).toBe(3);
+    expect(page.excerpt.length).toBeGreaterThan(20);
+    expect(questionsLeft("guest", 1, false)).toBe(4);
+    expect(questionsLeft("guest", 1, true)).toBe(3);
+    expect(questionsLeft("learner", 30, false)).toBe(0);
+    expect(questionsLeft("guest", 5, true)).toBe(0);
   });
 
   it("follows the recorded recap by the spoken span, not by an even split", () => {

@@ -67,3 +67,77 @@ h1, h2, .font-display {
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
+
+@keyframes gold-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(141, 107, 50, 0.55); }
+  100% { box-shadow: 0 0 0 12px rgba(141, 107, 50, 0); }
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+@keyframes done-pop {
+  0% { transform: scale(0.985); }
+  45% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+
+.next-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.next-cue > a,
+.next-cue > button {
+  animation: gold-pulse 1.15s ease-out 3;
+}
+
+.next-chevron {
+  color: #8d6b32;
+  animation: nudge 1.15s ease-out 3;
+}
+
+.next-up {
+  box-shadow: 0 0 0 1px #8d6b32;
+}
+
+.just-done {
+  animation: done-pop 0.7s ease;
+}
+
+.scroll-cue {
+  animation: nudge 1.4s ease-out 3;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.reveal-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-cue > a,
+  .next-cue > button,
+  .next-chevron,
+  .just-done,
+  .scroll-cue,
+  .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .next-cue > a,
+  .next-cue > button,
+  .next-up {
+    box-shadow: 0 0 0 2px #8d6b32;
+  }
+}

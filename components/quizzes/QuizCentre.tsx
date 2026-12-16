@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { ChoiceOption } from "@/components/choices/ChoiceOption";
+import { NextCue } from "@/components/guidance/NextCue";
 import { lessonsInModule, modules } from "@/lib/content/index";
 import type { QuizQuestion } from "@/lib/content/types";
 
@@ -95,13 +96,13 @@ function QuestionCard({ question, index, total, selected, picked, onChoose, onRe
           />
         ))}
       </div>
-      {picked === null && selected !== null ? <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={onReveal}>Check answer</button> : null}
+      {picked === null && selected !== null ? <NextCue cueKey={`${index}-${selected}`}><button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={onReveal}>Check answer</button></NextCue> : null}
       {picked !== null ? (
         <div className="mt-3">
           <p className={`text-sm leading-6 ${picked === question.answer ? "text-good" : "text-bad"}`}>
             {picked === question.answer ? "Correct." : `Better answer: ${question.choices[question.answer]}.`} {question.why}
           </p>
-          <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={onNext}>Continue</button>
+          <NextCue cueKey={`continue-${index}`}><button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={onNext}>Continue</button></NextCue>
         </div>
       ) : null}
     </section>

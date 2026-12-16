@@ -22,10 +22,10 @@ export function Dashboard() {
     <div className="mx-auto max-w-6xl space-y-8">
       <header className="grid gap-6 lg:grid-cols-[1.4fr_0.8fr]">
         <div>
-          <p className="text-xs tracking-[0.22em] text-gold uppercase">For owners who did not train as accountants</p>
+          <p className="text-xs tracking-[0.22em] text-gold uppercase">For students across the UAE</p>
           <h1 className="font-display mt-2 text-5xl leading-none md:text-6xl">See the business the way the books see it.</h1>
           <p className="mt-4 max-w-xl leading-7 text-muted">
-            A pathway from a first debit to a UAE VAT return and a corporate tax estimate, in dirhams, with every rate tied to a source. Built for Victoria Larsen and the directors of operating companies in Dubai and Ras Al Khaimah.
+            A pathway from a first debit to a UAE VAT return and a corporate tax estimate, in dirhams, with every rate tied to a source. For business owners, founders, finance staff and students across the emirates, on the mainland and in free zones.
           </p>
         </div>
         <div className="panel p-5">
@@ -42,8 +42,8 @@ export function Dashboard() {
       {Object.keys(data.completedLessons).length < 2 ? <StartHere compact /> : null}
 
       {next ? (
-        <Link href={next.href} className="panel block p-5">
-          <p className="text-xs tracking-[0.16em] text-gold uppercase">Today</p>
+        <Link href={next.href} className="panel next-up block p-5">
+          <p className="text-xs tracking-[0.16em] text-gold uppercase">Next up</p>
           <p className="font-display mt-1 text-3xl">{next.title}</p>
           <p className="mt-2 text-sm leading-6 text-muted">{next.reason}</p>
         </Link>

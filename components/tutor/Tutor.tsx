@@ -1,35 +1,34 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-
-interface Turn {
-  role: "user" | "assistant";
-  content: string;
-  links?: { title: string; href: string }[];
-}
+import { askTutor, type TutorTurn } from "@/components/tutor/ask";
+import { tutorPageContext } from "@/lib/tutor/page-context";
 
 export function Tutor() {
-  const [turns, setTurns] = useState<Turn[]>([]);
+  const pathname = usePathname();
+  const page = tutorPageContext(pathname);
+  const [turns, setTurns] = useState<TutorTurn[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const [remaining, setRemaining] = useState<number | null>(null);
 
-  async function ask(explainLikeBeginner: boolean) {
-    const content = draft.trim();
+  async function ask(explainLikeBeginner: boolean, text = draft) {
+    const content = text.trim();
     if (!content || busy) return;
     const history = [...turns, { role: "user" as const, content }];
     setTurns(history);
     setDraft("");
     setBusy(true);
     try {
-      const response = await fetch("/api/tutor", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history.map(({ role, content: text }) => ({ role, content: text })), explainLikeBeginner }),
+      const result = await askTutor({
+        messages: history.map(({ role, content: line }) => ({ role, content: line })),
+        explainLikeBeginner,
+        page: { title: page.title, excerpt: page.excerpt },
       });
-      const payload = (await response.json()) as { answer?: string; links?: { title: string; href: string }[] };
-      const answer = payload.answer?.trim() || "Here is the closest place to start: open Learn Accounting and search for one word from your question.";
-      setTurns([...history, { role: "assistant", content: answer, links: payload.links }]);
+      if (typeof result.remaining === "number") setRemaining(result.remaining);
+      setTurns([...history, { role: "assistant", content: result.answer, links: result.links }]);
     } catch {
       setTurns([...history, { role: "assistant", content: "The course library is the place to look. Open Learn Accounting and search for one word from your question." }]);
     }
@@ -56,9 +55,10 @@ export function Tutor() {
         ))}
       </div>
       <textarea value={draft} onChange={(event) => setDraft(event.target.value)} className="min-h-28 w-full rounded-2xl border border-line bg-paper p-3" placeholder="Ask about a debit, a VAT invoice, a tax group, or a euro sale" />
+      {typeof remaining === "number" ? <p className="text-xs text-muted">{remaining} question{remaining === 1 ? "" : "s"} left today</p> : null}
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={busy} className="rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0] disabled:opacity-40" onClick={() => void ask(false)}>Ask</button>
-        <button type="button" disabled={busy} className="rounded-full border border-line px-4 py-2 text-sm disabled:opacity-40" onClick={() => void ask(true)}>Explain Like I&apos;m a Beginner</button>
+        <button type="button" disabled={busy} className="rounded-full border border-line px-4 py-2 text-sm disabled:opacity-40" onClick={() => void ask(true, draft || "Please explain the last answer more simply.")}>Explain Like I&apos;m a Beginner</button>
       </div>
     </div>
   );

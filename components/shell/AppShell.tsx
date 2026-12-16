@@ -6,7 +6,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { searchAcademy } from "@/lib/search";
+import { isLandingPath } from "@/lib/routes";
 import { NAV, navActive } from "@/components/shell/nav";
+import { ChatBubble } from "@/components/tutor/ChatBubble";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -29,6 +31,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  if (isLandingPath(pathname)) return <>{children}</>;
+
   function cycleTheme() {
     const order = ["system", "light", "dark"] as const;
     const next = order[(order.indexOf(data.theme) + 1) % order.length];
@@ -42,7 +46,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="flex items-start gap-3">
             <Image src="/brand/mark.webp" alt="" width={48} height={48} unoptimized className="mt-0.5 h-12 w-12 shrink-0 rounded-lg" />
             <span>
-              <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">Dubai · Ras Al Khaimah</p>
+              <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">United Arab Emirates</p>
               <p className="font-display mt-1 text-[1.35rem] leading-tight text-ink">UAE Business Accounting Academy</p>
             </span>
           </Link>
@@ -84,9 +88,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
         <main className="px-4 py-6 md:px-8 md:py-8">{children}</main>
         <footer className="px-4 pb-8 text-xs leading-5 text-muted md:px-8">
-          Verified against official sources on 14 December 2026, with later cards dated on the card. Figures live in the regulatory files. Progress stays in this browser until you sign in, then it follows the account. Academy owner: Victoria Larsen, COO, Diva Dubai.
+          Verified against official sources on 14 December 2026, with later cards dated on the card. Figures live in the regulatory files. Progress stays in this browser until you sign in, then it follows the account. For students across the UAE.
         </footer>
       </div>
+      <ChatBubble />
       {searchOpen ? (
         <div className="fixed inset-0 z-50 bg-black/50 p-4" onClick={() => setSearchOpen(false)}>
           <div className="mx-auto mt-16 max-w-xl rounded-2xl border border-line bg-paper p-4" onClick={(event) => event.stopPropagation()}>

@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { readSession } from "@/lib/auth/http";
 import { dataConfigured, rpc } from "@/lib/data/rpc";
+import { questionsLeft } from "@/lib/tutor/allowance";
 import { composeTutorReply } from "@/lib/tutor/reply";
 
 const MODEL = process.env.CLOUDFLARE_AI_MODEL || "@cf/meta/llama-3.1-8b-instruct-fast";
@@ -31,11 +32,23 @@ async function workersComplete(system: string, user: string): Promise<string | n
 }
 
 export async function GET() {
-  return Response.json({ configured: aiConfigured(), mode: aiConfigured() ? "workers-ai" : "course-library" });
+  const user = await readSession();
+  const subject = user ? `user:${user.id}` : `guest:${createHash("sha256").update(await guestId()).digest("hex").slice(0, 16)}`;
+  const usage = await rpc<{ personal: number; global: number }>("getUsage", { day: dayKey(), subject });
+  const role = user ? "learner" : "guest";
+  return Response.json({
+    configured: aiConfigured(),
+    mode: aiConfigured() ? "workers-ai" : "course-library",
+    remaining: questionsLeft(role, usage?.personal ?? 0, false),
+  });
 }
 
 export async function POST(request: Request) {
-  const body = (await request.json().catch(() => ({}))) as { messages?: { role?: string; content?: string }[]; explainLikeBeginner?: boolean };
+  const body = (await request.json().catch(() => ({}))) as {
+    messages?: { role?: string; content?: string }[];
+    explainLikeBeginner?: boolean;
+    page?: { title?: string; excerpt?: string };
+  };
   const question = (body.messages ?? []).filter((message) => message?.role === "user" && typeof message.content === "string").at(-1)?.content?.trim() ?? "";
   if (!question) {
     const empty = await composeTutorReply({
@@ -57,17 +70,23 @@ export async function POST(request: Request) {
   const global = usage?.global ?? 0;
   const configured = aiConfigured() && usage !== null;
 
+  const role = user ? "learner" : "guest";
+  const page = body.page?.title
+    ? { title: String(body.page.title).slice(0, 160), excerpt: String(body.page.excerpt ?? "").slice(0, 500) }
+    : undefined;
   const reply = await composeTutorReply({
     question: question.slice(0, 2000),
     beginner: Boolean(body.explainLikeBeginner),
-    role: user ? "learner" : "guest",
+    role,
     personal,
     global,
     configured,
+    page,
     complete: async (system, text) => {
       await rpc("bumpUsage", { day: dayKey(), subject });
       return workersComplete(system, text);
     },
   });
-  return Response.json(reply);
+  const bumped = configured && !reply.capped;
+  return Response.json({ ...reply, remaining: questionsLeft(role, personal, bumped) });
 }

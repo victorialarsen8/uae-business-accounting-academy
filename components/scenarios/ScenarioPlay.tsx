@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { ChoiceOption } from "@/components/choices/ChoiceOption";
+import { NextCue } from "@/components/guidance/NextCue";
 import { maxScenarioScore, type Scenario, type ScenarioChoice, type ScenarioNode } from "@/content/scenarios";
 
 export function ScenarioPlay({ scenario }: { scenario: Scenario }) {
@@ -65,7 +66,7 @@ function Choice({ node, last, onChoose }: { node: ScenarioNode; last: ScenarioCh
           <ChoiceOption key={choice.id} label={choice.label} selected={pending === choice.id} onSelect={() => setPending(choice.id)} />
         ))}
       </div>
-      {chosen ? <button type="button" className="mt-4 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => onChoose(chosen)}>Continue</button> : null}
+      {chosen ? <NextCue cueKey={chosen.id}><button type="button" className="mt-4 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => onChoose(chosen)}>Continue</button></NextCue> : null}
     </section>
   );
 }

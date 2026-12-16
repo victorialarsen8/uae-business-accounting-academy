@@ -32,7 +32,7 @@ export function AuthCard({ mode }: { mode: "sign-in" | "sign-up" }) {
       return;
     }
     await refreshSession();
-    router.push("/account");
+    router.push("/dashboard");
   }
 
   return (
