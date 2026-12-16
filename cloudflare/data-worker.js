@@ -1,10 +1,47 @@
+function sameSecret(got, secret) {
+  const left = String(got || "");
+  const right = String(secret || "");
+  if (!right || left.length !== right.length) return false;
+  let diff = 0;
+  for (let i = 0; i < right.length; i += 1) diff |= left.charCodeAt(i) ^ right.charCodeAt(i);
+  return diff === 0;
+}
+
 function authorized(request, secret) {
   const header = request.headers.get("authorization") || "";
   const got = header.startsWith("Bearer ") ? header.slice(7) : "";
-  if (!secret || got.length !== secret.length) return false;
-  let diff = 0;
-  for (let i = 0; i < secret.length; i += 1) diff |= got.charCodeAt(i) ^ secret.charCodeAt(i);
-  return diff === 0;
+  return sameSecret(got, secret);
+}
+
+function isAdmin(env, email) {
+  const allow = String(env.ADMIN_EMAILS || "")
+    .split(",")
+    .map((item) => item.trim().toLowerCase())
+    .filter(Boolean);
+  const got = String(email || "").trim().toLowerCase();
+  return allow.some((item) => sameSecret(got, item));
+}
+
+let schemaReady = null;
+
+function ensureAdminSchema(env) {
+  if (!schemaReady) {
+    schemaReady = applyAdminSchema(env).catch((error) => {
+      schemaReady = null;
+      throw error;
+    });
+  }
+  return schemaReady;
+}
+
+async function applyAdminSchema(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS login_events (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, at TEXT NOT NULL)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_login_events_user_at ON login_events (user_id, at)").run();
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS guest_events (id TEXT PRIMARY KEY, guest_id TEXT NOT NULL, kind TEXT NOT NULL, at TEXT NOT NULL)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS idx_guest_events_at ON guest_events (at)").run();
+  const info = await env.DB.prepare("PRAGMA table_info(users)").all();
+  const hasLastActive = (info.results || []).some((column) => column.name === "last_active");
+  if (!hasLastActive) await env.DB.prepare("ALTER TABLE users ADD COLUMN last_active TEXT").run();
 }
 
 function json(body, status = 200) {
@@ -97,10 +134,51 @@ export default {
         return json({ ok: true, progress: row ?? null });
       }
       if (op === "saveProgress") {
+        await ensureAdminSchema(env);
         await env.DB.prepare(
           "INSERT INTO progress (user_id, data_json, updated_at, imported) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET data_json = excluded.data_json, updated_at = excluded.updated_at, imported = excluded.imported",
         ).bind(body.userId, body.dataJson, body.updatedAt, body.imported ? 1 : 0).run();
+        await env.DB.prepare("UPDATE users SET last_active = ? WHERE id = ?").bind(body.updatedAt, body.userId).run();
         return json({ ok: true });
+      }
+      if (op === "recordLogin") {
+        await ensureAdminSchema(env);
+        const at = String(body.at || new Date().toISOString());
+        await env.DB.prepare("INSERT INTO login_events (id, user_id, at) VALUES (?, ?, ?)").bind(body.id, body.userId, at).run();
+        await env.DB.prepare("UPDATE users SET last_active = ? WHERE id = ?").bind(at, body.userId).run();
+        return json({ ok: true });
+      }
+      if (op === "touchActive") {
+        await ensureAdminSchema(env);
+        const at = String(body.at || new Date().toISOString());
+        await env.DB.prepare("UPDATE users SET last_active = ? WHERE id = ?").bind(at, body.userId).run();
+        return json({ ok: true });
+      }
+      if (op === "recordGuest") {
+        const guestId = String(body.guestId || "");
+        const kind = body.kind === "lesson" ? "lesson" : body.kind === "visit" ? "visit" : "";
+        if (!kind || !/^[0-9a-f-]{36}$/i.test(guestId)) return json({ ok: false }, 400);
+        await ensureAdminSchema(env);
+        await env.DB.prepare("INSERT INTO guest_events (id, guest_id, kind, at) VALUES (?, ?, ?, ?)").bind(body.id, guestId, kind, String(body.at || new Date().toISOString())).run();
+        return json({ ok: true });
+      }
+      if (op === "adminReport") {
+        if (!isAdmin(env, body.email)) return json({ ok: false }, 404);
+        await ensureAdminSchema(env);
+        const since = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString();
+        const users = await env.DB.prepare("SELECT id, email, name, created_at AS createdAt, last_active AS lastActive FROM users").all();
+        const progress = await env.DB.prepare("SELECT user_id AS userId, data_json AS dataJson FROM progress").all();
+        const logins = await env.DB.prepare("SELECT user_id AS userId, at FROM login_events WHERE at >= ?").bind(since).all();
+        const usage = await env.DB.prepare("SELECT subject AS userId, SUM(count) AS questions FROM tutor_usage WHERE subject != '__global__' GROUP BY subject").all();
+        const guests = await env.DB.prepare("SELECT guest_id AS guestId, kind, at FROM guest_events WHERE at >= ?").bind(since).all();
+        return json({
+          ok: true,
+          users: users.results || [],
+          progress: progress.results || [],
+          logins: logins.results || [],
+          usage: usage.results || [],
+          guests: guests.results || [],
+        });
       }
       if (op === "addAttempt") {
         await env.DB.prepare("INSERT INTO auth_attempts (bucket, at) VALUES (?, ?)").bind(body.bucket, body.at).run();

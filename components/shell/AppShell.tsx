@@ -13,15 +13,35 @@ import { courseSizeShort } from "@/lib/learn/outline";
 import { LessonHeaderProgress } from "@/components/progress/LessonHeaderProgress";
 import { BrandLockup } from "@/components/brand/BrandLockup";
 import { ChatBubble } from "@/components/tutor/ChatBubble";
+import { GuestPulse } from "@/components/guests/GuestPulse";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { data, update, user } = useAcademy();
   const [open, setOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const hits = query.trim() ? searchAcademy(query) : [];
+
+  useEffect(() => {
+    if (!user) {
+      setIsAdmin(false);
+      return;
+    }
+    let cancel = false;
+    fetch("/api/admin")
+      .then((response) => {
+        if (!cancel) setIsAdmin(response.ok);
+      })
+      .catch(() => {
+        if (!cancel) setIsAdmin(false);
+      });
+    return () => {
+      cancel = true;
+    };
+  }, [user]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -35,7 +55,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  if (isLandingPath(pathname)) return <>{children}</>;
+  if (isLandingPath(pathname)) {
+    return (
+      <>
+        <GuestPulse kind="visit" />
+        {children}
+      </>
+    );
+  }
 
   function cycleTheme() {
     const order = ["system", "light", "dark"] as const;
@@ -53,6 +80,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
           <div className="gold-rule my-4" />
           <nav className="flex flex-1 flex-col gap-1 overflow-y-auto text-sm">
+            {isAdmin ? (
+              <Link href="/admin" onClick={() => setOpen(false)} className={`rounded-xl px-3 py-2 ${navActive(pathname, "/admin") ? "bg-[#6e1d2b] text-[#fbf7f0]" : "text-ink hover:bg-bg"}`}>
+                Admin
+              </Link>
+            ) : null}
             {NAV.map((item, index) => {
               const active = navActive(pathname, item.href);
               return (
@@ -100,6 +132,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           Verified against official sources on 14 December 2026, with later cards dated on the card. Figures live in the regulatory files. Progress stays in this browser until you sign in, then it follows the account. {OWNER_LINE}
         </footer>
       </div>
+      <GuestPulse kind="visit" />
       <ChatBubble />
       {searchOpen ? (
         <div className="fixed inset-0 z-50 bg-black/50 p-4" onClick={() => setSearchOpen(false)}>
