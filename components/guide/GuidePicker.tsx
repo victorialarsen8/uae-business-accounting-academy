@@ -12,21 +12,25 @@ export function GuidePicker({ prompt = false }: { prompt?: boolean }) {
   return (
     <section className="panel p-5" aria-labelledby="choose-guide">
       <h2 id="choose-guide" className="font-display text-3xl">Choose your guide</h2>
-      <p className="mt-2 text-sm leading-6 text-muted">The guide walks the lessons with you. Pick the one you want beside the lessons and in the chat.</p>
-      <div className="mt-4 flex flex-wrap gap-3" role="listbox" aria-label="Guides">
+      <p className="mt-2 text-sm leading-6 text-muted">{"Pick the guide you'd like to learn with. You can change this anytime in Settings."}</p>
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3" role="listbox" aria-label="Guides">
         {GUIDE_CHARACTERS.map((character) => {
-          const active = selected === character.id && Boolean(data.guideId);
+          const chosen = character.id === selected;
           return (
             <button
               key={character.id}
               type="button"
               role="option"
-              aria-selected={active || (!data.guideId && character.id === selected)}
-              className={`flex items-center gap-3 rounded-2xl border px-3 py-2 text-left ${active || (!data.guideId && character.id === selected) ? "border-[#6e1d2b] bg-[#6e1d2b] text-[#fbf7f0]" : "border-line"}`}
+              aria-selected={chosen}
+              aria-label={character.label}
+              className={`relative flex min-h-12 flex-col items-center gap-2 rounded-2xl border px-3 py-3 text-center ${chosen ? "border-[#6e1d2b] bg-[#6e1d2b] text-[#fbf7f0]" : "border-line bg-bg"}`}
               onClick={() => update((current) => ({ ...current, guideId: character.id }))}
             >
-              <Image src={character.thumbnail} alt="" width={96} height={115} unoptimized loading="lazy" className="h-14 w-14 rounded-full object-cover object-top" />
-              <span className="block text-sm font-medium">{character.label}</span>
+              {chosen ? (
+                <span className="absolute top-2 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#fbf7f0] text-xs font-semibold text-[#6e1d2b]" aria-hidden="true">✓</span>
+              ) : null}
+              <Image src={character.thumbnail} alt="" width={96} height={115} unoptimized loading="lazy" className="h-16 w-16 rounded-full object-cover object-top" />
+              <span className="text-sm font-medium leading-5">{character.label}</span>
             </button>
           );
         })}

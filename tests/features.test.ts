@@ -27,6 +27,7 @@ import { hasLearnerProgress, resolveFirstSignIn } from "@/lib/progress/sync";
 import { emptyAcademyData } from "@/lib/storage/types";
 import { GUEST_DAILY, LEARNER_DAILY, GLOBAL_DAILY, capDecision } from "@/lib/tutor/caps";
 import { composeTutorReply } from "@/lib/tutor/reply";
+import { simplerPrompt } from "@/lib/tutor/simpler";
 import { groundQuestion } from "@/lib/tutor/ground";
 
 describe("accounts and progress", () => {
@@ -101,6 +102,49 @@ describe("tutor", () => {
     expect(reply.mode).toBe("workers-ai");
     expect(reply.answer.startsWith("AI-generated general guidance")).toBe(true);
     expect(groundQuestion("designated zone").unverified.length).toBeGreaterThan(0);
+  });
+
+  it("rewrites the box, then the last answer, then the lesson", async () => {
+    const draft = simplerPrompt({ draft: " Gross profit ", lastAnswer: "old answer", pageTitle: "Profit", pageExcerpt: "excerpt" });
+    expect(draft.basis).toBe("draft");
+    expect(draft.text).toContain("Gross profit");
+    expect(draft.text.toLowerCase()).toContain("simpler words");
+    expect(draft.text).toContain("AED");
+    const answer = simplerPrompt({ draft: "  ", lastAnswer: "Net profit is revenue minus costs.", pageTitle: "Profit", pageExcerpt: "excerpt" });
+    expect(answer.basis).toBe("answer");
+    expect(answer.text).toContain("Net profit is revenue minus costs.");
+    const lesson = simplerPrompt({ draft: "", lastAnswer: "", pageTitle: "Revenue, costs and profit", pageExcerpt: "Income earned, excluding VAT." });
+    expect(lesson.basis).toBe("lesson");
+    expect(lesson.text).toContain("Revenue, costs and profit");
+    expect(lesson.text).toContain("Income earned, excluding VAT.");
+    let called = false;
+    const fallback = await composeTutorReply({
+      question: lesson.text,
+      beginner: true,
+      role: "guest",
+      personal: 0,
+      global: 0,
+      configured: false,
+      complete: async () => { called = true; return "should not run"; },
+    });
+    expect(called).toBe(false);
+    expect(fallback.mode).toBe("course-library");
+    const live = await composeTutorReply({
+      question: draft.text,
+      beginner: true,
+      role: "learner",
+      personal: 0,
+      global: 0,
+      configured: true,
+      page: { title: "Revenue, costs and profit", excerpt: "Income earned, excluding VAT." },
+      complete: async () => "Gross profit is what is left after the direct cost. A cafe selling a AED 20 lunch with AED 8 of ingredients keeps AED 12.",
+    });
+    expect(live.mode).toBe("workers-ai");
+    expect(live.answer).toContain("AED 12");
+    const bubble = readFileSync("components/tutor/ChatBubble.tsx", "utf8");
+    expect(bubble).not.toContain("disabled={busy || turns.length === 0}");
+    expect(bubble).toContain("simplerPrompt");
+    expect(bubble).toContain("h-14 w-14 shrink-0");
   });
 });
 
@@ -222,6 +266,12 @@ describe("levels, listen, stories and missions", () => {
     expect(lockup.indexOf("The Financial Founder")).toBeLessThan(lockup.indexOf("UAE Business Accounting Academy"));
     expect(GUIDE_CHARACTERS[0].id).toBe(DEFAULT_GUIDE_ID);
     expect(GUIDE_CHARACTERS).toHaveLength(13);
+    const picker = readFileSync("components/guide/GuidePicker.tsx", "utf8");
+    expect(picker).toContain("Pick the guide you'd like to learn with. You can change this anytime in Settings.");
+    expect(picker).not.toContain("character.gender");
+    expect(picker).not.toContain("More guides can be added later");
+    expect(picker).toContain("grid-cols-2");
+    expect(picker).toContain("aria-selected");
     expect(GUIDE_CHARACTERS.find((character) => character.id === "male-kandura")?.label).toBe("White kandura");
     expect(GUIDE_CHARACTERS.find((character) => character.id === "female-hijab")?.poses).toEqual(["present"]);
     expect(GUIDE_CHARACTERS[0].poses).toEqual(["introduce", "teach", "calculate", "celebrate", "think", "complete"]);
