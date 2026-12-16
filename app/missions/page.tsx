@@ -23,7 +23,7 @@ export default function MissionsPage() {
             ) : (
               <Link className="panel block p-4" href={`/missions/${mission.id}`}>
                 <span className="text-xs text-gold">{difficultyLabel(mission.difficulty)} · {mission.companyName}</span>
-                <span className="mt-1 block text-lg">{mission.title}</span>
+                  <span className="mt-1 block text-lg">Start mission · {mission.title}</span>
                 <span className="mt-1 block text-sm text-muted">{mission.period} · {mission.place}</span>
               </Link>
             )}

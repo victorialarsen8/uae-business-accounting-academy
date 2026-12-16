@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { AcademyProvider } from "@/components/academy/AcademyProvider";
+import { OWNER_NAME } from "@/lib/brand";
 import { AppShell } from "@/components/shell/AppShell";
 import "./globals.css";
 
@@ -19,6 +20,8 @@ export const metadata: Metadata = {
   title,
   description,
   applicationName: title,
+  authors: [{ name: OWNER_NAME }],
+  creator: OWNER_NAME,
   appleWebApp: { capable: true, title: "Financial Founder" },
   icons: {
     icon: [

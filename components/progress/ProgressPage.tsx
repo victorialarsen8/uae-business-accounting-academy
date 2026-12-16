@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { lessons, modules } from "@/lib/content/index";
+import { courseProgressLabel } from "@/lib/learn/flow";
 import { completionRatio, levelName, moduleCertificateReady, quizAverage } from "@/lib/progress";
 
 export function ProgressPage() {
@@ -35,7 +36,7 @@ export function ProgressPage() {
       <label className="block text-sm">Name on certificates
         <input className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-2" value={data.displayName} onChange={(event) => update((current) => ({ ...current, displayName: event.target.value }))} />
       </label>
-      <p>{levelName(ratio)} · {Math.round(ratio * 100)}% of lessons · quiz average {average === null ? "not started" : `${Math.round(average * 100)}%`}</p>
+      <p className="text-sm leading-6">{ratio === 0 ? "Nothing saved yet. Start a lesson and your notes will collect here." : `${levelName(ratio)} · ${courseProgressLabel(Math.round(ratio * 100))} · quiz average ${average === null ? "not taken yet" : `${Math.round(average * 100)}%`}`}</p>
       <section>
         <h2 className="font-display text-3xl">Notebook</h2>
         <textarea className="mt-2 min-h-32 w-full rounded-2xl border border-line bg-paper p-3" value={data.notebook} onChange={(event) => update((current) => ({ ...current, notebook: event.target.value }))} placeholder="Questions for your accountant" />

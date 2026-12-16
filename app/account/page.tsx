@@ -3,9 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { primaryClass } from "@/components/actions/Actions";
 import { CompletionSettings } from "@/components/completion/CompletionSettings";
+import { GuidePicker } from "@/components/guide/GuidePicker";
+import { NextCue } from "@/components/guidance/NextCue";
 import { LevelProgress } from "@/components/learn/LevelProgress";
-import { completionRatio, quizAverage } from "@/lib/progress";
+import { ProgressBar } from "@/components/progress/ProgressBar";
+import { courseProgressLabel } from "@/lib/learn/flow";
+import { courseLessonProgress } from "@/lib/progress";
+import { accountStartLabel, emptyProgressCopy, hasCourseProgress } from "@/lib/welcome";
 
 export default function AccountPage() {
   const { data, user, update, refreshSession, reset } = useAcademy();
@@ -42,22 +48,45 @@ export default function AccountPage() {
     await refreshSession();
   }
 
+  const start = accountStartLabel(data);
+  const started = hasCourseProgress(data);
+  const course = courseLessonProgress(data);
+
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <p className="text-xs tracking-[0.18em] text-gold uppercase">The Financial Founder</p>
-      <h1 className="font-display text-5xl">{user ? user.name : "Your settings"}</h1>
-      <p className="leading-7 text-muted">{user ? `${user.email}. Progress follows this account.` : "You are browsing as a guest. Progress and the completion colour stay in this browser until you sign in."}</p>
+      <p className="text-xs tracking-[0.18em] text-gold uppercase">Account</p>
+      <h1 className="font-display text-5xl">Your account</h1>
+      <p className="leading-7 text-muted">{user ? `${user.email}. Progress follows this account.` : "You are browsing as a guest. Progress stays in this browser until you sign in."}</p>
       {user ? null : <p><Link className="text-gold" href="/sign-in">Sign in</Link> or <Link className="text-gold" href="/sign-up">create an account</Link>.</p>}
-      <LevelProgress />
-      <p className="text-sm">{Math.round(completionRatio(data) * 100)}% of lessons · quiz average {quizAverage(data) === null ? "not started" : `${Math.round((quizAverage(data) ?? 0) * 100)}%`}</p>
       <section className="panel p-5">
-        <h2 className="font-display text-3xl">Profile</h2>
+        <p className="text-xs tracking-[0.16em] text-gold uppercase">{user?.name || data.displayName || "Start here"}</p>
+        <h2 className="font-display mt-2 text-4xl">{started ? "Pick up where you left off" : "Start the course"}</h2>
+        <div className="mt-3 max-w-xl">
+          <ProgressBar
+            percent={course.percent}
+            label={courseProgressLabel(course.percent)}
+            color={data.completionColor}
+            size="lg"
+          />
+        </div>
+        <div className="mt-4">
+          <NextCue cueKey={start.href}>
+            <Link href={start.href} className={primaryClass}>{start.label}</Link>
+          </NextCue>
+        </div>
+        <p className="mt-3 text-sm leading-6 text-muted">{started ? `${start.percent}% of the course finished.` : emptyProgressCopy()}</p>
+      </section>
+      <LevelProgress />
+      <h2 className="font-display text-4xl">Settings</h2>
+      <section className="panel p-5">
+        <h3 className="font-display text-3xl">Profile</h3>
         <label className="mt-3 block text-sm">Name
-          <input className="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2" value={name} onChange={(event) => setName(event.target.value)} />
+          <input className="mt-1 min-h-12 w-full rounded-xl border border-line bg-bg px-3 py-2" value={name} onChange={(event) => setName(event.target.value)} />
         </label>
-        <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => void saveName()}>Save name</button>
+        <button type="button" className="mt-3 min-h-12 rounded-full border border-line px-4 text-sm" onClick={() => void saveName()}>Save name</button>
         {message ? <p className="mt-2 text-sm">{message}</p> : null}
       </section>
+      <GuidePicker />
       <CompletionSettings />
       {user ? (
         <section className="panel p-5">

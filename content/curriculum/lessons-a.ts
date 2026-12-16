@@ -121,6 +121,12 @@ export const lessonsA: Lesson[] = [
       prompt: "A Ras Al Khaimah trader sells goods for AED 50,000 excluding VAT. The goods cost AED 32,000 excluding VAT. What is the gross profit in dirhams?",
       answerAed: 18000,
       why: "50,000 minus 32,000 is 18,000. VAT, if it is only collected and recovered, does not change this profit.",
+      commonMistakes: [
+        { valueAed: 50000, hint: "That's the selling price. Gross profit is what's left after the cost of the goods. Try again." },
+        { valueAed: 32000, hint: "That's the cost of the goods, not the profit. Subtract it from the selling price. Try again." },
+        { valueAed: 82000, hint: "Those two amounts were added. Profit subtracts the cost from the sales. Try again." },
+        { valueAed: 52500, hint: "That's the selling price with 5% VAT added. This question uses the amounts excluding VAT. Try again." },
+      ],
     },
     mistakes: [
       { title: "Calling the VAT-inclusive total your revenue", detail: "You would overstate sales by 5% and then wonder why the cash never quite matches profit." },
@@ -192,6 +198,14 @@ export const lessonsA: Lesson[] = [
       prompt: "A company has cash AED 90,000, equipment AED 40,000, supplier bills AED 25,000 and a customer deposit liability of AED 15,000. There is no other balance. What is equity, in dirhams?",
       answerAed: 90000,
       why: "Assets are 130,000. Liabilities are 40,000. Equity is 90,000 because 130,000 = 40,000 + 90,000.",
+      commonMistakes: [
+        { valueAed: 130000, hint: "That's your total assets. Equity is what's left after subtracting what the company owes. Try again." },
+        { valueAed: 40000, hint: "That's what the company owes in total. Equity is the assets minus that amount. Try again." },
+        { valueAed: 25000, hint: "That's only the supplier bills. The customer deposit is also owed. Try again." },
+        { valueAed: 15000, hint: "That's only the customer deposit. The supplier bills are also owed. Try again." },
+        { valueAed: 105000, hint: "One liability was left out. Both the supplier bills and the customer deposit are owed. Try again." },
+        { valueAed: 115000, hint: "One liability was left out. Both the supplier bills and the customer deposit are owed. Try again." },
+      ],
     },
     mistakes: [
       { title: "Booking a shareholder loan as revenue", detail: "That creates fake profit and hides a debt that has to be repaid." },
@@ -652,6 +666,11 @@ export const lessonsA: Lesson[] = [
       prompt: "A trial balance shows debits of AED 250,000 and credits of AED 249,750. How many dirhams is it out by?",
       answerAed: 250,
       why: "250,000 minus 249,750 is 250. Do not prepare statements until that AED 250 is found.",
+      commonMistakes: [
+        { valueAed: 250000, hint: "That's the debit total, not the gap between the two columns. Try again." },
+        { valueAed: 249750, hint: "That's the credit total, not how far apart the columns are. Try again." },
+        { valueAed: 499750, hint: "Those totals were added. The question asks for the difference. Try again." },
+      ],
     },
     mistakes: [
       { title: "A new account for every bill", detail: "You will not be able to see total rent, or total freelance cost." },
@@ -797,6 +816,10 @@ export const lessonsA: Lesson[] = [
       prompt: "Equipment cost AED 48,000, residual value zero, useful life 4 years, straight line. What is the depreciation expense for a full year, in dirhams?",
       answerAed: 12000,
       why: "48,000 divided by 4 is 12,000. Nothing is paid to a 'depreciation supplier'.",
+      commonMistakes: [
+        { valueAed: 48000, hint: "That's the whole cost of the equipment. A full year of straight-line depreciation spreads that cost over the useful life. Try again." },
+        { valueAed: 4, hint: "That's the number of years, not the dirham expense for one of them. Try again." },
+      ],
     },
     mistakes: [
       { title: "Crediting the bank for depreciation", detail: "Depreciation is not a payment." },
@@ -867,6 +890,10 @@ export const lessonsA: Lesson[] = [
       prompt: "A quote says AED 80,000 exclusive of VAT. What is the VAT amount at 5%, in dirhams?",
       answerAed: 4000,
       why: "80,000 times 0.05 is 4,000. The gross quote is 84,000.",
+      commonMistakes: [
+        { valueAed: 80000, hint: "That's the price before VAT. The question asks for the VAT amount only. Try again." },
+        { valueAed: 84000, hint: "That's the VAT-inclusive total. The question asks for the VAT amount, not the gross quote. Try again." },
+      ],
     },
     mistakes: [
       { title: "Booking a pro forma as revenue", detail: "You may not have delivered, and you may not have issued a tax invoice." },

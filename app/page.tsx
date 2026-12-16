@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Landing } from "@/components/marketing/Landing";
+import { OWNER_NAME } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "The Financial Founder",
   description: "Learn UAE business accounting, VAT and corporate tax in plain language. Interactive lessons, stories and a tutor. Educational, not tax advice.",
+  authors: [{ name: OWNER_NAME }],
+  creator: OWNER_NAME,
   openGraph: {
     title: "The Financial Founder",
     description: "Learn UAE business accounting, VAT and corporate tax interactively. Educational, not tax advice.",

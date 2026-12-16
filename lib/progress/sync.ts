@@ -21,6 +21,9 @@ export function sanitizeAcademyData(input: unknown): AcademyData {
     simulator: raw.simulator && typeof raw.simulator === "object" ? raw.simulator : {},
     missions: raw.missions && typeof raw.missions === "object" ? raw.missions : {},
     scenarios: raw.scenarios && typeof raw.scenarios === "object" ? raw.scenarios : {},
+    pathId: raw.pathId === "beginner" || raw.pathId === "owner" || raw.pathId === "advanced" ? raw.pathId : undefined,
+    guideId: typeof raw.guideId === "string" && /^[a-z0-9-]{1,40}$/.test(raw.guideId) ? raw.guideId : undefined,
+    welcomed: raw.welcomed === true,
   };
 }
 

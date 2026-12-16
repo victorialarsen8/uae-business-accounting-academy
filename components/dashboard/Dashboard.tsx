@@ -5,8 +5,11 @@ import { useAcademy } from "@/components/academy/AcademyProvider";
 import { doneCardStyle, DoneMark } from "@/components/completion/DoneMark";
 import { LevelProgress } from "@/components/learn/LevelProgress";
 import { StartHere } from "@/components/learn/StartHere";
+import { AUDIENCE_LINE } from "@/lib/brand";
 import { lessons, modules } from "@/lib/content/index";
-import { completionRatio, levelName, moduleDone, moduleProgress, quizAverage, recommendedLesson, strengthsAndGaps } from "@/lib/progress";
+import { ProgressBar } from "@/components/progress/ProgressBar";
+import { courseProgressLabel, moduleCountLabel } from "@/lib/learn/flow";
+import { completionRatio, levelName, moduleDone, moduleLessonProgress, quizAverage, recommendedLesson, strengthsAndGaps } from "@/lib/progress";
 
 export function Dashboard() {
   const { data } = useAcademy();
@@ -24,9 +27,7 @@ export function Dashboard() {
         <div>
           <p className="text-xs tracking-[0.22em] text-gold uppercase">For students across the UAE</p>
           <h1 className="font-display mt-2 text-5xl leading-none md:text-6xl">See the business the way the books see it.</h1>
-          <p className="mt-4 max-w-xl leading-7 text-muted">
-            A pathway from a first debit to a UAE VAT return and a corporate tax estimate, in dirhams, with every rate tied to a source. For business owners, founders, finance staff and students across the emirates, on the mainland and in free zones.
-          </p>
+          <p className="mt-4 max-w-xl leading-7 text-muted">{AUDIENCE_LINE}</p>
         </div>
         <div className="panel p-5">
           <p className="text-xs tracking-[0.16em] text-gold uppercase">Your level</p>
@@ -34,7 +35,7 @@ export function Dashboard() {
           <div className="mt-4 h-2 rounded-full bg-bg">
             <div className="h-2 rounded-full bg-[#6e1d2b]" style={{ width: `${Math.round(ratio * 100)}%` }} />
           </div>
-          <p className="mt-2 text-sm text-muted">{Math.round(ratio * 100)}% of lessons finished.</p>
+          <p className="mt-2 text-sm text-muted">{courseProgressLabel(Math.round(ratio * 100))}</p>
           <p className="mt-2 text-sm">Quiz average: {average === null ? "No quizzes yet" : `${Math.round(average * 100)}%`}</p>
         </div>
       </header>
@@ -55,13 +56,16 @@ export function Dashboard() {
 
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {modules.map((module) => {
-          const progress = moduleProgress(data, module.id);
+          const progress = moduleLessonProgress(data, module.id);
           const done = moduleDone(data, module.id);
           return (
             <Link key={module.id} href={`/learn/${module.id}`} className="panel p-4" style={doneCardStyle(done, data.completionColor)}>
               <p className="text-xs text-gold">{String(module.number).padStart(2, "0")}</p>
               <p className="mt-1 font-medium">{module.title}</p>
-              <p className="mt-2 text-sm text-muted">{progress.done}/{progress.total} lessons · {module.level}</p>
+              <div className="mt-2">
+                <ProgressBar percent={progress.percent} label={moduleCountLabel(progress.done, progress.total)} color={data.completionColor} size="slim" />
+              </div>
+              <p className="mt-2 text-sm text-muted">{module.level}</p>
               {done ? <div className="mt-2"><DoneMark color={data.completionColor} label="Module complete" /></div> : null}
             </Link>
           );

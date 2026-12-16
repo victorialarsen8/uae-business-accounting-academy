@@ -48,7 +48,7 @@ export type LessonVisual =
 
 export type LessonExercise =
   | { type: "choice"; prompt: string; choices: string[]; answer: number; why: string }
-  | { type: "numeric"; prompt: string; answerAed: number; toleranceAed?: number; why: string }
+  | { type: "numeric"; prompt: string; answerAed: number; toleranceAed?: number; why: string; commonMistakes: { valueAed: number; hint: string }[] }
   | { type: "journal"; prompt: string; lines: { account: string; side: "debit" | "credit"; amountAed: number }[]; why: string };
 
 export interface Lesson {

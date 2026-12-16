@@ -2,6 +2,7 @@
   "name": "The Financial Founder",
   "short_name": "Financial Founder",
   "description": "Learn UAE business accounting, VAT and corporate tax.",
+  "author": "Victoria Larsen",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fbf7f0",

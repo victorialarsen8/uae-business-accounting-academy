@@ -19,6 +19,11 @@ export function ListenPlayer({ lesson }: { lesson: Lesson }) {
   const timed = fileOk && cues.length === script.cards.length;
 
   useEffect(() => {
+    document.documentElement.toggleAttribute("data-listen", mini);
+    return () => document.documentElement.removeAttribute("data-listen");
+  }, [mini]);
+
+  useEffect(() => {
     let cancelled = false;
     Promise.all([
       fetch(`/audio/${lesson.id}.mp3`, { method: "HEAD" }).then((response) => response.ok).catch(() => false),
@@ -161,9 +166,9 @@ export function ListenPlayer({ lesson }: { lesson: Lesson }) {
         />
       ) : null}
       {mini ? (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur md:px-8" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
-          <div className="mx-auto flex max-w-3xl items-center gap-3">
-            <button type="button" className="rounded-full bg-[#6e1d2b] px-3 py-1 text-sm text-[#fbf7f0]" onClick={() => (playing ? stop() : play())}>{playing ? "Stop" : "Play"}</button>
+        <div className="listen-bar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 py-3 backdrop-blur">
+          <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-4">
+            <button type="button" className="shrink-0 rounded-full bg-[#6e1d2b] px-3 py-2 text-sm text-[#fbf7f0]" onClick={() => (playing ? stop() : play())}>{playing ? "Stop" : "Play"}</button>
             <p className="min-w-0 flex-1 truncate text-sm">{lesson.title} · {card?.title}</p>
             <button type="button" className="text-sm text-muted" onClick={() => { stop(); setMini(false); }}>Close</button>
           </div>

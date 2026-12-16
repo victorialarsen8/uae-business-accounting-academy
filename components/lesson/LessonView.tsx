@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { reviewNumeric } from "@/lib/learn/numeric";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { primaryClass, secondaryClass } from "@/components/actions/Actions";
+import { Guide } from "@/components/guide/Guide";
 import { ChoiceOption } from "@/components/choices/ChoiceOption";
 import { NextCue } from "@/components/guidance/NextCue";
 import { FactList, VisualBlock } from "@/components/content/Blocks";
@@ -10,40 +13,107 @@ import { DoneMark, doneCardStyle } from "@/components/completion/DoneMark";
 import { ListenPlayer } from "@/components/listen/ListenPlayer";
 import { LessonSimulation } from "@/components/simulations/Sims";
 import { scenarioForModule } from "@/content/scenarios";
-import { factsForLesson, getModule, nextLesson } from "@/lib/content/index";
+import { factsForLesson, getModule, lessonsInModule, nextLesson } from "@/lib/content/index";
+import { LESSON_STEP_COUNT, courseProgressLabel, lessonCanComplete, lessonStepLabel, moduleHeaderMeter, modulePositionLabel } from "@/lib/learn/flow";
+import type { GuidePose } from "@/lib/characters";
 import { lessonObjectives, whyLine } from "@/lib/learn/intro";
 import { difficultyLabel } from "@/lib/paths";
-import { lessonDone } from "@/lib/progress";
+import { courseLessonProgress, lessonDone } from "@/lib/progress";
+import { ProgressBar } from "@/components/progress/ProgressBar";
+import { useReportLessonStep } from "@/components/progress/lessonStep";
+import { prefersReducedMotion, revealTarget } from "@/lib/scroll";
 import type { Lesson, LessonExercise, QuizQuestion } from "@/lib/content/types";
 
 export function LessonView({ lesson }: { lesson: Lesson }) {
   const course = getModule(lesson.moduleId);
   const { data, update } = useAcademy();
+  const recorded = Boolean(data.completedLessons[lesson.id]);
   const finished = lessonDone(data, lesson.id);
-  const wasFinished = useRef(finished);
+  const wasFinished = useRef(recorded);
   const [justDone, setJustDone] = useState(false);
+  const [begun, setBegun] = useState(recorded);
+  const [step, setStep] = useState(0);
+  const [quizAnswered, setQuizAnswered] = useState(Boolean(data.quizResults[lesson.id]));
+  const [cue, setCue] = useState<{ pose: GuidePose; say?: string } | null>(null);
+  const canComplete = lessonCanComplete(lesson.quiz.length, quizAnswered);
   useEffect(() => {
-    if (!wasFinished.current && finished) {
+    if (!wasFinished.current && recorded) {
       setJustDone(true);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.getElementById("next-lesson")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     }
-    wasFinished.current = finished;
-  }, [finished]);
+    wasFinished.current = recorded;
+  }, [recorded]);
+  function completeLesson() {
+    if (!canComplete) return;
+    update((current) => ({
+      ...current,
+      completedLessons: { ...current.completedLessons, [lesson.id]: current.completedLessons[lesson.id] ?? new Date().toISOString() },
+    }));
+  }
+  const arrived = useRef(false);
+  useEffect(() => {
+    const target = document.getElementById(begun ? "lesson-step" : "lesson-title");
+    if (!arrived.current) {
+      arrived.current = true;
+      revealTarget(document.getElementById("lesson-title"), prefersReducedMotion());
+      return;
+    }
+    revealTarget(target, prefersReducedMotion());
+  }, [step, begun, lesson.id]);
+  const pose: GuidePose = cue?.pose ?? (recorded ? "complete" : !begun ? "introduce" : step === 3 ? "calculate" : "teach");
+  const say = cue?.say ?? (!begun ? "Tap Start to begin" : recorded ? "Lesson complete." : undefined);
+
+  function showStep(index: number) {
+    return begun && step === index ? "space-y-8" : "hidden";
+  }
   const story = scenarioForModule(lesson.moduleId);
   const bookmarked = data.bookmarks.includes(lesson.id);
   const note = data.notes[lesson.id] ?? "";
   const following = nextLesson(lesson);
+  const moduleLessons = course ? lessonsInModule(course.id) : [];
+  const lessonIndex = moduleLessons.findIndex((item) => item.id === lesson.id) + 1;
+  const moduleMeter = moduleHeaderMeter({
+    lessonCount: moduleLessons.length,
+    completedOthers: moduleLessons.filter((item) => item.id !== lesson.id && lessonDone(data, item.id)).length,
+    lessonComplete: recorded,
+    begun,
+    stepIndex: step,
+    stepTotal: LESSON_STEP_COUNT,
+  });
+  const courseProgress = courseLessonProgress(data);
+  useReportLessonStep({
+    lessonId: lesson.id,
+    moduleId: lesson.moduleId,
+    moduleNumber: course?.number ?? 1,
+    step,
+    total: LESSON_STEP_COUNT,
+    begun,
+    complete: recorded,
+  });
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8">
+    <div className="lesson-stage">
+    <aside className="lesson-rail">
+      <Guide layout="rail" pose={pose} say={say} />
+    </aside>
+    <article className="mx-auto min-w-0 max-w-3xl space-y-8 pb-28 md:pb-0">
       <header className={`rounded-3xl p-1 ${justDone ? "just-done" : ""}`} style={doneCardStyle(finished, data.completionColor)}>
-        <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
+        <p className="text-sm"><Link className="text-gold" href={course ? `/learn/${course.id}` : "/learn"}>{course ? `Back to ${course.title}` : "Back to lessons"}</Link></p>
+        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
+          {course ? (
+            <div className="w-full max-w-xs space-y-2">
+              <ProgressBar percent={moduleMeter.percent} label={modulePositionLabel(course.number, lessonIndex, moduleLessons.length)} color={data.completionColor} />
+              <p className="text-xs text-muted">{courseProgressLabel(courseProgress.percent)}</p>
+            </div>
+          ) : null}
+        </div>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-line px-2 py-0.5 text-xs">{difficultyLabel(lesson.difficulty)}</span>
-          {finished ? <DoneMark color={data.completionColor} /> : null}
+          {recorded || finished ? <DoneMark color={data.completionColor} /> : null}
         </div>
-        <h1 className="font-display mt-2 text-4xl md:text-5xl">{lesson.title}</h1>
+        <h1 id="lesson-title" tabIndex={-1} className="below-header font-display mt-2 text-4xl outline-none md:text-5xl">{lesson.title}</h1>
         <section className="mt-4 rounded-2xl border border-line bg-bg p-4">
           <p className="text-xs tracking-[0.14em] text-gold uppercase">By the end of this lesson you&apos;ll be able to</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6">
@@ -68,6 +138,21 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         </div>
       </header>
 
+      {!begun ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="lesson-hint"><Guide layout="hint" pose={pose} say={say} /></div>
+          <NextCue cueKey={`start-${lesson.id}`}>
+            <button type="button" className={primaryClass} onClick={() => setBegun(true)}>Start lesson</button>
+          </NextCue>
+        </div>
+      ) : (
+        <>
+          <p id="lesson-step" tabIndex={-1} className="below-header text-xs tracking-[0.16em] text-gold uppercase outline-none">{lessonStepLabel(step, LESSON_STEP_COUNT)}</p>
+          <p className="sr-only" aria-live="polite">{lessonStepLabel(step, LESSON_STEP_COUNT)}</p>
+        </>
+      )}
+
+      <div className={showStep(0)}>
       <ListenPlayer key={lesson.id} lesson={lesson} />
       <LessonSimulation lessonId={lesson.id} />
       {story ? <p className="text-sm"><Link className="text-gold" href={`/scenarios/${story.id}`}>What would you do? {story.title}</Link></p> : null}
@@ -76,7 +161,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         <h2 className="font-display text-3xl">In plain English</h2>
         {lesson.plainEnglish.map((paragraph) => <p key={paragraph.slice(0, 40)} className="leading-7">{paragraph}</p>)}
       </section>
+      </div>
 
+      <div className={showStep(1)}>
       <section>
         <h2 className="font-display text-3xl">The words</h2>
         <dl className="mt-3 space-y-3">
@@ -93,7 +180,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         <h2 className="font-display text-3xl">Why it matters</h2>
         <p className="mt-2 leading-7">{lesson.whyItMatters}</p>
       </section>
+      </div>
 
+      <div className={showStep(2)}>
       <section>
         <h2 className="font-display text-3xl">Do it in order</h2>
         <ol className="mt-3 space-y-3">
@@ -122,7 +211,10 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       </section>
 
       <VisualBlock visual={lesson.visual} />
-      <Exercise exercise={lesson.exercise} />
+      </div>
+
+      <div className={showStep(3)}>
+      <Exercise exercise={lesson.exercise} onCue={setCue} />
 
       <section>
         <h2 className="font-display text-3xl">Common mistakes</h2>
@@ -135,8 +227,10 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           ))}
         </ul>
       </section>
+      </div>
 
-      <Quiz lessonId={lesson.id} questions={lesson.quiz} />
+      <div className={showStep(4)}>
+      <Quiz lessonId={lesson.id} questions={lesson.quiz} onAnswered={() => setQuizAnswered(true)} onCue={setCue} />
 
       <section>
         <h2 className="font-display text-3xl">Take with you</h2>
@@ -161,16 +255,41 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           placeholder="What will you ask your accountant?"
         />
       </section>
+      </div>
 
-      {following ? (
-        <NextCue cueKey={following.id}>
-          <Link id="next-lesson" href={`/learn/${following.moduleId}/${following.id}`} className="inline-block rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]">
-            Next: {following.title}
-          </Link>
-        </NextCue>
+      {begun ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-2 border-t border-line bg-paper px-4 py-3 md:static md:z-auto md:mr-96 md:border-0 md:bg-transparent md:px-0">
+          {step > 0 ? <button type="button" className={secondaryClass} onClick={() => setStep((current) => current - 1)}>Back</button> : null}
+          {step < LESSON_STEP_COUNT - 1 ? (
+            <NextCue cueKey={`next-${lesson.id}-${step}`}>
+              <button type="button" className={primaryClass} onClick={() => setStep((current) => current + 1)}>Next</button>
+            </NextCue>
+          ) : recorded ? (
+            <>
+              {following ? (
+                <NextCue cueKey={following.id}>
+                  <Link id="next-lesson" href={`/learn/${following.moduleId}/${following.id}`} className={primaryClass}>Next lesson</Link>
+                </NextCue>
+              ) : null}
+              <Link href={`/learn/${lesson.moduleId}`} className={secondaryClass}>Back to module</Link>
+            </>
+          ) : (
+            <>
+              {canComplete ? (
+                <NextCue cueKey={`complete-${lesson.id}`}>
+                  <button type="button" className={primaryClass} onClick={completeLesson}>Complete lesson</button>
+                </NextCue>
+              ) : (
+                <button type="button" className={primaryClass} disabled>Complete lesson</button>
+              )}
+              {!canComplete ? <p className="w-full text-xs text-muted">Answer the quiz, then complete the lesson.</p> : null}
+            </>
+          )}
+        </div>
       ) : null}
-      <ScrollCue />
+      {say ? null : <ScrollCue />}
     </article>
+    </div>
   );
 }
 
@@ -183,24 +302,37 @@ function ScrollCue() {
     return () => window.removeEventListener("scroll", update);
   }, []);
   if (!show) return null;
-  return <p className="scroll-cue pointer-events-none fixed bottom-28 left-1/2 z-20 -translate-x-1/2 text-xs text-gold">More below</p>;
+  return <p className="scroll-cue pointer-events-none fixed left-1/2 z-20 -translate-x-1/2 text-xs text-gold">More below</p>;
 }
 
-function Exercise({ exercise }: { exercise: LessonExercise }) {
+function Exercise({ exercise, onCue }: { exercise: LessonExercise; onCue: (cue: { pose: GuidePose; say?: string }) => void }) {
+  const amountRef = useRef<HTMLInputElement>(null);
   const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [amount, setAmount] = useState("");
   const [sides, setSides] = useState<Record<number, string>>({});
+  const [numericPhase, setNumericPhase] = useState<"idle" | "hint" | "answer" | "correct">("idle");
+  const [numericHint, setNumericHint] = useState("");
+  const [wrongAttempts, setWrongAttempts] = useState(0);
   let feedback: string | null = null;
   let ok = false;
+  useEffect(() => {
+    if (!feedback) return;
+    onCue({ pose: ok ? "celebrate" : "think", say: ok ? "That holds." : "Let's check that." });
+  }, [feedback, ok, onCue]);
+  useEffect(() => {
+    if (exercise.type !== "numeric" || numericPhase === "idle") return;
+    if (numericPhase === "hint") {
+      amountRef.current?.focus();
+      amountRef.current?.select();
+    }
+    onCue({
+      pose: numericPhase === "correct" ? "celebrate" : "think",
+      say: numericPhase === "correct" ? "That holds." : numericPhase === "hint" ? "Close! Here's a hint." : "Here's the worked answer.",
+    });
+  }, [numericPhase, exercise.type, onCue]);
   if (exercise.type === "choice" && checked && choice !== null) {
     ok = choice === exercise.answer;
-    feedback = exercise.why;
-  }
-  if (exercise.type === "numeric" && amount !== "") {
-    const value = Number(amount);
-    const tolerance = exercise.toleranceAed ?? 0.5;
-    ok = Number.isFinite(value) && Math.abs(value - exercise.answerAed) <= tolerance;
     feedback = exercise.why;
   }
   if (exercise.type === "journal" && Object.keys(sides).length === exercise.lines.length) {
@@ -229,7 +361,57 @@ function Exercise({ exercise }: { exercise: LessonExercise }) {
         </div>
       ) : null}
       {exercise.type === "numeric" ? (
-        <input value={amount} onChange={(event) => setAmount(event.target.value)} inputMode="decimal" className="mt-3 w-full rounded-xl border border-line bg-bg px-3 py-2" placeholder="Your figure" />
+        <div className="mt-3">
+          <label className="block text-sm" htmlFor="try-it-amount">Your figure
+            <input id="try-it-amount" ref={amountRef} value={amount} onChange={(event) => setAmount(event.target.value)} inputMode="decimal" autoComplete="off" className="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2" placeholder="90,000" />
+          </label>
+          {numericPhase !== "correct" && numericPhase !== "answer" ? (
+            <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0] disabled:opacity-40" disabled={!amount.trim()} onClick={() => {
+              const result = reviewNumeric({
+                raw: amount,
+                answerAed: exercise.answerAed,
+                toleranceAed: exercise.toleranceAed,
+                priorWrongAttempts: wrongAttempts,
+                commonMistakes: exercise.commonMistakes,
+              });
+              if (result.phase === "correct") {
+                setNumericPhase("correct");
+                return;
+              }
+              setWrongAttempts((current) => current + 1);
+              if (result.phase === "hint") {
+                setNumericHint(result.hint);
+                setNumericPhase("hint");
+                return;
+              }
+              setNumericPhase("answer");
+            }}>Check</button>
+          ) : null}
+          <div className="mt-3" aria-live="polite" aria-atomic="true">
+            {numericPhase === "hint" ? (
+              <div className="rounded-2xl border border-[#8d6b32] bg-[#f3eee4] p-4">
+                <Guide layout="hint" pose="think" say="Close! Here's a hint." />
+                <p className="mt-2 text-sm leading-6"><span className="text-gold">Hint. </span>{numericHint}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" className="rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => { amountRef.current?.focus(); amountRef.current?.select(); }}>Try again</button>
+                  <button type="button" className="rounded-full border border-line px-4 py-2 text-sm" onClick={() => setNumericPhase("answer")}>Show the answer</button>
+                </div>
+              </div>
+            ) : null}
+            {numericPhase === "correct" ? (
+              <div>
+                <Guide layout="hint" pose="celebrate" say="That holds." />
+                <p className="mt-2 text-sm leading-6 text-good"><span aria-hidden="true">✓ </span>That holds. {exercise.why}</p>
+              </div>
+            ) : null}
+            {numericPhase === "answer" ? (
+              <div className="rounded-2xl border border-[#8d6b32] bg-[#f3eee4] p-4">
+                <Guide layout="hint" pose="think" say="Here's the worked answer." />
+                <p className="mt-2 text-sm leading-6"><span className="text-gold">Worked answer. </span>AED {exercise.answerAed.toLocaleString("en-US")}. {exercise.why}</p>
+              </div>
+            ) : null}
+          </div>
+        </div>
       ) : null}
       {exercise.type === "journal" ? (
         <div className="mt-3 space-y-2">
@@ -246,12 +428,17 @@ function Exercise({ exercise }: { exercise: LessonExercise }) {
           ))}
         </div>
       ) : null}
-      {feedback ? <p className={`mt-3 text-sm leading-6 ${ok ? "text-good" : "text-bad"}`}>{ok ? "That holds." : "Not yet."} {feedback}</p> : null}
+      {feedback ? (
+        <div className="mt-3">
+          <Guide layout="hint" pose={ok ? "celebrate" : "think"} say={ok ? "That holds." : "Let's check that."} />
+          <p className={`mt-2 text-sm leading-6 ${ok ? "text-good" : "text-bad"}`}>{ok ? "That holds." : "Not yet."} {feedback}</p>
+        </div>
+      ) : null}
     </section>
   );
 }
 
-function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuestion[] }) {
+function Quiz({ lessonId, questions, onAnswered, onCue }: { lessonId: string; questions: QuizQuestion[]; onAnswered: () => void; onCue: (cue: { pose: GuidePose; say?: string }) => void }) {
   const { update } = useAcademy();
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -271,14 +458,25 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
     if (selected === question.answer) setScore((current) => current + 1);
   }
 
+  useEffect(() => {
+    const heading = document.getElementById("quiz-heading");
+    if (!heading || heading.offsetParent === null) return;
+    revealTarget(heading, prefersReducedMotion());
+  }, [index]);
+
+  useEffect(() => {
+    if (picked === null || !question) return;
+    onCue({ pose: picked === question.answer ? "celebrate" : "think", say: picked === question.answer ? "That's the one." : "Let's check that." });
+  }, [picked, question, onCue]);
+
   function next() {
     if (!question || picked === null) return;
     if (index + 1 >= questions.length) {
       update((current) => ({
         ...current,
         quizResults: { ...current.quizResults, [lessonId]: { score, total: questions.length, at: new Date().toISOString() } },
-        completedLessons: { ...current.completedLessons, [lessonId]: new Date().toISOString() },
       }));
+      onAnswered();
       setDone(true);
       return;
     }
@@ -291,7 +489,7 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
     return (
       <section className="panel p-5">
         <h2 className="font-display text-3xl">Quiz saved</h2>
-        <p className="mt-2">You scored {score} out of {questions.length}. The lesson is marked complete on this device.</p>
+        <p className="mt-2">You scored {score} out of {questions.length}. You can complete the lesson now.</p>
       </section>
     );
   }
@@ -300,7 +498,7 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
 
   return (
     <section className="panel p-5">
-      <h2 className="font-display text-3xl">A short quiz</h2>
+      <h2 id="quiz-heading" tabIndex={-1} className="below-header font-display text-3xl outline-none">A short quiz</h2>
       <p className="mt-1 text-xs text-muted">Question {index + 1} of {questions.length}</p>
       <p className="mt-3 leading-7">{question.prompt}</p>
       <div className="mt-3 space-y-2" role="radiogroup" aria-label="Quiz answers">
@@ -317,7 +515,8 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
       {picked === null && selected !== null ? <NextCue cueKey={`${index}-${selected}`}><button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={reveal}>Check answer</button></NextCue> : null}
       {picked !== null ? (
         <div className="mt-3">
-          <p className={`text-sm leading-6 ${picked === question.answer ? "text-good" : "text-bad"}`}>
+          <Guide layout="hint" pose={picked === question.answer ? "celebrate" : "think"} say={picked === question.answer ? "That's the one." : "Let's check that."} />
+          <p className={`mt-2 text-sm leading-6 ${picked === question.answer ? "text-good" : "text-bad"}`}>
             {picked === question.answer ? "Correct." : `The better answer is: ${question.choices[question.answer]}`} {question.why}
           </p>
           <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={next}>

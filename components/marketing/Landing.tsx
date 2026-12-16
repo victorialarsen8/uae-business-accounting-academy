@@ -6,6 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { modules } from "@/lib/content/index";
 import { PATHS } from "@/lib/paths";
+import { primaryClass, secondaryClass } from "@/components/actions/Actions";
+import { BrandLockup } from "@/components/brand/BrandLockup";
+import { Guide } from "@/components/guide/Guide";
+import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_PURPOSE } from "@/lib/brand";
+import { courseAction } from "@/lib/learn/flow";
+import { courseSizeModulesLead } from "@/lib/learn/outline";
 import { recommendedLesson } from "@/lib/progress";
 
 const GROUPS = [
@@ -44,13 +50,15 @@ export function Landing() {
   const next = recommendedLesson(data);
   const returning = Boolean(user) || Object.keys(data.completedLessons).length > 0;
   const continueHref = next?.href ?? "/dashboard";
+  const action = courseAction(data);
 
   return (
     <div className="min-h-screen bg-bg text-ink">
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/brand/mark.webp" alt="" width={44} height={44} unoptimized className="h-11 w-11 rounded-xl" />
-          <span className="leading-tight"><span className="block text-[0.65rem] tracking-[0.16em] text-gold uppercase">UAE business accounting academy</span><span className="font-display text-lg">The Financial Founder</span></span>
+      <header className="landing-header mx-auto flex max-w-6xl items-center justify-between gap-4 px-5">
+        <Link href="/" className="flex min-w-0 items-center gap-3">
+          <Image src="/brand/mark.webp" alt="" width={44} height={44} unoptimized className="h-11 w-11 shrink-0 rounded-xl" />
+          <span className="sm:hidden"><BrandLockup variant="compact" /></span>
+          <span className="hidden sm:block"><BrandLockup /></span>
         </Link>
         <nav className="flex items-center gap-3 text-sm">
           <Link href="/start" className="hidden sm:inline">Start here</Link>
@@ -59,28 +67,27 @@ export function Landing() {
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-16 md:grid-cols-[1.1fr_0.9fr] md:pt-16">
-          <div>
-            <p className="text-xs tracking-[0.22em] text-gold uppercase">UAE business accounting academy</p>
-            <h1 className="font-display mt-3 text-5xl leading-none md:text-7xl">The Financial Founder</h1>
-            <p className="font-display mt-4 text-3xl leading-tight md:text-4xl">Learn the books behind a UAE business.</p>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-muted">Accounting, VAT and corporate tax, taught interactively for business owners, founders, finance staff and students across the UAE. In dirhams. Educational, not a filing.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              {returning ? (
-                <Link href={continueHref} className="rounded-full bg-[#6e1d2b] px-5 py-3 text-sm text-[#fbf7f0]">Continue where you left off</Link>
-              ) : (
-                <Link href="/start" className="rounded-full bg-[#6e1d2b] px-5 py-3 text-sm text-[#fbf7f0]">Start learning</Link>
-              )}
-              <Link href={returning ? "/start" : "/sign-in"} className="rounded-full border border-line px-5 py-3 text-sm">{returning ? "Start learning" : "Sign in"}</Link>
+        <section className="landing-hero mx-auto grid max-w-6xl items-center px-5">
+          <div className="landing-hero-copy">
+            <BrandLockup variant="hero" />
+            <p className="landing-hero-sub font-display">Learn the books behind a UAE business.</p>
+            <p className="landing-hero-audience">{AUDIENCE_LINE}</p>
+            <div className="landing-hero-actions">
+              <Link href={returning ? continueHref : action.href} className={primaryClass}>{returning ? "Continue where you left off" : "Start learning"}</Link>
+              <a href="#what-you-learn" className={secondaryClass}>See what you&apos;ll learn</a>
             </div>
+            <p className="landing-hero-note">In dirhams. Educational, not a filing.</p>
           </div>
-          <Image src="/brand/mark.webp" alt="The Financial Founder mark" width={420} height={420} unoptimized priority className="mx-auto h-auto w-64 md:w-full md:max-w-md" />
+          <div className="landing-hero-visual">
+            <Image src="/brand/mark.webp" alt="" width={280} height={280} unoptimized priority className="landing-hero-mark" />
+            <Guide layout="rail" pose="introduce" say="I'll walk you through the books." className="landing-hero-guide" />
+          </div>
         </section>
 
         <Reveal>
-          <div className="mx-auto max-w-6xl px-5 py-12">
+          <div id="what-you-learn" className="mx-auto max-w-6xl px-5 py-12">
             <h2 className="font-display text-4xl">What you will learn</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-muted">Thirteen modules. The early ones build the books. Tax comes after you can read an invoice and a profit figure.</p>
+            <p className="mt-3 max-w-2xl leading-7 text-muted">{courseSizeModulesLead()}. The early ones build the books. Tax comes after you can read an invoice and a profit figure.</p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {GROUPS.map((group) => (
                 <article key={group.title} className="panel p-5">
@@ -165,19 +172,26 @@ export function Landing() {
           </div>
         </Reveal>
 
+        <section id="about" className="mx-auto max-w-3xl px-5 py-12">
+          <h2 className="font-display text-4xl">About</h2>
+          <p className="mt-4 text-lg leading-8">{OWNER_ABOUT}</p>
+          <p className="mt-3 leading-7 text-muted">{OWNER_PURPOSE}</p>
+        </section>
+
         <section className="bg-[#6e1d2b] text-[#fbf7f0]">
           <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6 px-5 py-14">
             <div>
               <h2 className="font-display text-4xl">Begin with one path.</h2>
               <p className="mt-2 max-w-lg text-sm leading-6 text-[#f3eee4]">Start here tells you which lesson to open first.</p>
             </div>
-            <Link href="/start" className="rounded-full bg-[#fbf7f0] px-5 py-3 text-sm text-[#6e1d2b]">Start learning</Link>
+            <Link href={action.href} className="rounded-full bg-[#fbf7f0] px-5 py-3 text-sm text-[#6e1d2b]">{action.label}</Link>
           </div>
         </section>
       </main>
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-xs leading-5 text-muted">
-        <p>Educational material for students across the UAE. Not tax, legal or audit advice.</p>
+        <p>{FOOTER_CREDIT}</p>
+        <p>Educational material. Not tax, legal or audit advice.</p>
         <Link href="/dashboard">Enter the academy</Link>
       </footer>
     </div>

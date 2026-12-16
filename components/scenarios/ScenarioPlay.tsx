@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { primaryClass } from "@/components/actions/Actions";
 import { ChoiceOption } from "@/components/choices/ChoiceOption";
 import { NextCue } from "@/components/guidance/NextCue";
 import { maxScenarioScore, type Scenario, type ScenarioChoice, type ScenarioNode } from "@/content/scenarios";
@@ -12,6 +13,7 @@ export function ScenarioPlay({ scenario }: { scenario: Scenario }) {
   const [nodeId, setNodeId] = useState(scenario.start);
   const [score, setScore] = useState(0);
   const [last, setLast] = useState<ScenarioChoice | null>(null);
+  const [started, setStarted] = useState(false);
   const total = maxScenarioScore(scenario);
   const node = scenario.nodes[nodeId];
 
@@ -39,8 +41,13 @@ export function ScenarioPlay({ scenario }: { scenario: Scenario }) {
       <p className="text-xs tracking-[0.16em] text-gold uppercase">{scenario.difficulty}</p>
       <h1 className="font-display mt-2 text-5xl">{scenario.title}</h1>
       <p className="mt-3 leading-7">{scenario.intro}</p>
-      {node.type === "choice" ? <Choice key={nodeId} node={node} last={last} onChoose={choose} /> : null}
-      {node.type === "end" ? (
+      {!started ? (
+        <NextCue cueKey={`start-${scenario.id}`}>
+          <button type="button" className={`${primaryClass} mt-6`} onClick={() => setStarted(true)}>Start story</button>
+        </NextCue>
+      ) : null}
+      {started && node.type === "choice" ? <Choice key={nodeId} scenario={scenario} node={node} last={last} onChoose={choose} /> : null}
+      {started && node.type === "end" ? (
         <section className="panel mt-6 p-5">
           <p className="text-xs text-gold">{node.best ? "Best path" : "Another path"}</p>
           <h2 className="font-display text-3xl">{node.title}</h2>
@@ -53,9 +60,10 @@ export function ScenarioPlay({ scenario }: { scenario: Scenario }) {
   );
 }
 
-function Choice({ node, last, onChoose }: { node: ScenarioNode; last: ScenarioChoice | null; onChoose: (choice: ScenarioChoice) => void }) {
+function Choice({ scenario, node, last, onChoose }: { scenario: Scenario; node: ScenarioNode; last: ScenarioChoice | null; onChoose: (choice: ScenarioChoice) => void }) {
   const [pending, setPending] = useState<string | null>(null);
   const chosen = node.choices.find((choice) => choice.id === pending) ?? null;
+  const finishes = chosen ? scenario.nodes[chosen.next]?.type === "end" : false;
   return (
     <section className="panel mt-6 p-5">
       <p className="text-sm text-muted">{node.scene}</p>
@@ -66,7 +74,7 @@ function Choice({ node, last, onChoose }: { node: ScenarioNode; last: ScenarioCh
           <ChoiceOption key={choice.id} label={choice.label} selected={pending === choice.id} onSelect={() => setPending(choice.id)} />
         ))}
       </div>
-      {chosen ? <NextCue cueKey={chosen.id}><button type="button" className="mt-4 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => onChoose(chosen)}>Continue</button></NextCue> : null}
+      {chosen ? <NextCue cueKey={chosen.id}><button type="button" className={`${primaryClass} mt-4`} onClick={() => onChoose(chosen)}>{finishes ? "Finish" : "Next"}</button></NextCue> : null}
     </section>
   );
 }

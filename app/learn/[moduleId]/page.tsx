@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ModuleCta } from "@/components/actions/Actions";
 import { getModule, lessonsInModule, modules } from "@/lib/content/index";
 import { moduleMinutes } from "@/lib/learn/intro";
 import { difficultyLabel } from "@/lib/paths";
@@ -15,7 +16,8 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleI
   const items = lessonsInModule(course.id);
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-xs tracking-[0.18em] text-gold uppercase">Module {course.number}</p>
+      <Link href="/learn" className="text-sm text-gold">Back to lessons</Link>
+      <p className="mt-3 text-xs tracking-[0.18em] text-gold uppercase">Module {course.number}</p>
       <h1 className="font-display mt-2 text-5xl">{course.title}</h1>
       <p className="mt-3 leading-7">{course.summary}</p>
       <p className="mt-3 text-sm text-muted">{course.level} · {moduleMinutes(course.id)} min from the lesson estimates · {course.prerequisites}</p>
@@ -27,6 +29,7 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleI
         <h2 className="font-display mt-5 text-2xl">Why this matters for a UAE business</h2>
         <p className="mt-2 leading-7">{course.whyUae}</p>
       </section>
+      <div className="mt-6"><ModuleCta moduleId={course.id} /></div>
       <ul className="mt-6 space-y-3">
         {items.map((lesson, index) => (
           <li key={lesson.id}>

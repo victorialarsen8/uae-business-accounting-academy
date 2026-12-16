@@ -47,6 +47,12 @@ export const lessonsC: Lesson[] = [
       prompt: "Using the scenario, what is the inventory cost in dirhams if the import VAT is recoverable?",
       answerAed: 105000,
       why: "100,000 plus 5,000 duty. The 5,250 VAT is an asset, not stock.",
+      commonMistakes: [
+        { valueAed: 100000, hint: "That's the amount before duty. Duty stays in the stock cost. Recoverable import VAT stays out. Try again." },
+        { valueAed: 110250, hint: "The import VAT was included. It is recoverable, so it is not part of the stock. Try again." },
+        { valueAed: 5250, hint: "That's the import VAT. It is recoverable, so it is not the stock cost. Try again." },
+        { valueAed: 5000, hint: "That's the duty on its own. The stock cost also includes the CIF. Try again." },
+      ],
     },
     mistakes: [
       { title: "Pricing from the foreign invoice alone", detail: "Duty, freight and unrecovered VAT are real costs." },
@@ -162,6 +168,12 @@ export const lessonsC: Lesson[] = [
       prompt: "Under FIFO, 10 units at AED 50 and then 10 at AED 80, you sell 12 units. What is the cost of goods sold in dirhams?",
       answerAed: 660,
       why: "Ten at 50 is 500, plus two at 80 is 160. Total 660.",
+      commonMistakes: [
+        { valueAed: 500, hint: "That's the first ten units only. Two more units are sold from the later price. Try again." },
+        { valueAed: 600, hint: "That prices every unit at the first cost. FIFO uses the first ten at 50 and the next two at 80. Try again." },
+        { valueAed: 960, hint: "That prices every unit at the later cost. FIFO uses the earliest units first. Try again." },
+        { valueAed: 900, hint: "That uses the later price first. FIFO uses the earliest units first. Try again." },
+      ],
     },
     mistakes: [
       { title: "Changing from FIFO to average mid-year to lift profit", detail: "Pick a policy and disclose a change. Do not shop for a result." },
@@ -284,6 +296,11 @@ export const lessonsC: Lesson[] = [
       prompt: "Basic wage AED 9,000 a month, foreign full-time worker, exactly one year, no unpaid days. What is the gratuity in dirhams?",
       answerAed: 6300,
       why: "9,000 / 30 × 21 = 6,300.",
+      commonMistakes: [
+        { valueAed: 9000, hint: "That's one month's basic wage. This year's gratuity is 21 days of that wage, not a whole month. Try again." },
+        { valueAed: 189000, hint: "21 days is not 21 months. Divide the monthly wage by 30, then multiply by 21. Try again." },
+        { valueAed: 21, hint: "That's the number of days, not the dirham amount. Try again." },
+      ],
     },
     mistakes: [
       { title: "Calculating gratuity on the whole package", detail: "The article uses basic wage." },
@@ -343,6 +360,10 @@ export const lessonsC: Lesson[] = [
       prompt: "Pensionable salary AED 10,000, Law 57, private sector, salary below AED 20,000. What is the employee's 11% contribution in dirhams?",
       answerAed: 1100,
       why: "10,000 times 0.11 is 1,100. The employer and government shares are separate.",
+      commonMistakes: [
+        { valueAed: 10000, hint: "That's the pensionable salary, not the 11% employee contribution. Try again." },
+        { valueAed: 11, hint: "That's the percentage, not the dirham contribution. Try again." },
+      ],
     },
     mistakes: [
       { title: "Accruing both full gratuity and full GPSSA for the same Emirati", detail: "The regimes are alternatives, not a stack." },
@@ -396,6 +417,12 @@ export const lessonsC: Lesson[] = [
       prompt: "Cash AED 40,000, receivables AED 20,000, inventory AED 10,000, current liabilities AED 30,000. What is working capital in dirhams?",
       answerAed: 40000,
       why: "Current assets 70,000 minus liabilities 30,000.",
+      commonMistakes: [
+        { valueAed: 70000, hint: "That's the current assets in total. Working capital subtracts what is owed in the short term. Try again." },
+        { valueAed: 30000, hint: "That's the current liabilities, not the working capital. Try again." },
+        { valueAed: 60000, hint: "One of the current assets was left out. Cash, receivables and inventory all count. Try again." },
+        { valueAed: 10000, hint: "That's the inventory on its own. Working capital uses all the current assets, then subtracts the liabilities. Try again." },
+      ],
     },
     mistakes: [
       { title: "Budgeting VAT-inclusive sales as revenue", detail: "You will 'miss' budget by about 5% forever." },
@@ -451,6 +478,12 @@ export const lessonsC: Lesson[] = [
       prompt: "Fixed costs AED 14,000. Price AED 500. Variable cost AED 150. How many seats to break even? Answer as a whole number of seats.",
       answerAed: 40,
       why: "Contribution is 350. 14,000 divided by 350 is 40. The exercise box asks for the number. Here the 'dirham' label is the seat count.",
+      commonMistakes: [
+        { valueAed: 14000, hint: "That's the fixed cost in dirhams. The question asks how many seats cover it. Try again." },
+        { valueAed: 350, hint: "That's the contribution from one seat. Divide the fixed costs by that amount. Try again." },
+        { valueAed: 500, hint: "That's the ticket price. The variable cost still has to come off before you count seats. Try again." },
+        { valueAed: 28, hint: "That divides the fixed costs by the full price. Take the variable cost off the price first. Try again." },
+      ],
     },
     mistakes: [
       { title: "Treating all costs as variable", detail: "You will understate how many sales you need before rent is covered." },
