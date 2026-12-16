@@ -278,6 +278,12 @@ describe("levels, listen, stories and missions", () => {
     expect(readFileSync("app/globals.css", "utf8")).toContain("scroll-margin-top: 4.75rem");
     expect(readFileSync("components/lesson/LessonView.tsx", "utf8")).toContain('aria-live="polite"');
     expect(readFileSync("components/brand/BrandLockup.tsx", "utf8")).toContain("UAE Business Accounting Academy");
+    const layout = readFileSync("app/layout.tsx", "utf8");
+    expect(layout).toContain("og-v2.png");
+    expect(layout).toContain("https://uae-business-accounting-academy.vercel.app");
+    expect(layout).toContain("The Financial Founder · UAE Business Accounting Academy");
+    expect(layout).toContain('type: "website"');
+    expect(readFileSync("app/page.tsx", "utf8")).toContain("/og-v2.png");
     const lockup = readFileSync("components/brand/BrandLockup.tsx", "utf8");
     expect(lockup.indexOf("The Financial Founder")).toBeLessThan(lockup.indexOf("UAE Business Accounting Academy"));
     expect(GUIDE_CHARACTERS[0].id).toBe(DEFAULT_GUIDE_ID);
