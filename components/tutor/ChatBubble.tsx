@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useAcademy } from "@/components/academy/AcademyProvider";
+import { guideById } from "@/lib/characters";
 import { tutorPageContext } from "@/lib/tutor/page-context";
 import { Guide } from "@/components/guide/Guide";
 import { askTutor, type TutorTurn } from "@/components/tutor/ask";
@@ -11,6 +13,8 @@ import { prefersReducedMotion } from "@/lib/scroll";
 export function ChatBubble() {
   const pathname = usePathname();
   const page = tutorPageContext(pathname);
+  const { data } = useAcademy();
+  const guide = guideById(data.guideId);
   const [open, setOpen] = useState(false);
   const [minimised, setMinimised] = useState(false);
   const [turns, setTurns] = useState<TutorTurn[]>([]);
@@ -102,7 +106,7 @@ export function ChatBubble() {
     return (
       <button
         type="button"
-        aria-label="Open The Financial Founder chat"
+        aria-label={`Open chat with ${guide.name}`}
         aria-expanded={false}
         className="chat-float chat-launcher fixed right-4 z-50 flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#6e1d2b] text-[#fbf7f0] shadow-lg"
         onClick={() => { setOpen(true); setMinimised(false); }}
@@ -116,14 +120,14 @@ export function ChatBubble() {
     <div
       ref={panelRef}
       role="dialog"
-      aria-label="The Financial Founder chat"
+      aria-label={`Ask ${guide.name}`}
       aria-modal="true"
       onKeyDown={onKeyDown}
       className="chat-float chat-panel fixed inset-x-0 z-50 flex max-h-[70vh] flex-col rounded-t-3xl border border-line bg-paper shadow-2xl md:inset-x-auto md:right-4 md:w-96 md:rounded-3xl"
     >
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
         <Guide pose="teach" size="avatar" />
-        <p className="min-w-0 flex-1 truncate text-sm"><span className="block text-[0.65rem] tracking-[0.14em] text-gold uppercase">The Financial Founder</span>Ask about {page.title}</p>
+        <p className="min-w-0 flex-1 truncate text-sm"><span className="block text-[0.65rem] tracking-[0.14em] text-gold uppercase">The Financial Founder</span>Ask {guide.name}</p>
         <button type="button" className="text-sm text-muted" onClick={() => setMinimised(true)}>Minimise</button>
         <button type="button" className="text-sm" aria-label="Close tutor chat" onClick={() => { setOpen(false); setMinimised(false); }}>Close</button>
       </div>

@@ -2,22 +2,23 @@
   "characters": [
     {
       "id": "founder-default",
-      "label": "The Founder",
+      "name": "The Founder",
+      "description": "Brown hair",
       "gender": "female",
       "thumbnail": "/characters/founder-default/avatar.webp",
       "poses": ["introduce", "teach", "calculate", "celebrate", "think", "complete"]
     },
-    { "id": "female-blonde-light", "label": "Blonde hair", "gender": "female", "thumbnail": "/characters/female-blonde-light/avatar.webp", "poses": ["present"] },
-    { "id": "female-black-straight-olive", "label": "Straight black hair", "gender": "female", "thumbnail": "/characters/female-black-straight-olive/avatar.webp", "poses": ["present"] },
-    { "id": "female-curly-deep", "label": "Curly hair", "gender": "female", "thumbnail": "/characters/female-curly-deep/avatar.webp", "poses": ["present"] },
-    { "id": "female-bob-eastasian", "label": "Black bob", "gender": "female", "thumbnail": "/characters/female-bob-eastasian/avatar.webp", "poses": ["present"] },
-    { "id": "female-wavy-southasian", "label": "Long wavy hair", "gender": "female", "thumbnail": "/characters/female-wavy-southasian/avatar.webp", "poses": ["present"] },
-    { "id": "female-hijab", "label": "Black hijab", "gender": "female", "thumbnail": "/characters/female-hijab/avatar.webp", "poses": ["present"] },
-    { "id": "male-brown-light", "label": "Short brown hair", "gender": "male", "thumbnail": "/characters/male-brown-light/avatar.webp", "poses": ["present"] },
-    { "id": "male-stubble-olive", "label": "Short hair, light stubble", "gender": "male", "thumbnail": "/characters/male-stubble-olive/avatar.webp", "poses": ["present"] },
-    { "id": "male-fade-deep", "label": "Short fade", "gender": "male", "thumbnail": "/characters/male-fade-deep/avatar.webp", "poses": ["present"] },
-    { "id": "male-eastasian", "label": "Neat short hair", "gender": "male", "thumbnail": "/characters/male-eastasian/avatar.webp", "poses": ["present"] },
-    { "id": "male-wavy-southasian", "label": "Short wavy hair", "gender": "male", "thumbnail": "/characters/male-wavy-southasian/avatar.webp", "poses": ["present"] },
-    { "id": "male-kandura", "label": "White kandura", "gender": "male", "thumbnail": "/characters/male-kandura/avatar.webp", "poses": ["present"] }
+    { "id": "female-blonde-light", "name": "The Strategist", "description": "Blonde hair", "gender": "female", "thumbnail": "/characters/female-blonde-light/avatar.webp", "poses": ["present"] },
+    { "id": "female-black-straight-olive", "name": "The Diva", "description": "Straight black hair", "gender": "female", "thumbnail": "/characters/female-black-straight-olive/avatar.webp", "poses": ["present"] },
+    { "id": "female-curly-deep", "name": "The Visionary", "description": "Curly hair", "gender": "female", "thumbnail": "/characters/female-curly-deep/avatar.webp", "poses": ["present"] },
+    { "id": "female-bob-eastasian", "name": "The Analyst", "description": "Black bob", "gender": "female", "thumbnail": "/characters/female-bob-eastasian/avatar.webp", "poses": ["present"] },
+    { "id": "female-wavy-southasian", "name": "The Creative", "description": "Long wavy hair", "gender": "female", "thumbnail": "/characters/female-wavy-southasian/avatar.webp", "poses": ["present"] },
+    { "id": "female-hijab", "name": "The Mentor", "description": "Black hijab", "gender": "female", "thumbnail": "/characters/female-hijab/avatar.webp", "poses": ["present"] },
+    { "id": "male-brown-light", "name": "The Entrepreneur", "description": "Short brown hair", "gender": "male", "thumbnail": "/characters/male-brown-light/avatar.webp", "poses": ["present"] },
+    { "id": "male-stubble-olive", "name": "The Dealmaker", "description": "Short hair, light stubble", "gender": "male", "thumbnail": "/characters/male-stubble-olive/avatar.webp", "poses": ["present"] },
+    { "id": "male-fade-deep", "name": "The Innovator", "description": "Short fade", "gender": "male", "thumbnail": "/characters/male-fade-deep/avatar.webp", "poses": ["present"] },
+    { "id": "male-eastasian", "name": "The Planner", "description": "Neat short hair", "gender": "male", "thumbnail": "/characters/male-eastasian/avatar.webp", "poses": ["present"] },
+    { "id": "male-wavy-southasian", "name": "The Intellect", "description": "Short wavy hair", "gender": "male", "thumbnail": "/characters/male-wavy-southasian/avatar.webp", "poses": ["present"] },
+    { "id": "male-kandura", "name": "The Investor", "description": "White kandura", "gender": "male", "thumbnail": "/characters/male-kandura/avatar.webp", "poses": ["present"] }
   ]
 }
