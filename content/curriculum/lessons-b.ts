@@ -135,8 +135,8 @@ export const lessonsB: Lesson[] = [
     difficulty: "intermediate",
     minutes: 18,
     plainEnglish: [
-      "Profit counts revenue you have earned and costs you have incurred. Cash flow counts dirhams that moved. A profitable company can be unable to pay salaries because customers have not paid. A company can show a loss and still have cash because the owners just injected capital, or because depreciation reduced profit without touching the bank.",
-      "A teaching cash flow sorts movements into operating (customers, suppliers, VAT, salaries), investing (buying equipment) and financing (capital and loans). The classroom simulator uses a direct method and labels it as teaching, not as a full IAS 7 statement. The test that matters: the classified movements add up to the change in the bank.",
+      "Profit counts revenue you have earned and costs you have incurred. Cash flow counts dirhams that moved. A profitable company can be unable to pay salaries because customers have not paid. A company can show a loss and still have cash because the owners just injected capital, or because depreciation reduced profit without touching the bank account.",
+      "A teaching cash flow sorts movements into operating (customers, suppliers, VAT, salaries), investing (buying equipment) and financing (capital and loans). The classroom simulator uses a direct method and labels it as teaching, not as a full IAS 7 statement. The test that matters: the classified movements add up to the change in the bank account.",
     ],
     terminology: [
       { term: "Operating cash", definition: "Cash from the main business, as distinct from buying equipment or raising capital." },
@@ -144,8 +144,8 @@ export const lessonsB: Lesson[] = [
     ],
     whyItMatters: "The graveyard of small agencies and traders is full of profitable jobs and empty bank accounts. You manage cash weekly. You report profit monthly.",
     steps: [
-      { title: "Start from the reconciled bank", detail: "Opening balance, then every category of receipt and payment." },
-      { title: "Do not put depreciation in the cash flow", detail: "It never left the bank." },
+      { title: "Start from the reconciled bank account", detail: "Opening balance, then every category of receipt and payment." },
+      { title: "Do not put depreciation in the cash flow", detail: "It never left the bank account." },
       { title: "Explain the gap to profit in one sentence", detail: "Usually receivables, payables, stock, VAT, or equipment." },
     ],
     scenario: {
@@ -175,18 +175,18 @@ export const lessonsB: Lesson[] = [
       prompt: "Depreciation of AED 12,000 is recorded. What happens to cash?",
       choices: ["Cash falls by 12,000", "Cash is unchanged", "Cash rises by 12,000"],
       answer: 1,
-      why: "Depreciation moves cost from the asset to profit. The bank already moved when you bought the asset.",
+      why: "Depreciation moves cost from the asset to profit. The bank account already moved when you bought the asset.",
     },
     mistakes: [
       { title: "Managing only profit", detail: "Payroll is paid in cash." },
       { title: "Treating a loan drawdown as operating profit", detail: "It is financing. It has to be repaid." },
-      { title: "A cash flow that does not agree to the bank", detail: "It is a story, not a statement." },
+      { title: "A cash flow that does not agree to the bank account", detail: "It is a story, not a statement." },
     ],
     quiz: [
       { prompt: "Share capital received is:", choices: ["Operating cash", "Investing cash", "Financing cash"], answer: 2, why: "It is funding from the owners." },
       { prompt: "An unpaid invoice increases:", choices: ["Cash and profit", "Profit and receivables, not cash", "Only cash"], answer: 1, why: "That is the accrual gap." },
     ],
-    takeaways: ["Profit and cash answer different questions.", "The cash flow must agree to the bank.", "Name the gap: receivables, stock, equipment, loans or VAT."],
+    takeaways: ["Profit and cash answer different questions.", "The cash flow must agree to the bank account.", "Name the gap: receivables, stock, equipment, loans or VAT."],
     factIds: [],
   },
   {
@@ -251,7 +251,7 @@ export const lessonsB: Lesson[] = [
     ],
     quiz: [
       { prompt: "An ageing report is mainly about:", choices: ["How late debts are", "The VAT rate", "Share capital"], answer: 0, why: "It sorts receivables or payables by age." },
-      { prompt: "Turnover means:", choices: ["Taxable income", "Revenue", "Cash in the bank"], answer: 1, why: "Taxable income is a later, adjusted profit figure." },
+      { prompt: "Turnover means:", choices: ["Taxable income", "Revenue", "Cash in the bank account"], answer: 1, why: "Taxable income is a later, adjusted profit figure." },
     ],
     takeaways: ["Read the ageing with the profit.", "EBITDA, profit, cash and taxable income are four numbers.", "Opex and capex go to different places in the accounts."],
     factIds: ["ct-interest-cap", "vat-bad-debt", "vat-entertainment"],
@@ -385,7 +385,7 @@ export const lessonsB: Lesson[] = [
     difficulty: "intermediate",
     minutes: 22,
     plainEnglish: [
-      "On an exclusive price, VAT is 5% of the net. AED 100 becomes AED 105. On an inclusive price, the VAT is the gross times 5/105. AED 105 includes AED 5 of VAT. Round to the nearest fil. When you sell, debit the receivable for the gross, credit revenue for the net, credit output VAT for the tax. When you buy and can recover, debit the expense or asset for the net, debit input VAT, and credit the bank or payable for the gross.",
+      "On an exclusive price, VAT is 5% of the net. AED 100 becomes AED 105. On an inclusive price, the VAT is the gross times 5/105. AED 105 includes AED 5 of VAT. Round to the nearest fil. When you sell, debit the receivable for the gross, credit revenue for the net, credit output VAT for the tax. When you buy and can recover, debit the expense or asset for the net, debit input VAT, and credit the bank account or the payable for the gross.",
       "The reverse charge is how you account for imported services, and for many imports of goods, without the foreign supplier being registered. You record output VAT as if you had sold the thing to yourself, and if the cost relates to taxable supplies you record the same amount as input VAT. The two can wash to zero, but both boxes still appear on the return. You do not issue yourself a tax invoice. The date of supply is the earliest of several events, including the invoice date and the payment date, which is why a deposit for a taxable supply often triggers VAT before you finish the work.",
     ],
     terminology: [
@@ -632,8 +632,8 @@ export const lessonsB: Lesson[] = [
     difficulty: "advanced",
     minutes: 16,
     plainEnglish: [
-      "You pay the net VAT with the return, by the same 28th day, through the means the FTA specifies. If recoverable VAT is higher, you are in a refund position. A refund is a request. It is not an automatic deposit into your bank on the day you file. Excess can also be carried forward, and the law limits how long an unclaimed excess survives. Deregistration, when it applies, still needs a final return. It does not wipe old tax.",
-      "If you find an error, the voluntary disclosure is the formal way to correct a filed return when the error is outside the small corrections the return itself allows. Read the current guide before you decide which route. An FTA audit is a check of the records behind the boxes: invoices, customs declarations, the ledger, and the bank. The person who can produce them in a week is having a different experience from the person who cannot. Penalties for a late return and for missing records are on the fact cards. Do not invent a settlement with the auditor in the corridor.",
+      "You pay the net VAT with the return, by the same 28th day, through the means the FTA specifies. If recoverable VAT is higher, you are in a refund position. A refund is a request. It is not an automatic deposit into your bank account on the day you file. Excess can also be carried forward, and the law limits how long an unclaimed excess survives. Deregistration, when it applies, still needs a final return. It does not wipe old tax.",
+      "If you find an error, the voluntary disclosure is the formal way to correct a filed return when the error is outside the small corrections the return itself allows. Read the current guide before you decide which route. An FTA audit is a check of the records behind the boxes: invoices, customs declarations, the ledger, and the bank statements. The person who can produce them in a week is having a different experience from the person who cannot. Penalties for a late return and for missing records are on the fact cards. Do not invent a settlement with the auditor in the corridor.",
     ],
     terminology: [
       { term: "Voluntary disclosure", definition: "A formal correction of a filed return, used when the law requires it." },
@@ -648,7 +648,7 @@ export const lessonsB: Lesson[] = [
     scenario: {
       title: "A refund that is not cash yet",
       place: "RAK",
-      narrative: "A trader's imports created more input VAT than output VAT. The return shows a refund position of AED 18,000. The bookkeeper debits a VAT receivable, not the bank, until the FTA actually pays.",
+      narrative: "A trader's imports created more input VAT than output VAT. The return shows a refund position of AED 18,000. The bookkeeper debits a VAT receivable, not the bank account, until the FTA actually pays.",
       rows: [
         { label: "Return position", value: "Refund AED 18,000" },
         { label: "Cash today", value: "Unchanged" },
@@ -664,7 +664,7 @@ export const lessonsB: Lesson[] = [
     exercise: {
       type: "choice",
       prompt: "The return shows VAT recoverable of AED 18,000 more than VAT due. The FTA has not paid. How do you treat the cash?",
-      choices: ["Increase the bank now", "Record a receivable and wait for the actual receipt", "Credit revenue"],
+      choices: ["Increase the bank account now", "Record a receivable and wait for the actual receipt", "Credit revenue"],
       answer: 1,
       why: "A refund is a claim, not cash, until it arrives.",
     },

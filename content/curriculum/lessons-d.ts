@@ -146,7 +146,7 @@ export const lessonsD: Lesson[] = [
     minutes: 18,
     plainEnglish: [
       "A Dubai company can invoice a client in US dollars or euros. The books of a UAE company are still kept in dirhams. On the day you earn the income, you translate the foreign amount at the rate you actually obtained, or at the rate your policy uses for that day if the cash has not moved yet. That dirham amount is the revenue and, if unpaid, the receivable.",
-      "At the period end, money you are still owed or still owe in a foreign currency is revalued at the closing rate. The difference is an unrealised gain or loss. No cash has arrived. When the customer later pays, you translate the receipt at that day's rate. The difference between the dirhams you recorded and the dirhams that hit the bank is realised. Unrealised and realised are not the same line.",
+      "At the period end, money you are still owed or still owe in a foreign currency is revalued at the closing rate. The difference is an unrealised gain or loss. No cash has arrived. When the customer later pays, you translate the receipt at that day's rate. The difference between the dirhams you recorded and the dirhams that hit the bank account is realised. Unrealised and realised are not the same line.",
       "The UAE dirham is pegged to the US dollar. This course does not quote a dealing rate. The peg is why a dollar invoice barely moves against the dirham, and why a euro invoice still does. The fact card is marked to be verified because the exact fixing is not printed here. Do not type a peg rate from memory into a statutory account when you have the bank's rate in front of you.",
     ],
     terminology: [

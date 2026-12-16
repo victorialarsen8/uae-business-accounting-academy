@@ -28,6 +28,7 @@
   {"term": "Accrual", "definition": "An expense or income recorded before the cash moves, because it already belongs to this period.", "moduleId": "m03"},
   {"term": "Prepayment", "definition": "Cash paid in advance for a benefit you have not used yet. It is an asset until you consume it.", "moduleId": "m03"},
   {"term": "Depreciation", "definition": "Spreading the cost of a long-lived asset over the years you use it. It is not a cash payment and it is not a valuation.", "moduleId": "m03"},
+  {"term": "Bank (account)", "definition": "The company bank account in your own books. It is an asset: money in is a debit and money out is a credit. A bank statement is written from the bank's point of view, so a credit on the statement is money in, the opposite of a credit in your books.", "moduleId": "m03"},
   {"term": "Bank reconciliation", "definition": "Comparing the cash book to the bank statement and explaining every difference: timing, charges, and errors.", "moduleId": "m03"},
   {"term": "Tax invoice", "definition": "The invoice a VAT registrant issues for a taxable supply. It has mandatory particulars, including the words Tax Invoice and the supplier's TRN.", "moduleId": "m04"},
   {"term": "TRN", "definition": "Tax Registration Number, the number the FTA issues to a registrant.", "moduleId": "m06"},

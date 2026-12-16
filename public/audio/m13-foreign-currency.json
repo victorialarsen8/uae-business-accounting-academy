@@ -2,7 +2,7 @@
   "model": "Kokoro-82M",
   "voice": "af_heart",
   "license": "Apache-2.0",
-  "hash": "dcc18c06",
+  "hash": "63968cb9",
   "cards": [
     {
       "title": "In a minute",
@@ -12,37 +12,37 @@
     {
       "title": "The idea",
       "start": 26.475,
-      "end": 50.624
+      "end": 51.115
     },
     {
       "title": "A little further",
-      "start": 50.624,
-      "end": 73.408
+      "start": 51.115,
+      "end": 73.899
     },
     {
       "title": "Words worth keeping",
-      "start": 73.408,
-      "end": 96.149
+      "start": 73.899,
+      "end": 96.64
     },
     {
       "title": "Why it matters",
-      "start": 96.149,
-      "end": 110.336
+      "start": 96.64,
+      "end": 110.827
     },
     {
       "title": "Take with you",
-      "start": 110.336,
-      "end": 124.949
+      "start": 110.827,
+      "end": 125.44
     },
     {
       "title": "To be verified",
-      "start": 124.949,
-      "end": 135.595
+      "start": 125.44,
+      "end": 136.085
     },
     {
       "title": "Before you go",
-      "start": 135.595,
-      "end": 145.131
+      "start": 136.085,
+      "end": 145.621
     }
   ]
 }

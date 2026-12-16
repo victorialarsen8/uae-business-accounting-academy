@@ -1,7 +1,7 @@
 import type { Account } from "@/lib/ledger/engine";
 
 export const CHART: Account[] = [
-  { id: "1000", name: "Bank — AED", type: "asset", cash: true },
+  { id: "1000", name: "Bank account — AED", type: "asset", cash: true },
   { id: "1100", name: "Accounts receivable", type: "asset" },
   { id: "1200", name: "Input VAT recoverable", type: "asset" },
   { id: "1300", name: "Inventory", type: "asset" },

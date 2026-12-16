@@ -130,7 +130,7 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
     why: "Capital increases cash and equity. Treating it as income would invent a profit and understate what the owners are owed as equity.",
     correct: {
       id: "correct",
-      label: `Debit bank, credit share capital AED ${profile.capitalAed.toLocaleString("en-US")}`,
+      label: `Debit bank account, credit share capital AED ${profile.capitalAed.toLocaleString("en-US")}`,
       memo: "Share capital introduced",
       lines: [line(A.bank, profile.capitalAed, 0), line(A.capital, 0, profile.capitalAed)],
       consequence: "Cash and equity both rise. Profit is unchanged.",
@@ -145,8 +145,8 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
       },
       {
         id: "one-sided",
-        label: "Debit the bank only",
-        memo: "Capital, bank side only",
+        label: "Debit the bank account only",
+        memo: "Capital, bank account side only",
         lines: [line(A.bank, profile.capitalAed, 0)],
         consequence: "A one-sided entry is rejected. Every dirham that enters an account has to come from another account.",
         unbalanced: true,
@@ -237,13 +237,13 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
       label: "Debit depreciation, credit accumulated depreciation",
       memo: "Annual depreciation",
       lines: [line(A.dep, depreciation, 0), line(A.accumDep, 0, depreciation)],
-      consequence: "Profit falls. The equipment's net book value falls. The bank does not move.",
+      consequence: "Profit falls. The equipment's net book value falls. The bank account does not move.",
     },
     mistakes: [
       {
         id: "cash",
-        label: "Credit the bank, as if depreciation were a payment",
-        memo: "Depreciation paid from the bank",
+        label: "Credit the bank account, as if depreciation were a payment",
+        memo: "Depreciation paid from the bank account",
         lines: [line(A.dep, depreciation, 0), line(A.bank, 0, depreciation)],
         consequence: "It balances, but cash is now wrong and the asset is not reduced. Reverse it and credit accumulated depreciation.",
       },
@@ -258,7 +258,7 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
     why: "Gross salary is an expense when the employee earns it. Paying it clears cash. End-of-service gratuity is a separate accrual.",
     correct: {
       id: "correct",
-      label: "Debit salaries, credit bank",
+      label: "Debit salaries, credit bank account",
       memo: "Salaries and allowances paid",
       lines: [line(A.salaries, salary, 0), line(A.bank, 0, salary)],
       consequence: "Profit falls by the gross pay. Cash falls by the same amount.",
@@ -290,10 +290,10 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
     mistakes: [
       {
         id: "ignore",
-        label: "Pay it from the bank now, even though it was not paid",
+        label: "Pay it from the bank account now, even though it was not paid",
         memo: "Gratuity paid early",
         lines: [line(A.eosExp, eos, 0), line(A.bank, 0, eos)],
-        consequence: "The profit figure happens to be right, but cash and liabilities are wrong. Reverse the bank credit and credit the provision.",
+        consequence: "The profit figure happens to be right, but cash and liabilities are wrong. Reverse the credit to the bank account and credit the provision.",
       },
     ],
   });
@@ -330,7 +330,7 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
       why: "Paying a payable reduces cash and the liability. It is not a second expense.",
       correct: {
         id: "correct",
-        label: "Debit accounts payable, credit bank",
+        label: "Debit accounts payable, credit bank account",
         memo: "Supplier paid",
         lines: [line(A.ap, local.gross, 0), line(A.bank, 0, local.gross)],
         consequence: "The liability is cleared. Profit does not change again.",
@@ -468,7 +468,7 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
     why: "Collection turns a receivable into cash. It is not a second sale.",
     correct: {
       id: "correct",
-      label: "Debit bank, credit accounts receivable",
+      label: "Debit bank account, credit accounts receivable",
       memo: "Customers paid",
       lines: [line(A.bank, receivable, 0), line(A.ar, 0, receivable)],
       consequence: "Cash rises. Receivables fall. Profit does not change.",
@@ -522,7 +522,7 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
       why: "A loan is a liability. Calling it revenue or capital hides the debt.",
       correct: {
         id: "correct",
-        label: "Debit bank, credit shareholder loan",
+        label: "Debit bank account, credit shareholder loan",
         memo: "Shareholder loan received",
         lines: [line(A.bank, profile.shareholderLoanAed, 0), line(A.loan, 0, profile.shareholderLoanAed)],
         consequence: "Cash and liabilities rise. Equity and profit do not.",
@@ -544,11 +544,11 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
       id: "fx",
       date: `${year}-10-12`,
       title: "A foreign-currency difference",
-      story: `The company settles a US dollar payment and the dirhams that leave the bank are AED ${profile.fxLossAed.toLocaleString("en-US")} more than the dirham amount recorded earlier. The rate is the bank's rate on the day. This is an illustration, not a Central Bank fixing.`,
+      story: `The company settles a US dollar payment and the dirhams that leave the bank account are AED ${profile.fxLossAed.toLocaleString("en-US")} more than the dirham amount recorded earlier. The rate is the bank's rate on the day. This is an illustration, not a Central Bank fixing.`,
       why: "The extra dirhams are an exchange loss, an expense. They are not a purchase.",
       correct: {
         id: "correct",
-        label: "Debit foreign-exchange loss, credit bank",
+        label: "Debit foreign-exchange loss, credit bank account",
         memo: "Exchange loss on settlement",
         lines: [line(A.fx, profile.fxLossAed, 0), line(A.bank, 0, profile.fxLossAed)],
         consequence: "Profit falls. Cash falls.",
@@ -574,7 +574,7 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
       why: "A reconciliation item is a real transaction the books are missing. You post it. You do not force the statement to match by editing the opening balance.",
       correct: {
         id: "correct",
-        label: "Debit bank charges, credit bank",
+        label: "Debit bank charges, credit bank account",
         memo: "Bank charges",
         lines: [line(A.bankCharges, profile.bankChargesAed, 0), line(A.bank, 0, profile.bankChargesAed)],
         consequence: "The cash book now agrees with the statement. Profit falls by the charges.",
@@ -627,7 +627,7 @@ export function buildYear(profile: CompanyProfile): SimStep[] {
         label: "Pay the output VAT and forget the input VAT",
         memo: "Output VAT paid without recovery",
         lines: [line(A.outputVat, outputBeforeSettlement, 0), line(A.bank, 0, outputBeforeSettlement)],
-        consequence: "Output VAT is cleared, but input VAT is still an asset and the bank has paid too much. Post the missing recovery: debit bank or reduce the payment, credit input VAT, for the recoverable amount.",
+        consequence: "Output VAT is cleared, but input VAT is still an asset and the bank account has paid too much. Post the missing recovery: debit the bank account or reduce the payment, credit input VAT, for the recoverable amount.",
       },
     ],
   });

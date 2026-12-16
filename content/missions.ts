@@ -163,7 +163,7 @@ export const MISSIONS: Mission[] = [
         id: "wages",
         title: "Payroll",
         from: "The wage sheet",
-        text: "Net wages AED 15,000 paid through the bank. This mission does not ask you to accrue gratuity.",
+        text: "Net wages AED 15,000 paid through the company bank account. This mission does not ask you to accrue gratuity.",
         amountLabel: "AED 15,000",
         choices: classify,
         answer: "expense-gross",
@@ -184,7 +184,7 @@ export const MISSIONS: Mission[] = [
     bank: [
       { id: "b-stock", text: "Outgoing AED 42,000 to the wholesaler", inBooks: true, why: "The stock purchase was paid and recorded." },
       { id: "b-repair", text: "Outgoing AED 8,400 to the workshop", inBooks: true, why: "The repair was paid and recorded, without input VAT." },
-      { id: "b-wages", text: "Outgoing AED 15,000 wages", inBooks: true, why: "Payroll left the bank." },
+      { id: "b-wages", text: "Outgoing AED 15,000 wages", inBooks: true, why: "Payroll left the bank account." },
       { id: "b-flight", text: "Outgoing AED 2,000 airline", inBooks: true, why: "The card payment is recorded as owed by the shareholder." },
       { id: "b-customer", text: "Incoming AED 105,000 from the customer", inBooks: false, why: "The invoice is unpaid. That receipt is not on this month's real statement. If you tick it, you have invented cash." },
     ],
