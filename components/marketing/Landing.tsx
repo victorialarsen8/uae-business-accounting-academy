@@ -11,6 +11,7 @@ import { BrandLockup } from "@/components/brand/BrandLockup";
 import { Guide } from "@/components/guide/Guide";
 import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_PURPOSE } from "@/lib/brand";
 import { courseAction } from "@/lib/learn/flow";
+import { courseSizeLabel } from "@/lib/learn/outline";
 import { recommendedLesson } from "@/lib/progress";
 
 const GROUPS = [
@@ -88,7 +89,7 @@ export function Landing() {
         <Reveal>
           <div className="mx-auto max-w-6xl px-5 py-12">
             <h2 className="font-display text-4xl">What you will learn</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-muted">Thirteen modules. The early ones build the books. Tax comes after you can read an invoice and a profit figure.</p>
+            <p className="mt-3 max-w-2xl leading-7 text-muted">{courseSizeLabel()}. The early ones build the books. Tax comes after you can read an invoice and a profit figure.</p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {GROUPS.map((group) => (
                 <article key={group.title} className="panel p-5">

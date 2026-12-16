@@ -287,6 +287,18 @@ html[data-listen] {
   scroll-margin-top: 4.75rem;
 }
 
+.progress-track {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e7e0d4;
+}
+
+.progress-fill {
+  border-radius: inherit;
+  transition: width 0.45s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .next-cue > a,
   .next-cue > button,
@@ -312,5 +324,9 @@ html[data-listen] {
   .guide-introduce img,
   .guide-say {
     animation: none;
+  }
+
+  .progress-fill {
+    transition: none;
   }
 }

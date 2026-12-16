@@ -8,6 +8,9 @@ import { CompletionSettings } from "@/components/completion/CompletionSettings";
 import { GuidePicker } from "@/components/guide/GuidePicker";
 import { NextCue } from "@/components/guidance/NextCue";
 import { LevelProgress } from "@/components/learn/LevelProgress";
+import { ProgressBar } from "@/components/progress/ProgressBar";
+import { courseSizeLabel } from "@/lib/learn/outline";
+import { courseLessonProgress } from "@/lib/progress";
 import { accountStartLabel, emptyProgressCopy, hasCourseProgress } from "@/lib/welcome";
 
 export default function AccountPage() {
@@ -47,6 +50,7 @@ export default function AccountPage() {
 
   const start = accountStartLabel(data);
   const started = hasCourseProgress(data);
+  const course = courseLessonProgress(data);
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -57,6 +61,15 @@ export default function AccountPage() {
       <section className="panel p-5">
         <p className="text-xs tracking-[0.16em] text-gold uppercase">{user?.name || data.displayName || "Start here"}</p>
         <h2 className="font-display mt-2 text-4xl">{started ? "Pick up where you left off" : "Start the course"}</h2>
+        <p className="mt-3 text-sm leading-6">{courseSizeLabel()}</p>
+        <div className="mt-3 max-w-xl">
+          <ProgressBar
+            percent={course.percent}
+            label={`Course: ${course.done} of ${course.total} lessons · ${course.percent}%`}
+            color={data.completionColor}
+            size="lg"
+          />
+        </div>
         <div className="mt-4">
           <NextCue cueKey={start.href}>
             <Link href={start.href} className={primaryClass}>{start.label}</Link>

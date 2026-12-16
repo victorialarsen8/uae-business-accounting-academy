@@ -7,6 +7,7 @@ import { GuidePicker } from "@/components/guide/GuidePicker";
 import { AUDIENCE_LINE } from "@/lib/brand";
 import { lessons, modules } from "@/lib/content/index";
 import { moduleMinutes } from "@/lib/learn/intro";
+import { courseSize } from "@/lib/learn/outline";
 import { PATHS } from "@/lib/paths";
 
 function pathStart(pathId: string): string {
@@ -43,7 +44,7 @@ export function StartHere({ compact = false }: { compact?: boolean }) {
             <p className="mt-2 leading-7">That includes the mainland and free zones. You want to read the numbers, talk to a bookkeeper, and know which figures in this course are verified and which are still marked to be verified.</p>
           </section>
           <section>
-            <h2 className="font-display text-3xl">How the 13 modules are organised</h2>
+            <h2 className="font-display text-3xl">How the {courseSize().moduleCount} modules are organised</h2>
             <p className="mt-2 max-w-2xl leading-7 text-muted">The early modules build the books. VAT and corporate tax come after you can read an invoice and a profit figure. Trading, payroll, ratios, controls and groups sit on that base. Lesson estimates add up to about {Math.round(readingMinutes / 60)} hours of reading. With the exercises, quizzes, Listen recaps, stories and missions, set aside about 20 to 25 hours.</p>
             <ol className="mt-4 space-y-2 text-sm">
               {modules.map((module) => (

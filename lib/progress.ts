@@ -1,6 +1,13 @@
 import { lessons, lessonsInModule, modules } from "@/lib/content/index";
 import type { AcademyData } from "@/lib/storage/types";
 
+export function courseLessonProgress(data: AcademyData): { done: number; total: number; percent: number } {
+  const total = lessons.length;
+  const done = lessons.filter((lesson) => lessonDone(data, lesson.id)).length;
+  const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+  return { done, total, percent };
+}
+
 export function completionRatio(data: AcademyData): number {
   if (lessons.length === 0) return 0;
   return Object.keys(data.completedLessons).length / lessons.length;

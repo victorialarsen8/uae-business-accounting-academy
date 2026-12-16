@@ -9,6 +9,7 @@ import { searchAcademy } from "@/lib/search";
 import { OWNER_LINE } from "@/lib/brand";
 import { isLandingPath } from "@/lib/routes";
 import { NAV, navActive } from "@/components/shell/nav";
+import { courseSizeShort } from "@/lib/learn/outline";
 import { BrandLockup } from "@/components/brand/BrandLockup";
 import { ChatBubble } from "@/components/tutor/ChatBubble";
 
@@ -61,7 +62,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className={`rounded-xl px-3 py-2 ${active ? "bg-[#6e1d2b] text-[#fbf7f0]" : "text-ink hover:bg-bg"}`}
                 >
                   <span className="mr-2 text-[0.7rem] text-gold">{String(index + 1).padStart(2, "0")}</span>
-                  {item.label}
+                  <span className="inline-block align-middle">
+                    <span className="block">{item.label}</span>
+                    {item.href === "/learn" ? <span className={`block text-[0.68rem] leading-4 ${active ? "text-[#f3eee4]" : "text-muted"}`}>{courseSizeShort()}</span> : null}
+                  </span>
                 </Link>
               );
             })}
