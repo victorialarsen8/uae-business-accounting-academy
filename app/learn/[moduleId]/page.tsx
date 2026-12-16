@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getModule, lessonsInModule, modules } from "@/lib/content/index";
+import { moduleMinutes } from "@/lib/learn/intro";
 import { difficultyLabel } from "@/lib/paths";
 
 export function generateStaticParams() {
@@ -17,6 +18,15 @@ export default async function ModulePage({ params }: { params: Promise<{ moduleI
       <p className="text-xs tracking-[0.18em] text-gold uppercase">Module {course.number}</p>
       <h1 className="font-display mt-2 text-5xl">{course.title}</h1>
       <p className="mt-3 leading-7">{course.summary}</p>
+      <p className="mt-3 text-sm text-muted">{course.level} · {moduleMinutes(course.id)} min from the lesson estimates · {course.prerequisites}</p>
+      <section className="panel mt-6 p-5">
+        <h2 className="font-display text-3xl">By the end of this module</h2>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-6">
+          {course.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
+        </ul>
+        <h2 className="font-display mt-5 text-2xl">Why this matters for a UAE business</h2>
+        <p className="mt-2 leading-7">{course.whyUae}</p>
+      </section>
       <ul className="mt-6 space-y-3">
         {items.map((lesson, index) => (
           <li key={lesson.id}>

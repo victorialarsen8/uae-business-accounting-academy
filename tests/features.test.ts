@@ -6,7 +6,9 @@ import { hashPassword, verifyPassword } from "@/lib/auth/password";
 import { SIGN_IN_LIMIT, rateDecision } from "@/lib/auth/rate";
 import { foregroundOn, normalizeCompletionColor } from "@/lib/completion";
 import { lessons, modules } from "@/lib/content/index";
+import { choiceOptionClass, choiceVisual } from "@/lib/choices";
 import { cardIndexAt } from "@/lib/listen/cues";
+import { lessonObjectives, moduleMinutes, whyLine } from "@/lib/learn/intro";
 import { listenScript, listenScriptHash } from "@/lib/listen/script";
 import { PATHS } from "@/lib/paths";
 import { lessonDone, moduleDone } from "@/lib/progress";
@@ -103,6 +105,37 @@ describe("levels, listen, stories and missions", () => {
     }
     const advanced = PATHS.find((path) => path.id === "advanced");
     expect(advanced?.lessonIds).toContain("m13-separate-books");
+  });
+
+  it("introduces the course, each module and each lesson from material already in the course", () => {
+    for (const course of modules) {
+      const sentences = course.summary.split(/[.!?]/).filter((part) => part.trim().length > 0);
+      expect(sentences.length, course.id).toBeGreaterThanOrEqual(2);
+      expect(course.outcomes.length, course.id).toBeGreaterThanOrEqual(3);
+      expect(course.outcomes.length, course.id).toBeLessThanOrEqual(5);
+      expect(course.whyUae.length, course.id).toBeGreaterThan(40);
+      expect(course.prerequisites.length, course.id).toBeGreaterThan(8);
+      expect(moduleMinutes(course.id), course.id).toBeGreaterThan(0);
+    }
+    for (const lesson of lessons) {
+      const objectives = lessonObjectives(lesson);
+      expect(objectives.length, lesson.id).toBeGreaterThanOrEqual(2);
+      expect(objectives.length, lesson.id).toBeLessThanOrEqual(4);
+      expect(whyLine(lesson.whyItMatters).length, lesson.id).toBeGreaterThan(12);
+    }
+  });
+
+  it("shows a selected choice before it is marked right or wrong", () => {
+    expect(choiceVisual({ selected: false })).toBe("idle");
+    expect(choiceVisual({ selected: true })).toBe("selected");
+    expect(choiceOptionClass("selected")).toContain("bg-[#6e1d2b]");
+    expect(choiceOptionClass("selected")).toContain("text-[#fbf7f0]");
+    expect(choiceOptionClass("idle")).not.toContain("bg-[#6e1d2b]");
+    expect(choiceVisual({ selected: true, verdict: "correct" })).toBe("correct");
+    expect(choiceVisual({ selected: true, verdict: "incorrect" })).toBe("incorrect");
+    expect(choiceOptionClass("correct")).not.toContain("bg-[#6e1d2b]");
+    expect(choiceOptionClass("incorrect")).toContain("#8c2a2a");
+    expect(choiceOptionClass("correct")).toContain("#1d5c3d");
   });
 
   it("follows the recorded recap by the spoken span, not by an even split", () => {

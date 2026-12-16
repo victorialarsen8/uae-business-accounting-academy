@@ -1,5 +1,6 @@
 export const NAV = [
   { href: "/", label: "My Dashboard" },
+  { href: "/start", label: "Start here" },
   { href: "/learn", label: "Learn Accounting" },
   { href: "/vat", label: "UAE VAT Academy" },
   { href: "/corporate-tax", label: "Corporate Tax Academy" },

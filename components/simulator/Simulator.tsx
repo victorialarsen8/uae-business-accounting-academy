@@ -6,6 +6,8 @@ import { CHART } from "@/lib/ledger/accounts";
 import { LedgerError, balanceSheet, cashFlow, profitAndLoss, reversal, trialBalance, type JournalEntry } from "@/lib/ledger/engine";
 import { formatAed } from "@/lib/money";
 import { estimateCorporateTax } from "@/lib/calculators";
+import { ChoiceOption } from "@/components/choices/ChoiceOption";
+import { choiceOptionClass } from "@/lib/choices";
 import { COMPANIES, buildYear, choiceToEntry, type CompanyProfile, type SimChoice } from "@/lib/simulator/year";
 import type { SimulatorSave } from "@/lib/storage/types";
 
@@ -64,6 +66,7 @@ export function Simulator() {
     setMessage("Reversed, then posted the entry that matches the story. Profit and cash now follow the correction.");
   }
 
+  const [entryId, setEntryId] = useState<string | null>(null);
   const [message, setMessage] = useState("Choose a company and post the first entry. Unbalanced entries are rejected. Balanced mistakes are allowed, and then explained.");
   const report = run.entries.length ? reportOf(run.entries) : null;
 
@@ -78,7 +81,7 @@ export function Simulator() {
       </header>
       <div className="grid gap-3 md:grid-cols-3">
         {COMPANIES.map((item) => (
-          <button key={item.id} type="button" className={`panel p-4 text-left ${item.id === company.id ? "ring-1 ring-[#8d6b32]" : ""}`} onClick={() => { setCompanyId(item.id); setMessage("New company. Previous years stay on this device."); }}>
+          <button key={item.id} type="button" aria-pressed={item.id === company.id} className={item.id === company.id ? `rounded-3xl p-4 text-left ${choiceOptionClass("selected")}` : "panel p-4 text-left"} onClick={() => { setCompanyId(item.id); setEntryId(null); setMessage("New company. Previous years stay on this device."); }}>
             <p className="text-xs text-gold">{item.place}</p>
             <p className="mt-1 font-medium">{item.name}</p>
             <p className="text-sm text-muted">{item.activity}</p>
@@ -97,10 +100,14 @@ export function Simulator() {
             {run.entries.at(-1)?.id.startsWith(`${step.id}-`) && !run.entries.at(-1)?.id.includes("-correct-") && !run.entries.at(-1)?.id.includes("-fix-") ? (
               <button type="button" className="mt-4 rounded-full border border-line px-3 py-1 text-sm" onClick={correctMistake}>Reverse the last entry and post the correction</button>
             ) : (
-              <div className="mt-4 space-y-2">
-                <ChoiceButton choice={step.correct} onClick={() => post(step.correct)} />
-                {step.mistakes.map((mistake) => <ChoiceButton key={mistake.id} choice={mistake} onClick={() => post(mistake)} />)}
-              </div>
+              <>
+                <div className="mt-4 space-y-2" role="radiogroup" aria-label="Journal choices">
+                  {[step.correct, ...step.mistakes].map((choice) => (
+                    <ChoiceOption key={choice.id} label={choice.label} selected={entryId === choice.id} onSelect={() => setEntryId(choice.id)} />
+                  ))}
+                </div>
+                {entryId ? <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => { const choice = [step.correct, ...step.mistakes].find((item) => item.id === entryId); if (choice) { post(choice); setEntryId(null); } }}>Post this entry</button> : null}
+              </>
             )}
           </>
         ) : (
@@ -110,14 +117,6 @@ export function Simulator() {
       </section>
       {report ? <Report report={report} company={company} mistakes={run.mistakes} corrected={run.corrected} /> : null}
     </div>
-  );
-}
-
-function ChoiceButton({ choice, onClick }: { choice: SimChoice; onClick: () => void }) {
-  return (
-    <button type="button" onClick={onClick} className="block w-full rounded-xl border border-line px-3 py-2 text-left text-sm hover:bg-bg">
-      {choice.label}
-    </button>
   );
 }
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { ChoiceOption } from "@/components/choices/ChoiceOption";
 import { maxScenarioScore, type Scenario, type ScenarioChoice, type ScenarioNode } from "@/content/scenarios";
 
 export function ScenarioPlay({ scenario }: { scenario: Scenario }) {
@@ -37,7 +38,7 @@ export function ScenarioPlay({ scenario }: { scenario: Scenario }) {
       <p className="text-xs tracking-[0.16em] text-gold uppercase">{scenario.difficulty}</p>
       <h1 className="font-display mt-2 text-5xl">{scenario.title}</h1>
       <p className="mt-3 leading-7">{scenario.intro}</p>
-      {node.type === "choice" ? <Choice node={node} last={last} onChoose={choose} /> : null}
+      {node.type === "choice" ? <Choice key={nodeId} node={node} last={last} onChoose={choose} /> : null}
       {node.type === "end" ? (
         <section className="panel mt-6 p-5">
           <p className="text-xs text-gold">{node.best ? "Best path" : "Another path"}</p>
@@ -52,18 +53,19 @@ export function ScenarioPlay({ scenario }: { scenario: Scenario }) {
 }
 
 function Choice({ node, last, onChoose }: { node: ScenarioNode; last: ScenarioChoice | null; onChoose: (choice: ScenarioChoice) => void }) {
+  const [pending, setPending] = useState<string | null>(null);
+  const chosen = node.choices.find((choice) => choice.id === pending) ?? null;
   return (
     <section className="panel mt-6 p-5">
       <p className="text-sm text-muted">{node.scene}</p>
       <h2 className="font-display mt-2 text-3xl">{node.prompt}</h2>
       {last ? <p className="mt-3 leading-7">{last.consequence}</p> : null}
-      <div className="mt-4 space-y-2">
+      <div className="mt-4 space-y-2" role="radiogroup" aria-label="Story choices">
         {node.choices.map((choice) => (
-          <button key={choice.id} type="button" className="block w-full rounded-2xl border border-line px-4 py-3 text-left hover:bg-bg" onClick={() => onChoose(choice)}>
-            {choice.label}
-          </button>
+          <ChoiceOption key={choice.id} label={choice.label} selected={pending === choice.id} onSelect={() => setPending(choice.id)} />
         ))}
       </div>
+      {chosen ? <button type="button" className="mt-4 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => onChoose(chosen)}>Continue</button> : null}
     </section>
   );
 }

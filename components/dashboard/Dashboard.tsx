@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { doneCardStyle, DoneMark } from "@/components/completion/DoneMark";
 import { LevelProgress } from "@/components/learn/LevelProgress";
+import { StartHere } from "@/components/learn/StartHere";
 import { lessons, modules } from "@/lib/content/index";
 import { completionRatio, levelName, moduleDone, moduleProgress, quizAverage, recommendedLesson, strengthsAndGaps } from "@/lib/progress";
 
@@ -37,6 +38,8 @@ export function Dashboard() {
           <p className="mt-2 text-sm">Quiz average: {average === null ? "No quizzes yet" : `${Math.round(average * 100)}%`}</p>
         </div>
       </header>
+
+      {Object.keys(data.completedLessons).length < 2 ? <StartHere compact /> : null}
 
       {next ? (
         <Link href={next.href} className="panel block p-5">

@@ -29,6 +29,8 @@ export interface ModuleMeta {
   minutes: number;
   summary: string;
   outcomes: string[];
+  whyUae: string;
+  prerequisites: string;
 }
 
 export interface QuizQuestion {

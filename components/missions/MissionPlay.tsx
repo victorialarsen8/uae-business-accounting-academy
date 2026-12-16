@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { ChoiceOption } from "@/components/choices/ChoiceOption";
+import { choiceOptionClass, choiceVisual } from "@/lib/choices";
 import { scoreMission, type Mission } from "@/content/missions";
 
 export function MissionPlay({ mission }: { mission: Mission }) {
@@ -65,11 +67,17 @@ export function MissionPlay({ mission }: { mission: Mission }) {
               <p className="mt-2 leading-7">{doc.text}</p>
               <p className="mt-1 text-sm">{doc.amountLabel}</p>
               <div className="mt-3 space-y-2">
-                {doc.choices.map((choice) => (
-                  <button key={choice.id} type="button" aria-pressed={choices[doc.id] === choice.id} className={`block w-full rounded-xl border px-3 py-2 text-left text-sm ${choices[doc.id] === choice.id ? "border-[#6e1d2b]" : "border-line"}`} onClick={() => setChoices((current) => ({ ...current, [doc.id]: choice.id }))}>
-                    {choice.label}
-                  </button>
-                ))}
+                <div role="radiogroup" aria-label={doc.title}>
+                {doc.choices.map((choice) => {
+                  const selected = choices[doc.id] === choice.id;
+                  const verdict = result ? (choice.id === doc.answer ? "correct" : selected ? "incorrect" : null) : null;
+                  return (
+                    <div key={choice.id} className="mt-2">
+                      <ChoiceOption label={choice.label} selected={selected} verdict={verdict} onSelect={() => { if (!result) setChoices((current) => ({ ...current, [doc.id]: choice.id })); }} />
+                    </div>
+                  );
+                })}
+                </div>
               </div>
             </section>
           ))}
@@ -82,10 +90,15 @@ export function MissionPlay({ mission }: { mission: Mission }) {
           <ul className="mt-3 space-y-2">
             {mission.bank.map((line) => (
               <li key={line.id}>
-                <label className="flex items-start gap-2 text-sm">
-                  <input type="checkbox" checked={bank.includes(line.id)} onChange={() => toggleBank(line.id)} />
+                <button
+                  type="button"
+                  aria-pressed={bank.includes(line.id)}
+                  onClick={() => { if (!result) toggleBank(line.id); }}
+                  className={`flex w-full items-start gap-3 rounded-xl border px-3 py-2 text-left text-sm ${choiceOptionClass(choiceVisual({ selected: bank.includes(line.id), verdict: result ? (bank.includes(line.id) === line.inBooks ? (bank.includes(line.id) ? "correct" : null) : "incorrect") : null }))}`}
+                >
+                  <span aria-hidden="true" className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-current text-[10px]">{bank.includes(line.id) ? "✓" : ""}</span>
                   <span>{line.text}</span>
-                </label>
+                </button>
               </li>
             ))}
           </ul>

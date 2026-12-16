@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { ChoiceOption } from "@/components/choices/ChoiceOption";
 import { FactList, VisualBlock } from "@/components/content/Blocks";
 import { DoneMark, doneCardStyle } from "@/components/completion/DoneMark";
 import { ListenPlayer } from "@/components/listen/ListenPlayer";
 import { LessonSimulation } from "@/components/simulations/Sims";
 import { scenarioForModule } from "@/content/scenarios";
 import { factsForLesson, getModule, nextLesson } from "@/lib/content/index";
+import { lessonObjectives, whyLine } from "@/lib/learn/intro";
 import { difficultyLabel } from "@/lib/paths";
 import { lessonDone } from "@/lib/progress";
 import type { Lesson, LessonExercise, QuizQuestion } from "@/lib/content/types";
@@ -31,6 +33,13 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           {finished ? <DoneMark color={data.completionColor} /> : null}
         </div>
         <h1 className="font-display mt-2 text-4xl md:text-5xl">{lesson.title}</h1>
+        <section className="mt-4 rounded-2xl border border-line bg-bg p-4">
+          <p className="text-xs tracking-[0.14em] text-gold uppercase">By the end of this lesson you&apos;ll be able to</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6">
+            {lessonObjectives(lesson).map((objective) => <li key={objective}>{objective}</li>)}
+          </ul>
+          <p className="mt-3 text-sm leading-6"><span className="text-gold">Why it matters. </span>{whyLine(lesson.whyItMatters)}</p>
+        </section>
         <div className="mt-4 flex flex-wrap gap-2">
           <button
             type="button"
@@ -153,11 +162,12 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
 
 function Exercise({ exercise }: { exercise: LessonExercise }) {
   const [choice, setChoice] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
   const [amount, setAmount] = useState("");
   const [sides, setSides] = useState<Record<number, string>>({});
   let feedback: string | null = null;
   let ok = false;
-  if (exercise.type === "choice" && choice !== null) {
+  if (exercise.type === "choice" && checked && choice !== null) {
     ok = choice === exercise.answer;
     feedback = exercise.why;
   }
@@ -177,12 +187,19 @@ function Exercise({ exercise }: { exercise: LessonExercise }) {
       <h2 className="font-display text-3xl">Try it</h2>
       <p className="mt-2 leading-7">{exercise.prompt}</p>
       {exercise.type === "choice" ? (
-        <div className="mt-3 space-y-2">
+        <div>
+          <div className="mt-3 space-y-2" role="radiogroup" aria-label="Choose an answer">
           {exercise.choices.map((option, index) => (
-            <button key={option} type="button" className="block w-full rounded-xl border border-line px-3 py-2 text-left text-sm hover:bg-bg" onClick={() => setChoice(index)}>
-              {option}
-            </button>
+            <ChoiceOption
+              key={option}
+              label={option}
+              selected={choice === index}
+              verdict={checked ? (index === exercise.answer ? "correct" : choice === index ? "incorrect" : null) : null}
+              onSelect={() => { if (!checked) setChoice(index); }}
+            />
           ))}
+          </div>
+          {choice !== null && !checked ? <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={() => setChecked(true)}>Check</button> : null}
         </div>
       ) : null}
       {exercise.type === "numeric" ? (
@@ -211,6 +228,7 @@ function Exercise({ exercise }: { exercise: LessonExercise }) {
 function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuestion[] }) {
   const { update } = useAcademy();
   const [index, setIndex] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [done, setDone] = useState(false);
@@ -218,8 +236,13 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
 
   function choose(option: number) {
     if (picked !== null || !question) return;
-    setPicked(option);
-    if (option === question.answer) setScore((current) => current + 1);
+    setSelected(option);
+  }
+
+  function reveal() {
+    if (selected === null || picked !== null || !question) return;
+    setPicked(selected);
+    if (selected === question.answer) setScore((current) => current + 1);
   }
 
   function next() {
@@ -234,6 +257,7 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
       return;
     }
     setIndex((current) => current + 1);
+    setSelected(null);
     setPicked(null);
   }
 
@@ -253,13 +277,18 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
       <h2 className="font-display text-3xl">A short quiz</h2>
       <p className="mt-1 text-xs text-muted">Question {index + 1} of {questions.length}</p>
       <p className="mt-3 leading-7">{question.prompt}</p>
-      <div className="mt-3 space-y-2">
+      <div className="mt-3 space-y-2" role="radiogroup" aria-label="Quiz answers">
         {question.choices.map((option, optionIndex) => (
-          <button key={option} type="button" className="block w-full rounded-xl border border-line px-3 py-2 text-left text-sm" onClick={() => choose(optionIndex)}>
-            {option}
-          </button>
+          <ChoiceOption
+            key={option}
+            label={option}
+            selected={(picked ?? selected) === optionIndex}
+            verdict={picked === null ? null : optionIndex === question.answer ? "correct" : picked === optionIndex ? "incorrect" : null}
+            onSelect={() => choose(optionIndex)}
+          />
         ))}
       </div>
+      {picked === null && selected !== null ? <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={reveal}>Check answer</button> : null}
       {picked !== null ? (
         <div className="mt-3">
           <p className={`text-sm leading-6 ${picked === question.answer ? "text-good" : "text-bad"}`}>
