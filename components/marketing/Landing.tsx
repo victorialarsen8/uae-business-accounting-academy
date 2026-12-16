@@ -6,12 +6,12 @@ import { useEffect, useRef, useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { modules } from "@/lib/content/index";
 import { PATHS } from "@/lib/paths";
-import { CourseCta } from "@/components/actions/Actions";
+import { primaryClass, secondaryClass } from "@/components/actions/Actions";
 import { BrandLockup } from "@/components/brand/BrandLockup";
 import { Guide } from "@/components/guide/Guide";
 import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_PURPOSE } from "@/lib/brand";
 import { courseAction } from "@/lib/learn/flow";
-import { courseSizeLabel } from "@/lib/learn/outline";
+import { courseSizeModulesLead } from "@/lib/learn/outline";
 import { recommendedLesson } from "@/lib/progress";
 
 const GROUPS = [
@@ -54,7 +54,7 @@ export function Landing() {
 
   return (
     <div className="min-h-screen bg-bg text-ink">
-      <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
+      <header className="landing-header mx-auto flex max-w-6xl items-center justify-between gap-4 px-5">
         <Link href="/" className="flex min-w-0 items-center gap-3">
           <Image src="/brand/mark.webp" alt="" width={44} height={44} unoptimized className="h-11 w-11 shrink-0 rounded-xl" />
           <span className="sm:hidden"><BrandLockup variant="compact" /></span>
@@ -67,29 +67,27 @@ export function Landing() {
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-16 md:grid-cols-[1.1fr_0.9fr] md:pt-16">
-          <div>
+        <section className="landing-hero mx-auto grid max-w-6xl items-center px-5">
+          <div className="landing-hero-copy">
             <BrandLockup variant="hero" />
-            <p className="font-display mt-4 text-3xl leading-tight md:text-4xl">Learn the books behind a UAE business.</p>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-muted">{AUDIENCE_LINE}</p>
-            <p className="mt-3 text-sm text-muted">In dirhams. Educational, not a filing.</p>
-            <Guide pose="introduce" say="I'll walk you through the books." className="mt-6" />
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              {returning ? (
-                <Link href={continueHref} className="rounded-full bg-[#6e1d2b] px-5 py-3 text-sm text-[#fbf7f0]">Continue where you left off</Link>
-              ) : (
-                <CourseCta />
-              )}
-              <Link href={returning ? "/start" : "/sign-in"} className="rounded-full border border-line px-5 py-3 text-sm">{returning ? "Start learning" : "Sign in"}</Link>
+            <p className="landing-hero-sub font-display">Learn the books behind a UAE business.</p>
+            <p className="landing-hero-audience">{AUDIENCE_LINE}</p>
+            <div className="landing-hero-actions">
+              <Link href={returning ? continueHref : action.href} className={primaryClass}>{returning ? "Continue where you left off" : "Start learning"}</Link>
+              <a href="#what-you-learn" className={secondaryClass}>See what you&apos;ll learn</a>
             </div>
+            <p className="landing-hero-note">In dirhams. Educational, not a filing.</p>
           </div>
-          <Image src="/brand/mark.webp" alt="The Financial Founder mark" width={420} height={420} unoptimized priority className="mx-auto h-auto w-64 md:w-full md:max-w-md" />
+          <div className="landing-hero-visual">
+            <Image src="/brand/mark.webp" alt="" width={280} height={280} unoptimized priority className="landing-hero-mark" />
+            <Guide layout="rail" pose="introduce" say="I'll walk you through the books." className="landing-hero-guide" />
+          </div>
         </section>
 
         <Reveal>
-          <div className="mx-auto max-w-6xl px-5 py-12">
+          <div id="what-you-learn" className="mx-auto max-w-6xl px-5 py-12">
             <h2 className="font-display text-4xl">What you will learn</h2>
-            <p className="mt-3 max-w-2xl leading-7 text-muted">{courseSizeLabel()}. The early ones build the books. Tax comes after you can read an invoice and a profit figure.</p>
+            <p className="mt-3 max-w-2xl leading-7 text-muted">{courseSizeModulesLead()}. The early ones build the books. Tax comes after you can read an invoice and a profit figure.</p>
             <div className="mt-8 grid gap-4 md:grid-cols-2">
               {GROUPS.map((group) => (
                 <article key={group.title} className="panel p-5">

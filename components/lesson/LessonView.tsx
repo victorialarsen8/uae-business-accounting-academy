@@ -13,12 +13,12 @@ import { DoneMark, doneCardStyle } from "@/components/completion/DoneMark";
 import { ListenPlayer } from "@/components/listen/ListenPlayer";
 import { LessonSimulation } from "@/components/simulations/Sims";
 import { scenarioForModule } from "@/content/scenarios";
-import { factsForLesson, getModule, nextLesson } from "@/lib/content/index";
-import { LESSON_STEP_COUNT, lessonCanComplete, lessonStepLabel } from "@/lib/learn/flow";
+import { factsForLesson, getModule, lessonsInModule, nextLesson } from "@/lib/content/index";
+import { LESSON_STEP_COUNT, courseProgressLabel, lessonCanComplete, lessonStepLabel, moduleHeaderMeter, modulePositionLabel } from "@/lib/learn/flow";
 import type { GuidePose } from "@/lib/characters";
 import { lessonObjectives, whyLine } from "@/lib/learn/intro";
 import { difficultyLabel } from "@/lib/paths";
-import { courseLessonProgress, lessonDone, moduleLessonProgress } from "@/lib/progress";
+import { courseLessonProgress, lessonDone } from "@/lib/progress";
 import { ProgressBar } from "@/components/progress/ProgressBar";
 import { useReportLessonStep } from "@/components/progress/lessonStep";
 import { prefersReducedMotion, revealTarget } from "@/lib/scroll";
@@ -71,9 +71,26 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   const bookmarked = data.bookmarks.includes(lesson.id);
   const note = data.notes[lesson.id] ?? "";
   const following = nextLesson(lesson);
-  const moduleProgress = course ? moduleLessonProgress(data, course.id) : null;
+  const moduleLessons = course ? lessonsInModule(course.id) : [];
+  const lessonIndex = moduleLessons.findIndex((item) => item.id === lesson.id) + 1;
+  const moduleMeter = moduleHeaderMeter({
+    lessonCount: moduleLessons.length,
+    completedOthers: moduleLessons.filter((item) => item.id !== lesson.id && lessonDone(data, item.id)).length,
+    lessonComplete: recorded,
+    begun,
+    stepIndex: step,
+    stepTotal: LESSON_STEP_COUNT,
+  });
   const courseProgress = courseLessonProgress(data);
-  useReportLessonStep({ step, total: LESSON_STEP_COUNT, begun, complete: recorded });
+  useReportLessonStep({
+    lessonId: lesson.id,
+    moduleId: lesson.moduleId,
+    moduleNumber: course?.number ?? 1,
+    step,
+    total: LESSON_STEP_COUNT,
+    begun,
+    complete: recorded,
+  });
 
   return (
     <div className="lesson-stage">
@@ -85,10 +102,10 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         <p className="text-sm"><Link className="text-gold" href={course ? `/learn/${course.id}` : "/learn"}>{course ? `Back to ${course.title}` : "Back to lessons"}</Link></p>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
-          {moduleProgress && course ? (
+          {course ? (
             <div className="w-full max-w-xs space-y-2">
-              <ProgressBar percent={moduleProgress.percent} label={`Module ${course.number}: ${moduleProgress.done} of ${moduleProgress.total} lessons · ${moduleProgress.percent}%`} color={data.completionColor} />
-              <p className="text-xs text-muted">Course: {courseProgress.done} of {courseProgress.total} lessons · {courseProgress.percent}%</p>
+              <ProgressBar percent={moduleMeter.percent} label={modulePositionLabel(course.number, lessonIndex, moduleLessons.length)} color={data.completionColor} />
+              <p className="text-xs text-muted">{courseProgressLabel(courseProgress.percent)}</p>
             </div>
           ) : null}
         </div>

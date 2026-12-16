@@ -9,6 +9,7 @@ import { ProgressBar } from "@/components/progress/ProgressBar";
 import { lessons, lessonsInModule, modules } from "@/lib/content/index";
 import { isNextLesson } from "@/lib/guidance";
 import { moduleMinutes } from "@/lib/learn/intro";
+import { courseProgressLabel, moduleCountLabel } from "@/lib/learn/flow";
 import { courseSizeLabel } from "@/lib/learn/outline";
 import { PATHS, difficultyLabel } from "@/lib/paths";
 import { courseLessonProgress, lessonDone, moduleDone, moduleLessonProgress, recommendedLesson } from "@/lib/progress";
@@ -26,7 +27,7 @@ export function CourseCatalogue() {
   });
   const color = data.completionColor;
   const progress = courseLessonProgress(data);
-  const progressLabel = `Course: ${progress.done} of ${progress.total} lessons · ${progress.percent}%`;
+  const progressLabel = courseProgressLabel(progress.percent);
 
   function toggleModule(moduleId: string) {
     setOpenIds((current) => (current.includes(moduleId) ? current.filter((id) => id !== moduleId) : [...current, moduleId]));
@@ -82,7 +83,7 @@ export function CourseCatalogue() {
                 </button>
               </h2>
               <div className="mt-3 max-w-sm">
-                <ProgressBar percent={bar.percent} label={`${bar.done} of ${bar.total} lessons · ${bar.percent}%`} color={color} size="slim" />
+                <ProgressBar percent={bar.percent} label={moduleCountLabel(bar.done, bar.total)} color={color} size="slim" />
               </div>
               {open ? (
                 <>

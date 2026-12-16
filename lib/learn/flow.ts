@@ -63,6 +63,39 @@ export function lessonStepPercent(stepIndex: number, total: number, begun: boole
 
 export function lessonStepCaption(stepIndex: number, total: number, begun: boolean, complete: boolean): string {
   const percent = lessonStepPercent(stepIndex, total, begun, complete);
+  if (!begun && !complete) return "Not started";
   if (complete) return `Lesson complete · ${percent}%`;
-  return `Step ${begun ? stepIndex + 1 : 0} of ${total} · ${percent}%`;
+  return `Step ${stepIndex + 1} of ${total} · ${percent}%`;
+}
+
+export function courseProgressLabel(percent: number): string {
+  if (percent <= 0) return "Course progress · Not started";
+  return `Course progress · ${Math.round(percent)}%`;
+}
+
+export function modulePositionLabel(moduleNumber: number, lessonIndex: number, lessonCount: number): string {
+  const count = Math.max(lessonCount, 1);
+  const index = Math.min(Math.max(lessonIndex, 1), count);
+  return `Module ${moduleNumber} · Lesson ${index} of ${count}`;
+}
+
+export function moduleCountLabel(done: number, total: number): string {
+  if (done <= 0) return "Not started";
+  return `${done} of ${total} lessons`;
+}
+
+export function moduleHeaderMeter(input: {
+  lessonCount: number;
+  completedOthers: number;
+  lessonComplete: boolean;
+  begun: boolean;
+  stepIndex: number;
+  stepTotal: number;
+}): { done: number; total: number; percent: number; donePercent: number; livePercent: number } {
+  const total = input.lessonCount;
+  const done = input.completedOthers + (input.lessonComplete ? 1 : 0);
+  const fraction = input.lessonComplete || !input.begun || input.stepTotal <= 0 ? 0 : (input.stepIndex + 1) / input.stepTotal;
+  const percent = total === 0 ? 0 : Math.round(((done + fraction) / total) * 100);
+  const donePercent = total === 0 ? 0 : Math.round((done / total) * 100);
+  return { done, total, percent, donePercent, livePercent: Math.max(0, percent - donePercent) };
 }

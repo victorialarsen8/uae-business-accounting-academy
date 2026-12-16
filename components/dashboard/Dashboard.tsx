@@ -8,6 +8,7 @@ import { StartHere } from "@/components/learn/StartHere";
 import { AUDIENCE_LINE } from "@/lib/brand";
 import { lessons, modules } from "@/lib/content/index";
 import { ProgressBar } from "@/components/progress/ProgressBar";
+import { courseProgressLabel, moduleCountLabel } from "@/lib/learn/flow";
 import { completionRatio, levelName, moduleDone, moduleLessonProgress, quizAverage, recommendedLesson, strengthsAndGaps } from "@/lib/progress";
 
 export function Dashboard() {
@@ -34,7 +35,7 @@ export function Dashboard() {
           <div className="mt-4 h-2 rounded-full bg-bg">
             <div className="h-2 rounded-full bg-[#6e1d2b]" style={{ width: `${Math.round(ratio * 100)}%` }} />
           </div>
-          <p className="mt-2 text-sm text-muted">{Math.round(ratio * 100)}% of lessons finished.</p>
+          <p className="mt-2 text-sm text-muted">{courseProgressLabel(Math.round(ratio * 100))}</p>
           <p className="mt-2 text-sm">Quiz average: {average === null ? "No quizzes yet" : `${Math.round(average * 100)}%`}</p>
         </div>
       </header>
@@ -62,7 +63,7 @@ export function Dashboard() {
               <p className="text-xs text-gold">{String(module.number).padStart(2, "0")}</p>
               <p className="mt-1 font-medium">{module.title}</p>
               <div className="mt-2">
-                <ProgressBar percent={progress.percent} label={`${progress.done} of ${progress.total} lessons · ${progress.percent}%`} color={data.completionColor} size="slim" />
+                <ProgressBar percent={progress.percent} label={moduleCountLabel(progress.done, progress.total)} color={data.completionColor} size="slim" />
               </div>
               <p className="mt-2 text-sm text-muted">{module.level}</p>
               {done ? <div className="mt-2"><DoneMark color={data.completionColor} label="Module complete" /></div> : null}

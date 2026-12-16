@@ -3,6 +3,9 @@
 import { useEffect, useSyncExternalStore } from "react";
 
 export interface LessonStepState {
+  lessonId: string;
+  moduleId: string;
+  moduleNumber: number;
   step: number;
   total: number;
   begun: boolean;
@@ -15,7 +18,7 @@ const listeners = new Set<() => void>();
 function same(left: LessonStepState | null, right: LessonStepState | null): boolean {
   if (left === right) return true;
   if (!left || !right) return false;
-  return left.step === right.step && left.total === right.total && left.begun === right.begun && left.complete === right.complete;
+  return left.lessonId === right.lessonId && left.moduleId === right.moduleId && left.moduleNumber === right.moduleNumber && left.step === right.step && left.total === right.total && left.begun === right.begun && left.complete === right.complete;
 }
 
 export function writeLessonStep(next: LessonStepState | null) {
@@ -36,13 +39,13 @@ export function useLessonStep(): LessonStepState | null {
 }
 
 export function useReportLessonStep(state: LessonStepState) {
-  const { step, total, begun, complete } = state;
+  const { lessonId, moduleId, moduleNumber, step, total, begun, complete } = state;
   useEffect(() => {
-    writeLessonStep({ step, total, begun, complete });
+    writeLessonStep({ lessonId, moduleId, moduleNumber, step, total, begun, complete });
     document.documentElement.dataset.lesson = "1";
     return () => {
       writeLessonStep(null);
       delete document.documentElement.dataset.lesson;
     };
-  }, [step, total, begun, complete]);
+  }, [lessonId, moduleId, moduleNumber, step, total, begun, complete]);
 }

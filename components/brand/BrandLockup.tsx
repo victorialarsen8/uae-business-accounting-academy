@@ -5,7 +5,7 @@ export function BrandLockup({ variant = "full" }: { variant?: "full" | "compact"
     return (
       <div className="min-w-0">
         <p className="text-balance text-xs tracking-[0.18em] text-gold uppercase sm:tracking-[0.22em]">The Financial Founder</p>
-        <h1 className="font-display mt-3 text-balance text-[clamp(1.7rem,7vw,4.5rem)] leading-[1.05] text-ink">UAE Business Accounting Academy</h1>
+        <h1 className="landing-hero-title font-display text-balance leading-[1.08] text-ink">UAE Business Accounting Academy</h1>
       </div>
     );
   }

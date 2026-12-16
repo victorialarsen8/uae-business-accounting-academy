@@ -20,5 +20,9 @@ export function courseSizeLabel(size: CourseSize = courseSize()): string {
 }
 
 export function courseSizeShort(size: CourseSize = courseSize()): string {
-  return `${size.moduleCount} modules · ${size.lessonCount} lessons`;
+  return `${size.moduleCount} modules`;
+}
+
+export function courseSizeModulesLead(size: CourseSize = courseSize()): string {
+  return `${size.moduleCount} modules · ${formatPathTime(size.minutes)}`;
 }
