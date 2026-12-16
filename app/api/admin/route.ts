@@ -1,6 +1,8 @@
 import { connection } from "next/server";
 import { loadAdminReport } from "@/lib/admin/load";
 
+export const instant = false;
+
 export async function GET() {
   await connection();
   const report = await loadAdminReport();
