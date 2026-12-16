@@ -5,6 +5,8 @@ import { rpc } from "@/lib/data/rpc";
 
 const GUEST_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+export const instant = false;
+
 export async function POST(request: Request) {
   await connection();
   if (!sameOrigin(request)) return new Response(null, { status: 403 });
