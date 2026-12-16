@@ -11,6 +11,7 @@ import { NextCue } from "@/components/guidance/NextCue";
 import { FactList, VisualBlock } from "@/components/content/Blocks";
 import { DoneMark, doneCardStyle } from "@/components/completion/DoneMark";
 import { BankStatementNote, firstBankAccountParagraph } from "@/components/lesson/BankStatementNote";
+import { GuestPulse } from "@/components/guests/GuestPulse";
 import { ListenPlayer } from "@/components/listen/ListenPlayer";
 import { LessonSimulation } from "@/components/simulations/Sims";
 import { scenarioForModule } from "@/content/scenarios";
@@ -27,6 +28,7 @@ import type { Lesson, LessonExercise, QuizQuestion } from "@/lib/content/types";
 
 export function LessonView({ lesson }: { lesson: Lesson }) {
   const course = getModule(lesson.moduleId);
+  const pulse = <GuestPulse kind="lesson" lessonId={lesson.id} />;
   const { data, update } = useAcademy();
   const recorded = Boolean(data.completedLessons[lesson.id]);
   const finished = lessonDone(data, lesson.id);
@@ -95,6 +97,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
 
   return (
     <div className="lesson-stage">
+    {pulse}
     <aside className="lesson-rail">
       <Guide layout="rail" pose={pose} say={say} />
     </aside>

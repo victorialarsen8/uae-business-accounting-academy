@@ -105,6 +105,7 @@ export async function signUp(input: { email: string; name: string; password: str
   if (!created) return { ok: false, status: 200, message: "Accounts are not connected on this server yet. You can keep learning on this device." };
   if (!created.ok) return { ok: false, status: 409, message: "That email already has an account. Sign in instead." };
   await openSession(user.id, request);
+  await rpc("recordLogin", { id: randomUUID(), userId: user.id, at: new Date().toISOString() });
   return { ok: true, user };
 }
 
@@ -122,6 +123,7 @@ export async function signIn(input: { email: string; password: string }, request
     return { ok: false, status: 401, message: "That email and password did not match." };
   }
   await openSession(user.id, request);
+  await rpc("recordLogin", { id: randomUUID(), userId: user.id, at: new Date().toISOString() });
   return { ok: true, user: { id: user.id, email: user.email, name: user.name } };
 }
 
