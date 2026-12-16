@@ -88,17 +88,17 @@ export function JournalBoard() {
   const [credit, setCredit] = useState("");
   const ok = debit === "rent" && credit === "bank";
   return (
-    <Shell title="Post the rent" caption="AED 10,000 leaves the bank for rent. Use the buttons. A debit increases the expense. A credit decreases the bank.">
+    <Shell title="Post the rent" caption="AED 10,000 leaves the bank account for rent. Use the buttons. A debit increases the expense. A credit decreases the bank account.">
       <div className="grid gap-3 sm:grid-cols-2">
         <TAccount title="Rent expense" debit={debit === "rent" ? "10,000" : ""} credit="" />
-        <TAccount title="Bank" debit="" credit={credit === "bank" ? "10,000" : ""} />
+        <TAccount title="Bank account" debit="" credit={credit === "bank" ? "10,000" : ""} />
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" className="rounded-full border border-line px-3 py-1 text-sm" onClick={() => setDebit("rent")}>Debit rent</button>
-        <button type="button" className="rounded-full border border-line px-3 py-1 text-sm" onClick={() => setCredit("bank")}>Credit bank</button>
+        <button type="button" className="rounded-full border border-line px-3 py-1 text-sm" onClick={() => setCredit("bank")}>Credit bank account</button>
         <button type="button" className="rounded-full border border-line px-3 py-1 text-sm" onClick={() => { setDebit("bank"); setCredit("rent"); }}>The wrong way round</button>
       </div>
-      <p className="mt-3 text-sm" aria-live="polite">{ok ? "That holds. The expense rose and the bank fell." : debit || credit ? "Not yet. Rent takes the debit. The bank takes the credit." : "Nothing is posted yet."}</p>
+      <p className="mt-3 text-sm" aria-live="polite">{ok ? "That holds. The expense rose and the bank account fell." : debit || credit ? "Not yet. Rent takes the debit. The bank account takes the credit." : "Nothing is posted yet."}</p>
     </Shell>
   );
 }

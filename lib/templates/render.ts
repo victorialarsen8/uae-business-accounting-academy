@@ -70,7 +70,7 @@ function columnsFor(id: string): string[] {
 function sampleRows(id: string, width: number): (string | number)[][] {
   if (id === "chart-of-accounts") {
     return [
-      ["1000", "Bank — AED", "Asset", "Reconcile monthly"],
+      ["1000", "Bank account — AED", "Asset", "Reconcile monthly"],
       ["1200", "Input VAT", "Asset", "Recoverable only"],
       ["2100", "Output VAT", "Liability", "Not revenue"],
       ["3000", "Share capital", "Equity", "Not revenue"],

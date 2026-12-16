@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { reviewNumeric } from "@/lib/learn/numeric";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { primaryClass, secondaryClass } from "@/components/actions/Actions";
@@ -10,6 +10,7 @@ import { ChoiceOption } from "@/components/choices/ChoiceOption";
 import { NextCue } from "@/components/guidance/NextCue";
 import { FactList, VisualBlock } from "@/components/content/Blocks";
 import { DoneMark, doneCardStyle } from "@/components/completion/DoneMark";
+import { BankStatementNote, firstBankAccountParagraph } from "@/components/lesson/BankStatementNote";
 import { ListenPlayer } from "@/components/listen/ListenPlayer";
 import { LessonSimulation } from "@/components/simulations/Sims";
 import { scenarioForModule } from "@/content/scenarios";
@@ -159,7 +160,12 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
 
       <section className="space-y-3">
         <h2 className="font-display text-3xl">In plain English</h2>
-        {lesson.plainEnglish.map((paragraph) => <p key={paragraph.slice(0, 40)} className="leading-7">{paragraph}</p>)}
+        {lesson.plainEnglish.map((paragraph, index) => (
+          <Fragment key={paragraph.slice(0, 40)}>
+            <p className="leading-7">{paragraph}</p>
+            {lesson.id === "m03-debits-credits" && index === firstBankAccountParagraph(lesson.plainEnglish) ? <BankStatementNote /> : null}
+          </Fragment>
+        ))}
       </section>
       </div>
 

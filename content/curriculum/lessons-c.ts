@@ -73,7 +73,7 @@ export const lessonsC: Lesson[] = [
     difficulty: "intermediate",
     minutes: 16,
     plainEnglish: [
-      "An import file holds the commercial invoice, the packing list, the bill of lading or airway bill, the certificate of origin if you are claiming a preference, and the customs declaration that shows the duty and the VAT base. Letters of credit are a bank undertaking to pay the supplier if documents match. They do not change the accounting for the goods. You still record the stock and the creditor or the bank.",
+      "An import file holds the commercial invoice, the packing list, the bill of lading or airway bill, the certificate of origin if you are claiming a preference, and the customs declaration that shows the duty and the VAT base. Letters of credit are a bank undertaking to pay the supplier if documents match. They do not change the accounting for the goods. You still record the stock and the creditor or the bank account.",
       "Incoterms are the International Chamber of Commerce's shorthand for who pays freight and insurance and where risk passes. FOB, CIF and DDP answer logistics questions. They do not decide UAE VAT by themselves. A contract can say CIF and you can still have a UAE VAT and duty outcome based on where the goods are imported. Keep the contract with the customs file.",
     ],
     terminology: [
@@ -194,7 +194,7 @@ export const lessonsC: Lesson[] = [
     difficulty: "beginner",
     minutes: 16,
     plainEnglish: [
-      "A salary package is usually basic wage plus allowances such as housing and transport. The employee earns the gross. There is no general personal income tax to withhold on a salary. The company debits salary expense for the gross and credits the bank when it pays, or credits wages payable if it records the cost before the transfer. An advance is not an expense. It is a receivable from the employee until it is deducted from later pay. A reimbursement of a real business cost is that cost, not a salary, and it needs a receipt.",
+      "A salary package is usually basic wage plus allowances such as housing and transport. The employee earns the gross. There is no general personal income tax to withhold on a salary. The company debits salary expense for the gross and credits the bank account when it pays, or credits wages payable if it records the cost before the transfer. An advance is not an expense. It is a receivable from the employee until it is deducted from later pay. A reimbursement of a real business cost is that cost, not a salary, and it needs a receipt.",
       "The Wage Protection System is how establishments registered with the Ministry of Human Resources and Emiratisation pay wages, so the ministry can see that people were paid. This edition does not quote a 2026 percentage or a grace-day rule, because those details were not taken from a MOHRE page during verification. Follow the current resolution. Commissions and bonuses are still employment cost. They hit profit when they are earned, not only when you feel generous.",
     ],
     terminology: [
@@ -226,7 +226,7 @@ export const lessonsC: Lesson[] = [
       rows: [
         ["Salaries", "12,000", ""],
         ["Staff advance", "", "2,000"],
-        ["Bank", "", "10,000"],
+        ["Bank account", "", "10,000"],
       ],
     },
     exercise: {
@@ -234,9 +234,9 @@ export const lessonsC: Lesson[] = [
       prompt: "Record a AED 12,000 salary paid in full, with no advance and no pension.",
       lines: [
         { account: "Salaries expense", side: "debit", amountAed: 12000 },
-        { account: "Bank", side: "credit", amountAed: 12000 },
+        { account: "Bank account", side: "credit", amountAed: 12000 },
       ],
-      why: "The cost is a debit. Cash leaving is a credit to the bank.",
+      why: "The cost is a debit. Cash leaving is a credit to the bank account.",
     },
     mistakes: [
       { title: "Expensing a salary advance", detail: "You would hit profit twice, once now and once when you deduct it." },
@@ -264,7 +264,7 @@ export const lessonsC: Lesson[] = [
       { term: "Gratuity", definition: "The end-of-service lump sum for a foreign worker, calculated on basic wage." },
       { term: "Provision", definition: "A liability you record before you pay." },
     ],
-    whyItMatters: "A five-person company can owe tens of thousands of dirhams that never appear in the bank. Buyers of businesses ask about this number. So will an auditor.",
+    whyItMatters: "A five-person company can owe tens of thousands of dirhams that never appear in the bank account. Buyers of businesses ask about this number. So will an auditor.",
     steps: [
       { title: "Use basic wage, not the package", detail: "Housing and transport stay out of the formula." },
       { title: "Divide the monthly basic by 30", detail: "That is the daily wage for this law." },
@@ -652,7 +652,7 @@ export const lessonsC: Lesson[] = [
     visual: {
       type: "flow",
       title: "A payment that is allowed to leave",
-      caption: "Skip a box and you are trusting one person with the bank.",
+      caption: "Skip a box and you are trusting one person with the bank account.",
       steps: ["Purchase order", "Invoice matches the order", "Goods or service received", "Bank details unchanged, or verified", "Second approval above the limit"],
     },
     exercise: {
@@ -664,7 +664,7 @@ export const lessonsC: Lesson[] = [
     },
     mistakes: [
       { title: "One person requests, approves and records every payment", detail: "There is no second pair of eyes." },
-      { title: "Shared login to the bank", detail: "You cannot later say who authorised a transfer." },
+      { title: "Shared login to the bank account", detail: "You cannot later say who authorised a transfer." },
       { title: "Recovering VAT on a client dinner because the receipt exists", detail: "A receipt proves the spend. It does not make blocked VAT recoverable." },
     ],
     quiz: [
@@ -692,7 +692,7 @@ export const lessonsC: Lesson[] = [
     whyItMatters: "The companies that suffer in an FTA visit or a due-diligence exercise are rarely missing a clever journal. They are missing a close.",
     steps: [
       { title: "Run the same checklist every month", detail: "Tick it. Date it. Keep it." },
-      { title: "Reconcile the bank to nil unexplained", detail: "A permanent 'timing difference' that never clears is an error." },
+      { title: "Reconcile the bank account to nil unexplained", detail: "A permanent 'timing difference' that never clears is an error." },
       { title: "Read three red-flag questions", detail: "Who owes us, what changed in margin, and what did we pay a related party?" },
     ],
     scenario: {

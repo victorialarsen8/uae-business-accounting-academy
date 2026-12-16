@@ -27,7 +27,7 @@ export const lessonsA: Lesson[] = [
       place: "Dubai mainland",
       narrative: "A new events company has a busy calendar and a messy inbox. The founder thinks the month was profitable because the bank balance rose. The accountant asks for invoices, not the bank app. The rise was a client deposit for a show that has not happened.",
       rows: [
-        { label: "Cash in the bank", value: "AED 180,000" },
+        { label: "Cash in the bank account", value: "AED 180,000" },
         { label: "Of which is a client deposit for next quarter", value: "AED 105,000" },
         { label: "Bills already owed to venues", value: "AED 40,000" },
       ],
@@ -40,7 +40,7 @@ export const lessonsA: Lesson[] = [
     },
     exercise: {
       type: "choice",
-      prompt: "The bank balance went up by AED 105,000 because a client paid a deposit for a gala in three months. What is the honest description?",
+      prompt: "The company bank account balance went up by AED 105,000 because a client paid a deposit for a gala in three months. What is the honest description?",
       choices: [
         "The company has already earned AED 105,000 of profit.",
         "The company has more cash, and it also has an obligation to deliver the gala or, depending on the contract, return the money. Profit is a separate question.",
@@ -136,7 +136,7 @@ export const lessonsA: Lesson[] = [
     quiz: [
       {
         prompt: "Gross profit is:",
-        choices: ["Cash in the bank", "Revenue minus the direct cost of what was sold", "Revenue minus every cost the company has ever paid"],
+        choices: ["Cash in the bank account", "Revenue minus the direct cost of what was sold", "Revenue minus every cost the company has ever paid"],
         answer: 1,
         why: "Gross profit stops at the direct cost. Net profit continues through the running costs.",
       },
@@ -171,7 +171,7 @@ export const lessonsA: Lesson[] = [
     ],
     whyItMatters: "Directors who cannot tell capital from a shareholder loan sign accounts that hide debt. Banks and the FTA both read the balance sheet. So should you.",
     steps: [
-      { title: "List assets at amounts the company can support", detail: "Cash from the reconciled bank. Receivables from unpaid invoices. Equipment at cost minus depreciation, not at a hopeful resale price." },
+      { title: "List assets at amounts the company can support", detail: "Cash from the reconciled bank account. Receivables from unpaid invoices. Equipment at cost minus depreciation, not at a hopeful resale price." },
       { title: "List liabilities including the quiet ones", detail: "VAT, gratuity accrued, rent owing, customer deposits." },
       { title: "Equity is the plug you then explain", detail: "Capital introduced, plus profits kept, minus losses and dividends. If the equation does not balance, you do not 'adjust equity' in silence. You find the missing entry." },
     ],
@@ -302,7 +302,7 @@ export const lessonsA: Lesson[] = [
       },
     ],
     takeaways: [
-      "Accrual accounting matches the period. Cash accounting only watches the bank.",
+      "Accrual accounting matches the period. Cash accounting only watches the bank account.",
       "Know your financial year. Corporate tax follows it.",
       "Personal costs are not company expenses.",
     ],
@@ -466,7 +466,7 @@ export const lessonsA: Lesson[] = [
     minutes: 18,
     plainEnglish: [
       "The first week of a company is a small set of repeating entries. Shareholders pay capital into the new bank account. Someone may also lend the company money. The authority issues a licence invoice. You might pay a formation agent. You might pay a rent deposit before you have used any office. None of these is revenue.",
-      "Capital is a credit to equity and a debit to the bank. A shareholder loan is a credit to liabilities. A licence fee is an expense, and if you are VAT-registered and the VAT is recoverable it is split between the expense and input VAT. A refundable deposit is an asset. You expense rent only as you occupy the space. The amounts on real invoices are whatever the authority charged. The figures below are a classroom example, not a fee schedule.",
+      "Capital is a credit to equity and a debit to the bank account. A shareholder loan is a credit to liabilities. A licence fee is an expense, and if you are VAT-registered and the VAT is recoverable it is split between the expense and input VAT. A refundable deposit is an asset. You expense rent only as you occupy the space. The amounts on real invoices are whatever the authority charged. The figures below are a classroom example, not a fee schedule.",
     ],
     terminology: [
       { term: "Opening entry", definition: "The first journals that put the company on the books." },
@@ -475,9 +475,9 @@ export const lessonsA: Lesson[] = [
     ],
     whyItMatters: "If the opening entries are wrong, every later profit figure inherits the error. Formation month is also when people forget to register for corporate tax.",
     steps: [
-      { title: "Open the bank account in the company's name", detail: "Debit bank, credit share capital, for the amount that actually arrives." },
+      { title: "Open the bank account in the company's name", detail: "Debit the bank account, credit share capital, for the amount that actually arrives." },
       { title: "Record any shareholder loan on a separate line", detail: "Do not mix it into capital unless shares were issued for it." },
-      { title: "Split the licence invoice", detail: "Net fee to expense. VAT to input VAT if recoverable. Credit the bank or the payable." },
+      { title: "Split the licence invoice", detail: "Net fee to expense. VAT to input VAT if recoverable. Credit the bank account or the payable." },
       { title: "Put deposits in their own asset account", detail: "You will return to them when the lease ends." },
     ],
     scenario: {
@@ -498,20 +498,20 @@ export const lessonsA: Lesson[] = [
       caption: "Every row balances. Nothing here is sales.",
       headers: ["Story", "Debit", "Credit"],
       rows: [
-        ["Capital arrives", "Bank 200,000", "Share capital 200,000"],
-        ["Shareholder lends", "Bank 50,000", "Shareholder loan 50,000"],
-        ["Licence paid", "Expense 10,000 and VAT 500", "Bank 10,500"],
-        ["Refundable deposit", "Deposits 20,000", "Bank 20,000"],
+        ["Capital arrives", "Bank account 200,000", "Share capital 200,000"],
+        ["Shareholder lends", "Bank account 50,000", "Shareholder loan 50,000"],
+        ["Licence paid", "Expense 10,000 and VAT 500", "Bank account 10,500"],
+        ["Refundable deposit", "Deposits 20,000", "Bank account 20,000"],
       ],
     },
     exercise: {
       type: "journal",
       prompt: "The company receives AED 200,000 of share capital. Assign the debit and the credit.",
       lines: [
-        { account: "Bank", side: "debit", amountAed: 200000 },
+        { account: "Bank account", side: "debit", amountAed: 200000 },
         { account: "Share capital", side: "credit", amountAed: 200000 },
       ],
-      why: "Cash came in, so the bank is debited. The source is the owners, so equity is credited. It is not revenue.",
+      why: "Cash came in, so the bank account is debited. The source is the owners, so equity is credited. It is not revenue.",
     },
     mistakes: [
       { title: "Crediting revenue for capital", detail: "The first month looks wildly profitable and equity is understated." },
@@ -547,7 +547,7 @@ export const lessonsA: Lesson[] = [
     minutes: 20,
     plainEnglish: [
       "Every transaction has two sides because the dirham has to come from somewhere and go somewhere. The left side is the debit. The right side is the credit. For assets and expenses, a debit increases the account. For liabilities, equity and income, a credit increases the account. You do not need to memorise a poem. You need one sentence: debits equal credits, in every entry, in fils.",
-      "A journal is the diary of those entries. 'Paid the rent' is not a journal. 'Debit rent 18,000, debit input VAT 900, credit bank 18,900' is a journal. The simulator in this academy will reject an entry that does not balance. That is the same rule a proper ledger uses.",
+      "A journal is the diary of those entries. 'Paid the rent' is not a journal. 'Debit rent 18,000, debit input VAT 900, credit the bank account 18,900' is a journal. The simulator in this academy will reject an entry that does not balance. That is the same rule a proper ledger uses.",
     ],
     terminology: [
       { term: "Double entry", definition: "Every transaction is recorded with equal debits and credits." },
@@ -556,17 +556,17 @@ export const lessonsA: Lesson[] = [
     whyItMatters: "Single-entry lists, the kind people keep in a notes app, cannot produce a balance sheet. They also cannot show you that a VAT amount was posted to the wrong side.",
     steps: [
       { title: "Name the accounts that moved", detail: "Usually two, sometimes three when VAT is involved." },
-      { title: "Decide which one increased", detail: "Bank down is a credit to the bank. Expense up is a debit." },
+      { title: "Decide which one increased", detail: "When the bank account goes down, credit it. An expense going up is a debit." },
       { title: "Make the fils match", detail: "If they do not, you missed VAT, a discount, or a second account." },
     ],
     scenario: {
       title: "Rent for a Dubai office",
       place: "Dubai",
-      narrative: "Monthly rent is AED 18,000 plus 5% VAT, paid from the company bank. The company can recover the VAT.",
+      narrative: "Monthly rent is AED 18,000 plus 5% VAT, paid from the company bank account. The company can recover the VAT.",
       rows: [
         { label: "Debit rent", value: "AED 18,000" },
         { label: "Debit input VAT", value: "AED 900" },
-        { label: "Credit bank", value: "AED 18,900" },
+        { label: "Credit bank account", value: "AED 18,900" },
       ],
     },
     visual: {
@@ -588,21 +588,21 @@ export const lessonsA: Lesson[] = [
       lines: [
         { account: "Rent expense", side: "debit", amountAed: 18000 },
         { account: "Input VAT", side: "debit", amountAed: 900 },
-        { account: "Bank", side: "credit", amountAed: 18900 },
+        { account: "Bank account", side: "credit", amountAed: 18900 },
       ],
-      why: "The cost and the recoverable VAT are debits. The bank decreased, so it is credited. 18,000 + 900 = 18,900.",
+      why: "The cost and the recoverable VAT are debits. The bank account decreased, so it is credited. 18,000 + 900 = 18,900.",
     },
     mistakes: [
-      { title: "Debiting the bank when you pay", detail: "Paying reduces the bank. A payment is a credit to cash." },
+      { title: "Debiting the bank account when you pay", detail: "Paying reduces the bank account. A payment is a credit to that asset." },
       { title: "A one-line entry", detail: "The simulator will reject it. So will any real ledger." },
       { title: "Using plus and minus in a way you cannot explain later", detail: "Debit and credit are the language other accountants, and the FTA, expect." },
     ],
     quiz: [
       {
-        prompt: "You receive AED 10,000 of share capital. The bank is:",
+        prompt: "Shareholders pay AED 10,000 of share capital into the company's account. In the company's books, the bank account is:",
         choices: ["Credited", "Debited", "Not recorded"],
         answer: 1,
-        why: "The bank, an asset, increased.",
+        why: "Debited. Your bank account is an asset in your own books, and it went up. Share capital is credited.",
       },
       {
         prompt: "In that same entry, share capital is:",
@@ -625,7 +625,7 @@ export const lessonsA: Lesson[] = [
     difficulty: "beginner",
     minutes: 16,
     plainEnglish: [
-      "The journal is in date order. The ledger is the same information sorted by account, so you can see every movement on the bank, or on output VAT, without rereading the year. The chart of accounts is the list of those accounts. A small company needs a short list: bank, receivables, payables, VAT, stock, equipment, capital, loans, sales, and the main expenses. Add an account when a new kind of transaction appears. Do not add one for every supplier.",
+      "The journal is in date order. The ledger is the same information sorted by account, so you can see every movement on the bank account, or on output VAT, without rereading the year. The chart of accounts is the list of those accounts. A small company needs a short list: bank account, receivables, payables, VAT, stock, equipment, capital, loans, sales, and the main expenses. Add an account when a new kind of transaction appears. Do not add one for every supplier.",
       "The trial balance lists each account's remaining debit or credit. The two columns match. That proves you have not lost a fil in the arithmetic. It does not prove you put the rent in the right account. A balanced trial balance can still be wrong.",
     ],
     terminology: [
@@ -637,14 +637,14 @@ export const lessonsA: Lesson[] = [
     steps: [
       { title: "Post the journal into the accounts", detail: "Software does this if you coded the entry. Check the account you picked." },
       { title: "Print the trial balance before you believe a profit figure", detail: "If it does not balance, stop. Do not draft a return." },
-      { title: "Scan for odd balances", detail: "A credit balance on the bank means you are overdrawn or you have a backwards entry. Output VAT with a debit balance needs a story." },
+      { title: "Scan for odd balances", detail: "A credit balance on the bank account means you are overdrawn or you have a backwards entry. Output VAT with a debit balance needs a story." },
     ],
     scenario: {
       title: "A three-line trial balance",
       place: "Classroom",
       narrative: "After capital of AED 100,000 and rent of AED 5,000, the trial balance still matches. Profit is a loss of AED 5,000, and cash is AED 95,000.",
       rows: [
-        { label: "Bank debit", value: "AED 95,000" },
+        { label: "Bank account debit", value: "AED 95,000" },
         { label: "Rent debit", value: "AED 5,000" },
         { label: "Capital credit", value: "AED 100,000" },
       ],
@@ -655,7 +655,7 @@ export const lessonsA: Lesson[] = [
       caption: "Debits 100,000. Credits 100,000. The loss is the rent, still sitting in the debit column until you prepare the profit and loss.",
       headers: ["Account", "Debit", "Credit"],
       rows: [
-        ["Bank", "95,000", ""],
+        ["Bank account", "95,000", ""],
         ["Rent", "5,000", ""],
         ["Share capital", "", "100,000"],
         ["Totals", "100,000", "100,000"],
@@ -705,7 +705,7 @@ export const lessonsA: Lesson[] = [
     difficulty: "beginner",
     minutes: 18,
     plainEnglish: [
-      "Accounts receivable are unpaid customer invoices. When you invoice, you debit receivables and credit revenue and output VAT. When the customer pays, you debit the bank and credit receivables. You do not credit revenue again. Accounts payable are the mirror image for suppliers. Petty cash is a small box of notes. It is still an asset. A company credit card is usually a liability: you debit the expense when you swipe, and credit the card, then debit the card when you pay the bank.",
+      "Accounts receivable are unpaid customer invoices. When you invoice, you debit receivables and credit revenue and output VAT. When the customer pays, you debit the bank account and credit receivables. You do not credit revenue again. Accounts payable are the mirror image for suppliers. Petty cash is a small box of notes. It is still an asset. A company credit card is usually a liability: you debit the expense when you swipe, and credit the card, then debit the card when you pay it from the bank account.",
       "Shareholder transactions need their own accounts. Money in can be capital or a loan. Money out can be a repayment, a salary, a dividend, or a personal drawing. The document decides which. A WhatsApp message that says 'take it from the company' is not a document.",
     ],
     terminology: [
@@ -734,15 +734,15 @@ export const lessonsA: Lesson[] = [
       type: "flow",
       title: "Invoice to cash",
       caption: "Revenue happens at the invoice, in this accrual example. Cash happens at the receipt.",
-      steps: ["Issue tax invoice", "Debit receivable, credit revenue and VAT", "Customer pays", "Debit bank, credit receivable"],
+      steps: ["Issue tax invoice", "Debit receivable, credit revenue and VAT", "Customer pays", "Debit bank account, credit receivable"],
     },
     exercise: {
       type: "choice",
       prompt: "The customer pays the AED 52,500. Which entry is right?",
       choices: [
-        "Debit bank 52,500, credit revenue 52,500",
-        "Debit bank 52,500, credit accounts receivable 52,500",
-        "Debit revenue 52,500, credit bank 52,500",
+        "Debit bank account 52,500, credit revenue 52,500",
+        "Debit bank account 52,500, credit accounts receivable 52,500",
+        "Debit revenue 52,500, credit bank account 52,500",
       ],
       answer: 1,
       why: "The revenue was already recorded. Collection only swaps a receivable for cash.",
@@ -755,7 +755,7 @@ export const lessonsA: Lesson[] = [
     quiz: [
       {
         prompt: "Paying a supplier's old invoice:",
-        choices: ["Debits the expense again", "Debits accounts payable and credits the bank", "Credits revenue"],
+        choices: ["Debits the expense again", "Debits accounts payable and credits the bank account", "Credits revenue"],
         answer: 1,
         why: "The expense was recorded when you received the bill.",
       },
@@ -780,7 +780,7 @@ export const lessonsA: Lesson[] = [
     difficulty: "intermediate",
     minutes: 22,
     plainEnglish: [
-      "Month end is where bookkeeping becomes accounting. You accrue costs you have used but not been billed for. You move prepayments into expense as you use them. You depreciate equipment. You count stock, or you at least confirm that the cost of goods sold matches what left the warehouse. You reconcile the bank: the statement and the books will differ by cheques not yet cleared, by charges, and by errors. Those differences get entries or a list. They do not get ignored.",
+      "Month end is where bookkeeping becomes accounting. You accrue costs you have used but not been billed for. You move prepayments into expense as you use them. You depreciate equipment. You count stock, or you at least confirm that the cost of goods sold matches what left the warehouse. You reconcile the bank account: the statement and the books will differ by cheques not yet cleared, by charges, and by errors. Those differences get entries or a list. They do not get ignored.",
       "Correcting an error is a new entry, or a reversal plus the right entry. You do not delete history in a way you cannot explain. Opening balances of a new year are last year's closing balances. If last year was wrong, you correct it deliberately, with a note.",
     ],
     terminology: [
@@ -788,12 +788,12 @@ export const lessonsA: Lesson[] = [
       { term: "Prepayment", definition: "Cash paid for a future benefit." },
       { term: "Reconciliation", definition: "Explaining the difference between two records of the same thing." },
     ],
-    whyItMatters: "VAT and corporate tax both use period-end numbers. A bank that does not reconcile is also where fraud hides.",
+    whyItMatters: "VAT and corporate tax both use period-end numbers. A bank account that does not reconcile is also where fraud hides.",
     steps: [
       { title: "List unpaid costs that belong to this month", detail: "Utilities, freelance days, rent if the invoice is late. Debit the expense, credit accruals." },
       { title: "Depreciate", detail: "Debit depreciation, credit accumulated depreciation. Cash does not move." },
       { title: "Tie the stock", detail: "Purchases plus opening stock, minus closing stock, is the cost of goods in a simple system." },
-      { title: "Reconcile the bank to the fil", detail: "Post missing charges. List timing differences. A difference you cannot name is not finished." },
+      { title: "Reconcile the bank account to the fil", detail: "Post missing charges. List timing differences. A difference you cannot name is not finished." },
     ],
     scenario: {
       title: "31 March in a trading company",
@@ -822,14 +822,14 @@ export const lessonsA: Lesson[] = [
       ],
     },
     mistakes: [
-      { title: "Crediting the bank for depreciation", detail: "Depreciation is not a payment." },
+      { title: "Crediting the bank account for depreciation", detail: "Depreciation is not a payment." },
       { title: "Writing off all stock purchases", detail: "Unsold stock remains an asset." },
       { title: "Changing last month's figures without a reversing entry", detail: "You lose the audit trail. Reverse and repost." },
     ],
     quiz: [
       {
         prompt: "A bank charge on the statement that is missing from the books should be:",
-        choices: ["Ignored until next year", "Debited to bank charges and credited to the bank", "Added to share capital"],
+        choices: ["Ignored until next year", "Debited to bank charges and credited to the bank account", "Added to share capital"],
         answer: 1,
         why: "It is a real cost and a real reduction in cash.",
       },
@@ -842,7 +842,7 @@ export const lessonsA: Lesson[] = [
     ],
     takeaways: [
       "Month end records what belongs to the month, not only what was paid.",
-      "Depreciation and stock movements do not follow the bank.",
+      "Depreciation and stock movements do not follow the bank account.",
       "A reconciliation without a named difference is unfinished.",
     ],
     factIds: [],
@@ -1002,11 +1002,11 @@ export const lessonsA: Lesson[] = [
   {
     id: "m04-full-cycle",
     moduleId: "m04",
-    title: "From delivery to the bank: the full document cycle",
+    title: "From delivery to the bank account: the full document cycle",
     difficulty: "intermediate",
     minutes: 18,
     plainEnglish: [
-      "After the order comes delivery. A delivery note says the goods left you. A goods received note, the GRN, says the buyer counted them in. For services and events, the equivalent is a completion sign-off or a run sheet the client accepts. Then the tax invoice. Then the receipt, or the bank credit. A statement of account lists what is still open. The bank statement is the external proof of cash. Contracts set the price, the deposit and the cancellation terms. An expense claim is how an employee gets reimbursed, and it needs receipts. Customs documents, the declaration and the duty assessment, support an import.",
+      "After the order comes delivery. A delivery note says the goods left you. A goods received note, the GRN, says the buyer counted them in. For services and events, the equivalent is a completion sign-off or a run sheet the client accepts. Then the tax invoice. Then the receipt, or the credit on the bank statement. A statement of account lists what is still open. The bank statement is the external proof of cash. Contracts set the price, the deposit and the cancellation terms. An expense claim is how an employee gets reimbursed, and it needs receipts. Customs documents, the declaration and the duty assessment, support an import.",
       "The cycle is how you reconcile. Invoice without a delivery note is a question. Payment without an invoice is a question. A GRN without a supplier invoice is an accrual. None of these documents replace each other.",
     ],
     terminology: [

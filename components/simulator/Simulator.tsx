@@ -161,7 +161,7 @@ function Report({ report, company, mistakes, corrected }: { report: ReturnType<t
         <h3 className="font-display text-2xl">Does it tie?</h3>
         <p className="mt-2">Trial balance {report.trial.balanced ? "matches" : "does not match"}: {formatAed(report.trial.totalDebitFils)}.</p>
         <p>Balance sheet {report.sheet.balanced ? "ties" : `is out by ${formatAed(report.sheet.imbalanceFils)}`}.</p>
-        <p>Cash movement {formatAed(report.flow.netFils)}. The classified cash flow {report.flow.tiesToCash ? "agrees to the bank" : "does not agree"}.</p>
+        <p>Cash movement {formatAed(report.flow.netFils)}. The classified cash flow {report.flow.tiesToCash ? "agrees to the bank account" : "does not agree to the bank account"}.</p>
         <p className="mt-2 text-sm text-muted">Mistakes posted or rejected: {mistakes}. Corrections: {corrected}.</p>
       </div>
     </section>

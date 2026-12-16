@@ -78,22 +78,22 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "pay-the-rent",
     moduleId: "m03",
-    title: "Which side is the bank?",
+    title: "Which side is the bank account?",
     difficulty: "beginner",
-    intro: "You pay the office rent from the company bank.",
+    intro: "You pay the office rent from the company bank account.",
     start: "start",
     nodes: {
       start: {
         type: "choice",
-        prompt: "How does the bank move?",
+        prompt: "How does the bank account move?",
         scene: "The transfer has left the account.",
         choices: [
-          { id: "debit-bank", label: "Debit the bank, because money was spent", next: "bad", points: 0, consequence: "The bank balance goes up in the books while the real account goes down." },
-          { id: "credit-bank", label: "Credit the bank, debit the rent", next: "good", points: 2, consequence: "The asset falls. The cost rises. The entry balances." },
+          { id: "debit-bank", label: "Debit the bank account, because money was spent", next: "bad", points: 0, consequence: "The bank account balance goes up in the books while the real account goes down." },
+          { id: "credit-bank", label: "Credit the bank account, debit the rent", next: "good", points: 2, consequence: "The asset falls. The cost rises. The entry balances." },
         ],
       },
-      good: { type: "end", title: "The bank fell", debrief: "Paying cash is a credit to the bank. The best path debits rent, or the payable you are clearing, and credits the bank.", best: true },
-      bad: { type: "end", title: "The books went the wrong way", debrief: "A debit increases an asset. The bank is an asset, and it just decreased. Credit the bank.", best: false },
+      good: { type: "end", title: "The bank account fell", debrief: "Paying cash is a credit to the bank account. The best path debits rent, or the payable you are clearing, and credits the bank account.", best: true },
+      bad: { type: "end", title: "The books went the wrong way", debrief: "A debit increases an asset. The bank account is an asset, and it just decreased. Credit the bank account.", best: false },
     },
   },
   {
@@ -133,7 +133,7 @@ export const SCENARIOS: Scenario[] = [
         scene: "The bank app is open next to the sales list.",
         choices: [
           { id: "bank", label: "The bank balance. That is the profit", next: "bad", points: 0, consequence: "Unpaid invoices and unpaid bills are invisible." },
-          { id: "both", label: "Profit on the invoice basis, and a separate sentence about cash", next: "good", points: 2, consequence: "They can see earnings and still see the hole in the bank." },
+          { id: "both", label: "Profit on the invoice basis, and a separate sentence about cash", next: "good", points: 2, consequence: "They can see earnings and still see the hole in the bank account." },
         ],
       },
       good: { type: "end", title: "Two pictures", debrief: "The best path keeps profit and cash apart. The invoice can be revenue before the dirham arrives. Say both.", best: true },
@@ -181,9 +181,9 @@ export const SCENARIOS: Scenario[] = [
           { id: "delay", label: "Ask them to come back next quarter", next: "mid", points: 0, consequence: "The records were supposed to exist already." },
         ],
       },
-      good: { type: "end", title: "The return has a trail", debrief: "The best path is the documents behind the boxes: tax invoices with TRNs, import declarations, and the bank. A fresh spreadsheet is a map, not the file.", best: true },
+      good: { type: "end", title: "The return has a trail", debrief: "The best path is the documents behind the boxes: tax invoices with TRNs, import declarations, and the bank account lines. A fresh spreadsheet is a map, not the file.", best: true },
       bad: { type: "end", title: "The story has no paper", debrief: "Hand over the records the return was built from. Do not substitute a narrative.", best: false },
-      mid: { type: "end", title: "The file should already be there", debrief: "Delay does not create invoices. Gather the return, the tax invoices and the bank, and say what is missing.", best: false },
+      mid: { type: "end", title: "The file should already be there", debrief: "Delay does not create invoices. Gather the return, the tax invoices and the bank account lines, and say what is missing.", best: false },
     },
   },
   {

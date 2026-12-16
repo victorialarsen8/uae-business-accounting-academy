@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { facts, lessons, lessonsInModule, modules } from "@/lib/content/index";
+import { facts, lessons, lessonsInModule, modules, terms } from "@/lib/content/index";
+import { firstBankAccountParagraph } from "@/components/lesson/BankStatementNote";
 
 describe("regulatory facts", () => {
   it("gives every fact a source, dates and a scope", () => {
@@ -40,5 +42,16 @@ describe("lessons", () => {
         expect(question.answer).toBeLessThan(question.choices.length);
       }
     }
+    const debits = lessons.find((lesson) => lesson.id === "m03-debits-credits");
+    const capital = debits?.quiz.find((question) => question.prompt.includes("share capital"));
+    expect(capital?.prompt).toBe("Shareholders pay AED 10,000 of share capital into the company's account. In the company's books, the bank account is:");
+    expect(capital?.choices[capital.answer]).toBe("Debited");
+    expect(capital?.why).toBe("Debited. Your bank account is an asset in your own books, and it went up. Share capital is credited.");
+    expect(firstBankAccountParagraph(debits?.plainEnglish ?? [])).toBeGreaterThanOrEqual(0);
+    expect(terms.some((term) => term.term === "Bank (account)")).toBe(true);
+    const note = readFileSync("components/lesson/BankStatementNote.tsx", "utf8");
+    expect(note).toContain("Why does my bank statement say credit?");
+    expect(note).toContain("liability to the bank");
+    expect(readFileSync("components/lesson/LessonView.tsx", "utf8")).toContain("m03-debits-credits");
   });
 });
