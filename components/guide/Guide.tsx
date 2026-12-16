@@ -97,12 +97,14 @@ export function Guide({
   const fallback = compact ? `/characters/${DEFAULT_GUIDE_ID}/avatar.webp` : `/characters/${id}/present.webp`;
   const founderSharp = id === DEFAULT_GUIDE_ID && hasPose && !compact;
   const founderWidth = founderSharp ? FOUNDER_WIDTHS[pose] : undefined;
-  const srcSet = founderWidth
-    ? `/characters/${id}/${pose}.webp ${founderWidth[0]}w, /characters/${id}/${pose}@2x.webp ${founderWidth[1]}w`
-    : !compact && !hasPose
-      ? `/characters/${id}/present.webp 512w, /characters/${id}/present@2x.webp 1024w`
-      : undefined;
-  const sizes = srcSet ? (layout === "rail" ? "(max-width: 899px) 140px, 280px" : "112px") : undefined;
+  const srcSet = compact
+    ? `/characters/${id}/avatar.webp 192w, /characters/${id}/avatar@2x.webp 384w, /characters/${id}/avatar@3x.webp 576w`
+    : founderWidth
+      ? `/characters/${id}/${pose}.webp ${founderWidth[0]}w, /characters/${id}/${pose}@2x.webp ${founderWidth[1]}w`
+      : !hasPose
+        ? `/characters/${id}/present.webp 512w, /characters/${id}/present@2x.webp 1024w`
+        : undefined;
+  const sizes = compact ? "120px" : srcSet ? (layout === "rail" ? "(max-width: 899px) 140px, 280px" : "112px") : undefined;
   const motion = pose === "celebrate" ? "guide-celebrate" : pose === "complete" ? "guide-complete" : pose === "introduce" ? "guide-introduce" : pose === "think" ? "guide-think" : "guide-idle";
   const imageClass = layout === "rail"
     ? "guide-rail-figure"
