@@ -3,17 +3,19 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
-import { DEFAULT_GUIDE_ID, guideIdOrDefault, type GuidePose } from "@/lib/characters";
+import { DEFAULT_GUIDE_ID, GUIDE_CHARACTERS, guideIdOrDefault, type GuidePose } from "@/lib/characters";
 
 function GuideImage({
   preferred,
   fallback,
+  srcSet,
   className,
   width,
   height,
 }: {
   preferred: string;
   fallback: string;
+  srcSet?: string;
   className: string;
   width: number;
   height: number;
@@ -26,10 +28,12 @@ function GuideImage({
       width={width}
       height={height}
       unoptimized
+      loading="lazy"
+      {...(src === preferred && srcSet ? { srcSet } : {})}
       className={className}
       onError={() => {
         if (src !== fallback) setSrc(fallback);
-        else if (src !== `/characters/${DEFAULT_GUIDE_ID}/base.webp`) setSrc(`/characters/${DEFAULT_GUIDE_ID}/base.webp`);
+        else if (!src.endsWith(`/characters/${DEFAULT_GUIDE_ID}/base.webp`)) setSrc(`/characters/${DEFAULT_GUIDE_ID}/base.webp`);
       }}
     />
   );
@@ -50,9 +54,18 @@ export function Guide({
 }) {
   const { data } = useAcademy();
   const id = guideIdOrDefault(data.guideId);
+  const character = GUIDE_CHARACTERS.find((item) => item.id === id);
   const compact = size === "avatar" || layout === "hint";
-  const preferred = compact ? `/characters/${id}/avatar.webp` : `/characters/${id}/${pose}.webp`;
-  const fallback = compact ? `/characters/${DEFAULT_GUIDE_ID}/avatar.webp` : `/characters/${id}/base.webp`;
+  const hasPose = Boolean(character?.poses.includes(pose));
+  const preferred = compact
+    ? `/characters/${id}/avatar.webp`
+    : hasPose
+      ? `/characters/${id}/${pose}.webp`
+      : `/characters/${id}/present.webp`;
+  const fallback = compact ? `/characters/${DEFAULT_GUIDE_ID}/avatar.webp` : `/characters/${id}/present.webp`;
+  const srcSet = !compact && !hasPose
+    ? `/characters/${id}/present.webp 512w, /characters/${id}/present@2x.webp 1024w`
+    : undefined;
   const motion = pose === "celebrate" ? "guide-celebrate" : pose === "complete" ? "guide-complete" : pose === "introduce" ? "guide-introduce" : pose === "think" ? "guide-think" : "guide-idle";
   const imageClass = layout === "rail"
     ? "guide-rail-figure"
@@ -66,7 +79,8 @@ export function Guide({
       <GuideImage
         key={preferred}
         preferred={preferred}
-        fallback={fallback}
+        fallback={fallback === preferred ? `/characters/${DEFAULT_GUIDE_ID}/base.webp` : fallback}
+        srcSet={srcSet}
         width={compact ? 96 : 160}
         height={compact ? 115 : 400}
         className={imageClass}

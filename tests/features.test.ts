@@ -220,7 +220,10 @@ describe("levels, listen, stories and missions", () => {
     expect(readFileSync("components/brand/BrandLockup.tsx", "utf8")).toContain("UAE Business Accounting Academy");
     const lockup = readFileSync("components/brand/BrandLockup.tsx", "utf8");
     expect(lockup.indexOf("The Financial Founder")).toBeLessThan(lockup.indexOf("UAE Business Accounting Academy"));
-    expect(GUIDE_CHARACTERS.map((character) => character.id)).toEqual([DEFAULT_GUIDE_ID]);
+    expect(GUIDE_CHARACTERS[0].id).toBe(DEFAULT_GUIDE_ID);
+    expect(GUIDE_CHARACTERS).toHaveLength(13);
+    expect(GUIDE_CHARACTERS.find((character) => character.id === "male-kandura")?.label).toBe("White kandura");
+    expect(GUIDE_CHARACTERS.find((character) => character.id === "female-hijab")?.poses).toEqual(["present"]);
     expect(GUIDE_CHARACTERS[0].poses).toEqual(["introduce", "teach", "calculate", "celebrate", "think", "complete"]);
     expect(sanitizeAcademyData({ guideId: "founder-default" }).guideId).toBe("founder-default");
     expect(sanitizeAcademyData({ guideId: "../nope" }).guideId).toBeUndefined();

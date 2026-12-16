@@ -12,7 +12,7 @@ export function GuidePicker({ prompt = false }: { prompt?: boolean }) {
   return (
     <section className="panel p-5" aria-labelledby="choose-guide">
       <h2 id="choose-guide" className="font-display text-3xl">Choose your guide</h2>
-      <p className="mt-2 text-sm leading-6 text-muted">The guide walks the lessons with you. More guides can be added later.</p>
+      <p className="mt-2 text-sm leading-6 text-muted">The guide walks the lessons with you. Pick the one you want beside the lessons and in the chat.</p>
       <div className="mt-4 flex flex-wrap gap-3" role="listbox" aria-label="Guides">
         {GUIDE_CHARACTERS.map((character) => {
           const active = selected === character.id && Boolean(data.guideId);
@@ -25,11 +25,8 @@ export function GuidePicker({ prompt = false }: { prompt?: boolean }) {
               className={`flex items-center gap-3 rounded-2xl border px-3 py-2 text-left ${active || (!data.guideId && character.id === selected) ? "border-[#6e1d2b] bg-[#6e1d2b] text-[#fbf7f0]" : "border-line"}`}
               onClick={() => update((current) => ({ ...current, guideId: character.id }))}
             >
-              <Image src={character.thumbnail} alt="" width={96} height={115} unoptimized className="h-14 w-14 rounded-full object-cover object-top" />
-              <span>
-                <span className="block text-sm font-medium">{character.label}</span>
-                <span className={`block text-xs ${active ? "text-[#f3eee4]" : "text-muted"}`}>{character.gender}</span>
-              </span>
+              <Image src={character.thumbnail} alt="" width={96} height={115} unoptimized loading="lazy" className="h-14 w-14 rounded-full object-cover object-top" />
+              <span className="block text-sm font-medium">{character.label}</span>
             </button>
           );
         })}
