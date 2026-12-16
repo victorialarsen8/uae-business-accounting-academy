@@ -1,6 +1,6 @@
-# UAE Business Accounting Academy
+# The Financial Founder
 
-An educational web app for owners and directors who are new to accounting, with Dubai and Ras Al Khaimah examples and AED as the working currency.
+An educational web app for business owners, founders, finance staff and students across the UAE. It teaches UAE business accounting, VAT and corporate tax, with worked examples from Dubai and Ras Al Khaimah and AED as the working currency.
 
 It is not tax, legal, or audit advice. Certificates are not accredited. The VAT practice screen does not connect to EmaraTax and does not submit anything.
 

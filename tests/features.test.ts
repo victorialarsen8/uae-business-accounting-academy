@@ -153,6 +153,10 @@ describe("levels, listen, stories and missions", () => {
     expect(navActive("/learn/m01", "/learn")).toBe(true);
     expect(navActive("/dashboard", "/")).toBe(false);
     expect(navActive("/", "/")).toBe(true);
+    const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8")) as { name: string; short_name: string };
+    expect(manifest.name).toBe("The Financial Founder");
+    expect(manifest.short_name).toBe("Financial Founder");
+    expect(readFileSync("app/layout.tsx", "utf8")).toContain('title: "Financial Founder"');
   });
 
   it("points at the next lesson and keeps the gold cue finite", () => {

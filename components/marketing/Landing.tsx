@@ -50,7 +50,7 @@ export function Landing() {
       <header className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
         <Link href="/" className="flex items-center gap-3">
           <Image src="/brand/mark.webp" alt="" width={44} height={44} unoptimized className="h-11 w-11 rounded-xl" />
-          <span className="font-display text-lg leading-tight">UAE Business Accounting Academy</span>
+          <span className="leading-tight"><span className="block text-[0.65rem] tracking-[0.16em] text-gold uppercase">UAE business accounting academy</span><span className="font-display text-lg">The Financial Founder</span></span>
         </Link>
         <nav className="flex items-center gap-3 text-sm">
           <Link href="/start" className="hidden sm:inline">Start here</Link>
@@ -61,8 +61,9 @@ export function Landing() {
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-8 pb-16 md:grid-cols-[1.1fr_0.9fr] md:pt-16">
           <div>
-            <p className="text-xs tracking-[0.22em] text-gold uppercase">United Arab Emirates</p>
-            <h1 className="font-display mt-3 text-5xl leading-none md:text-7xl">Learn the books behind a UAE business.</h1>
+            <p className="text-xs tracking-[0.22em] text-gold uppercase">UAE business accounting academy</p>
+            <h1 className="font-display mt-3 text-5xl leading-none md:text-7xl">The Financial Founder</h1>
+            <p className="font-display mt-4 text-3xl leading-tight md:text-4xl">Learn the books behind a UAE business.</p>
             <p className="mt-5 max-w-xl text-lg leading-8 text-muted">Accounting, VAT and corporate tax, taught interactively for business owners, founders, finance staff and students across the UAE. In dirhams. Educational, not a filing.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {returning ? (
@@ -73,7 +74,7 @@ export function Landing() {
               <Link href={returning ? "/start" : "/sign-in"} className="rounded-full border border-line px-5 py-3 text-sm">{returning ? "Start learning" : "Sign in"}</Link>
             </div>
           </div>
-          <Image src="/brand/mark.webp" alt="Academy mark: a gold ledger check on burgundy" width={420} height={420} unoptimized priority className="mx-auto h-auto w-64 md:w-full md:max-w-md" />
+          <Image src="/brand/mark.webp" alt="The Financial Founder mark" width={420} height={420} unoptimized priority className="mx-auto h-auto w-64 md:w-full md:max-w-md" />
         </section>
 
         <Reveal>

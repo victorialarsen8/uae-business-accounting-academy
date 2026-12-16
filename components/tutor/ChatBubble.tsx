@@ -72,7 +72,7 @@ export function ChatBubble() {
     return (
       <button
         type="button"
-        aria-label="Open the tutor chat"
+        aria-label="Open The Financial Founder chat"
         className="fixed right-4 bottom-24 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[#6e1d2b] text-[#fbf7f0] shadow-lg md:bottom-8"
         onClick={() => { setOpen(true); setMinimised(false); }}
       >
@@ -86,7 +86,7 @@ export function ChatBubble() {
   if (minimised) {
     return (
       <button type="button" className="fixed right-4 bottom-24 z-30 rounded-full border border-line bg-paper px-4 py-2 text-sm shadow-lg md:bottom-8" onClick={() => setMinimised(false)}>
-        Tutor
+        The Financial Founder
       </button>
     );
   }
@@ -95,13 +95,13 @@ export function ChatBubble() {
     <div
       ref={panelRef}
       role="dialog"
-      aria-label="Tutor chat"
+      aria-label="The Financial Founder chat"
       aria-modal="true"
       onKeyDown={onKeyDown}
       className="fixed inset-x-0 bottom-0 z-30 flex max-h-[70vh] flex-col rounded-t-3xl border border-line bg-paper shadow-2xl md:inset-x-auto md:right-4 md:bottom-8 md:w-96 md:rounded-3xl"
     >
       <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <p className="min-w-0 flex-1 truncate text-sm">Ask about {page.title}</p>
+        <p className="min-w-0 flex-1 truncate text-sm"><span className="block text-[0.65rem] tracking-[0.14em] text-gold uppercase">The Financial Founder</span>Ask about {page.title}</p>
         <button type="button" className="text-sm text-muted" onClick={() => setMinimised(true)}>Minimise</button>
         <button type="button" className="text-sm" aria-label="Close tutor chat" onClick={() => { setOpen(false); setMinimised(false); }}>Close</button>
       </div>

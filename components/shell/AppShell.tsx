@@ -46,8 +46,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <Link href="/" className="flex items-start gap-3">
             <Image src="/brand/mark.webp" alt="" width={48} height={48} unoptimized className="mt-0.5 h-12 w-12 shrink-0 rounded-lg" />
             <span>
-              <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">United Arab Emirates</p>
-              <p className="font-display mt-1 text-[1.35rem] leading-tight text-ink">UAE Business Accounting Academy</p>
+              <p className="text-[0.68rem] tracking-[0.22em] text-gold uppercase">UAE business accounting academy</p>
+              <p className="font-display mt-1 text-[1.35rem] leading-tight text-ink">The Financial Founder</p>
             </span>
           </Link>
           <div className="gold-rule my-4" />
@@ -72,7 +72,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-bg/90 px-4 py-3 backdrop-blur md:px-8">
-          <Link href="/" className="shrink-0 lg:hidden" aria-label="UAE Business Accounting Academy">
+          <Link href="/" className="shrink-0 lg:hidden" aria-label="The Financial Founder">
             <Image src="/brand/mark.webp" alt="" width={36} height={36} unoptimized className="h-9 w-9 rounded-md" />
           </Link>
           <button type="button" className="rounded-full border border-line px-3 py-1 text-sm lg:hidden" onClick={() => setOpen(true)}>

@@ -40,8 +40,8 @@ export function tutorPageContext(pathname: string): TutorPageContext {
     }
   }
   return {
-    title: "UAE Business Accounting Academy",
-    excerpt: "The student is browsing the academy, not a single lesson.",
+    title: "The Financial Founder",
+    excerpt: "The student is browsing The Financial Founder, a UAE business accounting academy, not a single lesson.",
     starters: [
       "Where should a new learner start?",
       "What is VAT at 5%, in plain words?",

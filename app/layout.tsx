@@ -11,14 +11,15 @@ const display = Cormorant_Garamond({
   variable: "--font-display",
 });
 
-const title = "UAE Business Accounting Academy";
-const description = "A practical academy in UAE accounting, VAT and corporate tax for owners and directors. Educational, not tax advice.";
+const title = "The Financial Founder";
+const description = "Learn UAE business accounting, VAT and corporate tax. Educational, not tax advice.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://uae-business-accounting-academy.vercel.app"),
   title,
   description,
   applicationName: title,
+  appleWebApp: { capable: true, title: "Financial Founder" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     description,
     siteName: title,
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "UAE Business Accounting Academy" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "The Financial Founder" }],
   },
   twitter: {
     card: "summary_large_image",

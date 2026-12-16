@@ -37,6 +37,7 @@ export function Tutor() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 pb-16">
+      <p className="text-xs tracking-[0.18em] text-gold uppercase">The Financial Founder</p>
       <h1 className="font-display text-5xl">AI Accounting Tutor</h1>
       <p className="text-sm leading-7 text-muted">When Workers AI is configured, answers are grounded in the lessons and the fact cards. Otherwise the tutor searches the course and still answers. Signed-in learners get a larger daily allowance. Nothing here is filed with the FTA.</p>
       <div className="space-y-3">

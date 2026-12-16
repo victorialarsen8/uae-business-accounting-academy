@@ -41,7 +41,7 @@ export async function composeTutorReply(input: {
   }
 
   const system = [
-    "You teach inside the UAE Business Accounting Academy.",
+    "You teach inside The Financial Founder, a UAE business accounting academy.",
     `Begin every answer with this exact sentence: "${OPENING}"`,
     "Write short, friendly answers in plain language. Define any accounting word you use, in the same sentence.",
     "Where a small everyday UAE example helps, use AED. Do not invent a tax rate, threshold, deadline or penalty.",

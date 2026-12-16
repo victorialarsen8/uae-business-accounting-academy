@@ -31,7 +31,7 @@ export async function renderTemplate(id: string): Promise<{ body: Uint8Array; fi
 
 async function workbookFor(meta: TemplateMeta): Promise<Uint8Array> {
   const workbook = new ExcelJS.Workbook();
-  workbook.creator = "UAE Business Accounting Academy";
+  workbook.creator = "The Financial Founder";
   const sheet = workbook.addWorksheet(meta.title.slice(0, 31));
   const headers = columnsFor(meta.id);
   sheet.addRow([meta.title]);
@@ -113,7 +113,7 @@ async function pdfFor(meta: TemplateMeta): Promise<Uint8Array> {
   const bold = await pdf.embedFont(StandardFonts.HelveticaBold);
   page.drawRectangle({ x: 0, y: 780, width: 595, height: 62, color: rgb(0.43, 0.11, 0.17) });
   page.drawText(meta.title.toUpperCase(), { x: 40, y: 804, size: 18, font: bold, color: rgb(0.98, 0.96, 0.93) });
-  page.drawText("SAMPLE — UAE Business Accounting Academy — not a live document", {
+  page.drawText("SAMPLE — The Financial Founder — not a live document", {
     x: 40,
     y: 786,
     size: 9,

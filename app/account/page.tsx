@@ -44,7 +44,7 @@ export default function AccountPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
-      <p className="text-xs tracking-[0.18em] text-gold uppercase">Account</p>
+      <p className="text-xs tracking-[0.18em] text-gold uppercase">The Financial Founder</p>
       <h1 className="font-display text-5xl">{user ? user.name : "Your settings"}</h1>
       <p className="leading-7 text-muted">{user ? `${user.email}. Progress follows this account.` : "You are browsing as a guest. Progress and the completion colour stay in this browser until you sign in."}</p>
       {user ? null : <p><Link className="text-gold" href="/sign-in">Sign in</Link> or <Link className="text-gold" href="/sign-up">create an account</Link>.</p>}
