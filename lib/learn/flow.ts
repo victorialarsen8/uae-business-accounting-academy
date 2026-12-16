@@ -53,3 +53,16 @@ export function lessonCanComplete(quizCount: number, answered: boolean): boolean
 export function lessonStepLabel(step: number, total = LESSON_STEP_COUNT): string {
   return `Step ${step + 1} of ${total}`;
 }
+
+export function lessonStepPercent(stepIndex: number, total: number, begun: boolean, complete: boolean): number {
+  if (total <= 0) return 0;
+  if (complete) return 100;
+  if (!begun) return 0;
+  return Math.round(((stepIndex + 1) / total) * 100);
+}
+
+export function lessonStepCaption(stepIndex: number, total: number, begun: boolean, complete: boolean): string {
+  const percent = lessonStepPercent(stepIndex, total, begun, complete);
+  if (complete) return `Lesson complete · ${percent}%`;
+  return `Step ${begun ? stepIndex + 1 : 0} of ${total} · ${percent}%`;
+}

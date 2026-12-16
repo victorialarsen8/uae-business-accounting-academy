@@ -18,7 +18,9 @@ import { LESSON_STEP_COUNT, lessonCanComplete, lessonStepLabel } from "@/lib/lea
 import type { GuidePose } from "@/lib/characters";
 import { lessonObjectives, whyLine } from "@/lib/learn/intro";
 import { difficultyLabel } from "@/lib/paths";
-import { lessonDone } from "@/lib/progress";
+import { courseLessonProgress, lessonDone, moduleLessonProgress } from "@/lib/progress";
+import { ProgressBar } from "@/components/progress/ProgressBar";
+import { useReportLessonStep } from "@/components/progress/lessonStep";
 import { prefersReducedMotion, revealTarget } from "@/lib/scroll";
 import type { Lesson, LessonExercise, QuizQuestion } from "@/lib/content/types";
 
@@ -69,6 +71,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
   const bookmarked = data.bookmarks.includes(lesson.id);
   const note = data.notes[lesson.id] ?? "";
   const following = nextLesson(lesson);
+  const moduleProgress = course ? moduleLessonProgress(data, course.id) : null;
+  const courseProgress = courseLessonProgress(data);
+  useReportLessonStep({ step, total: LESSON_STEP_COUNT, begun, complete: recorded });
 
   return (
     <div className="lesson-stage">
@@ -78,7 +83,15 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
     <article className="mx-auto min-w-0 max-w-3xl space-y-8 pb-28 md:pb-0">
       <header className={`rounded-3xl p-1 ${justDone ? "just-done" : ""}`} style={doneCardStyle(finished, data.completionColor)}>
         <p className="text-sm"><Link className="text-gold" href={course ? `/learn/${course.id}` : "/learn"}>{course ? `Back to ${course.title}` : "Back to lessons"}</Link></p>
-        <p className="mt-3 text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
+        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
+          {moduleProgress && course ? (
+            <div className="w-full max-w-xs space-y-2">
+              <ProgressBar percent={moduleProgress.percent} label={`Module ${course.number}: ${moduleProgress.done} of ${moduleProgress.total} lessons · ${moduleProgress.percent}%`} color={data.completionColor} />
+              <p className="text-xs text-muted">Course: {courseProgress.done} of {courseProgress.total} lessons · {courseProgress.percent}%</p>
+            </div>
+          ) : null}
+        </div>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-line px-2 py-0.5 text-xs">{difficultyLabel(lesson.difficulty)}</span>
           {recorded || finished ? <DoneMark color={data.completionColor} /> : null}
@@ -110,7 +123,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
 
       {!begun ? (
         <div className="flex flex-wrap items-center gap-3">
-          <p className="lesson-hint items-center gap-2 text-sm"><Guide layout="hint" pose={pose} /><span>{say}</span></p>
+          <div className="lesson-hint"><Guide layout="hint" pose={pose} say={say} /></div>
           <NextCue cueKey={`start-${lesson.id}`}>
             <button type="button" className={primaryClass} onClick={() => setBegun(true)}>Start lesson</button>
           </NextCue>

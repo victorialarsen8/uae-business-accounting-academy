@@ -7,7 +7,8 @@ import { LevelProgress } from "@/components/learn/LevelProgress";
 import { StartHere } from "@/components/learn/StartHere";
 import { AUDIENCE_LINE } from "@/lib/brand";
 import { lessons, modules } from "@/lib/content/index";
-import { completionRatio, levelName, moduleDone, moduleProgress, quizAverage, recommendedLesson, strengthsAndGaps } from "@/lib/progress";
+import { ProgressBar } from "@/components/progress/ProgressBar";
+import { completionRatio, levelName, moduleDone, moduleLessonProgress, quizAverage, recommendedLesson, strengthsAndGaps } from "@/lib/progress";
 
 export function Dashboard() {
   const { data } = useAcademy();
@@ -54,13 +55,16 @@ export function Dashboard() {
 
       <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {modules.map((module) => {
-          const progress = moduleProgress(data, module.id);
+          const progress = moduleLessonProgress(data, module.id);
           const done = moduleDone(data, module.id);
           return (
             <Link key={module.id} href={`/learn/${module.id}`} className="panel p-4" style={doneCardStyle(done, data.completionColor)}>
               <p className="text-xs text-gold">{String(module.number).padStart(2, "0")}</p>
               <p className="mt-1 font-medium">{module.title}</p>
-              <p className="mt-2 text-sm text-muted">{progress.done}/{progress.total} lessons · {module.level}</p>
+              <div className="mt-2">
+                <ProgressBar percent={progress.percent} label={`${progress.done} of ${progress.total} lessons · ${progress.percent}%`} color={data.completionColor} size="slim" />
+              </div>
+              <p className="mt-2 text-sm text-muted">{module.level}</p>
               {done ? <div className="mt-2"><DoneMark color={data.completionColor} label="Module complete" /></div> : null}
             </Link>
           );

@@ -73,19 +73,34 @@ export function Guide({
       ? "h-14 w-14 rounded-full object-cover object-top"
       : "h-auto w-28";
 
+  const image = (
+    <GuideImage
+      key={preferred}
+      preferred={preferred}
+      fallback={fallback === preferred ? `/characters/${DEFAULT_GUIDE_ID}/base.webp` : fallback}
+      srcSet={srcSet}
+      width={compact ? 96 : 160}
+      height={compact ? 115 : 400}
+      className={imageClass}
+    />
+  );
+  const bubble = say ? <figcaption className={`guide-say ${layout === "rail" ? "guide-say-rail" : compact ? "guide-say-hint" : ""}`}>{say}</figcaption> : null;
+
+  if (layout === "rail") {
+    return (
+      <figure className={`guide ${motion} guide-rail ${className}`}>
+        <div className="guide-rail-anchor">
+          {bubble}
+          {image}
+        </div>
+      </figure>
+    );
+  }
+
   return (
-    <figure className={`guide ${motion} ${layout === "rail" ? "guide-rail" : ""} ${compact ? "guide-avatar" : ""} ${className}`}>
-      {layout === "rail" && say ? <figcaption className="guide-say guide-say-left">{say}</figcaption> : null}
-      <GuideImage
-        key={preferred}
-        preferred={preferred}
-        fallback={fallback === preferred ? `/characters/${DEFAULT_GUIDE_ID}/base.webp` : fallback}
-        srcSet={srcSet}
-        width={compact ? 96 : 160}
-        height={compact ? 115 : 400}
-        className={imageClass}
-      />
-      {layout !== "rail" && say ? <figcaption className="guide-say">{say}</figcaption> : null}
+    <figure className={`guide ${motion} ${compact ? "guide-avatar guide-hint" : ""} ${className}`}>
+      {image}
+      {bubble}
     </figure>
   );
 }

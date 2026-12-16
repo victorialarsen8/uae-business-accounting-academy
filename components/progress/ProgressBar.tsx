@@ -10,6 +10,7 @@ export function ProgressBar({
   size = "md",
   labelId,
   showLabel = true,
+  variant = "course",
 }: {
   percent: number;
   label: string;
@@ -17,6 +18,7 @@ export function ProgressBar({
   size?: "slim" | "md" | "lg";
   labelId?: string;
   showLabel?: boolean;
+  variant?: "course" | "step";
 }) {
   const autoId = useId();
   const id = labelId ?? autoId;
@@ -32,9 +34,9 @@ export function ProgressBar({
         aria-valuemax={100}
         aria-valuenow={clamped}
         aria-valuetext={label}
-        className={`progress-track ${height}`}
+        className={`progress-track ${height} ${variant === "step" ? "progress-track-step" : ""}`}
       >
-        <div className={`progress-fill ${height}`} style={{ width: `${clamped}%`, background: normalizeCompletionColor(color) }} />
+        <div className={`progress-fill ${height} ${variant === "step" ? "progress-fill-step" : ""}`} style={{ width: `${clamped}%`, background: variant === "step" ? undefined : normalizeCompletionColor(color) }} />
       </div>
     </div>
   );

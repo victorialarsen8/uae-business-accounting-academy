@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_LINE, OWNER_NAME } from "@/lib/brand";
 import { DEFAULT_GUIDE_ID, GUIDE_CHARACTERS } from "@/lib/characters";
 import { sanitizeAcademyData } from "@/lib/progress/sync";
-import { courseAction, lessonCanComplete, lessonStepLabel, moduleAction } from "@/lib/learn/flow";
+import { courseAction, lessonCanComplete, lessonStepCaption, lessonStepLabel, lessonStepPercent, moduleAction } from "@/lib/learn/flow";
 import { scrollBehavior } from "@/lib/scroll";
 import { accountStartLabel, emptyProgressCopy, firstLessonMinutes, formatPathTime, postAuthPath } from "@/lib/welcome";
 import { questionsLeft } from "@/lib/tutor/allowance";
@@ -258,6 +258,8 @@ describe("levels, listen, stories and missions", () => {
     expect(emptyProgressCopy()).toContain("16 minutes");
     expect(readFileSync("app/account/page.tsx", "utf8")).toContain("Settings");
     expect(readFileSync("components/auth/AuthCard.tsx", "utf8")).toContain("postAuthPath");
+    expect(lessonStepPercent(1, 5, true, false)).toBe(40);
+    expect(lessonStepCaption(1, 5, true, false)).toBe("Step 2 of 5 · 40%");
     expect(scrollBehavior(true)).toBe("auto");
     expect(scrollBehavior(false)).toBe("smooth");
     expect(readFileSync("app/globals.css", "utf8")).toContain("scroll-margin-top: 4.75rem");

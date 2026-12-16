@@ -1,11 +1,18 @@
 import { lessons, lessonsInModule, modules } from "@/lib/content/index";
 import type { AcademyData } from "@/lib/storage/types";
 
-export function courseLessonProgress(data: AcademyData): { done: number; total: number; percent: number } {
-  const total = lessons.length;
-  const done = lessons.filter((lesson) => lessonDone(data, lesson.id)).length;
+export function countedProgress(done: number, total: number): { done: number; total: number; percent: number } {
   const percent = total === 0 ? 0 : Math.round((done / total) * 100);
   return { done, total, percent };
+}
+
+export function courseLessonProgress(data: AcademyData): { done: number; total: number; percent: number } {
+  return countedProgress(lessons.filter((lesson) => lessonDone(data, lesson.id)).length, lessons.length);
+}
+
+export function moduleLessonProgress(data: AcademyData, moduleId: string): { done: number; total: number; percent: number } {
+  const items = lessonsInModule(moduleId);
+  return countedProgress(items.filter((lesson) => lessonDone(data, lesson.id)).length, items.length);
 }
 
 export function completionRatio(data: AcademyData): number {

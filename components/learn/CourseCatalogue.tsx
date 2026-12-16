@@ -11,7 +11,7 @@ import { isNextLesson } from "@/lib/guidance";
 import { moduleMinutes } from "@/lib/learn/intro";
 import { courseSizeLabel } from "@/lib/learn/outline";
 import { PATHS, difficultyLabel } from "@/lib/paths";
-import { courseLessonProgress, lessonDone, moduleDone, recommendedLesson } from "@/lib/progress";
+import { courseLessonProgress, lessonDone, moduleDone, moduleLessonProgress, recommendedLesson } from "@/lib/progress";
 
 const FILTERS = ["all", "beginner", "intermediate", "advanced"] as const;
 
@@ -69,6 +69,7 @@ export function CourseCatalogue() {
           if (items.length === 0) return null;
           const done = moduleDone(data, module.id);
           const open = openIds.includes(module.id);
+          const bar = moduleLessonProgress(data, module.id);
           return (
             <section key={module.id} className="panel p-5" style={doneCardStyle(done, color)}>
               <h2 className="font-display text-3xl">
@@ -80,6 +81,9 @@ export function CourseCatalogue() {
                   </span>
                 </button>
               </h2>
+              <div className="mt-3 max-w-sm">
+                <ProgressBar percent={bar.percent} label={`${bar.done} of ${bar.total} lessons · ${bar.percent}%`} color={color} size="slim" />
+              </div>
               {open ? (
                 <>
                   <p className="mt-2 leading-7">{module.summary}</p>

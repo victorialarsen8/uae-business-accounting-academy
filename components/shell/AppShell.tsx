@@ -10,6 +10,7 @@ import { OWNER_LINE } from "@/lib/brand";
 import { isLandingPath } from "@/lib/routes";
 import { NAV, navActive } from "@/components/shell/nav";
 import { courseSizeShort } from "@/lib/learn/outline";
+import { LessonHeaderProgress } from "@/components/progress/LessonHeaderProgress";
 import { BrandLockup } from "@/components/brand/BrandLockup";
 import { ChatBubble } from "@/components/tutor/ChatBubble";
 
@@ -75,7 +76,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line bg-bg/90 px-4 py-3 backdrop-blur md:px-8">
+        <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
+          <div className="flex items-center gap-3 px-4 py-3 md:px-8">
           <Link href="/" className="flex min-w-0 shrink items-center gap-2 lg:hidden" aria-label="The Financial Founder">
             <Image src="/brand/mark.webp" alt="" width={36} height={36} unoptimized className="h-9 w-9 shrink-0 rounded-md" />
             <span className="hidden min-[420px]:block"><BrandLockup variant="compact" /></span>
@@ -90,6 +92,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <button type="button" className="rounded-full border border-line px-3 py-1 text-sm" onClick={cycleTheme}>
             {data.theme === "dark" ? "Dark" : data.theme === "light" ? "Light" : "Auto"}
           </button>
+          </div>
+          <LessonHeaderProgress />
         </header>
         <main className="px-4 py-6 md:px-8 md:py-8">{children}</main>
         <footer className="px-4 pb-8 text-xs leading-5 text-muted md:px-8">
