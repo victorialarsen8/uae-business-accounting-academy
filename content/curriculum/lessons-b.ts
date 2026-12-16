@@ -402,7 +402,7 @@ export const lessonsB: Lesson[] = [
     scenario: {
       title: "A foreign designer",
       place: "Dubai",
-      narrative: "Lumen & Co pays a foreign designer AED 30,000 for a service used entirely for its taxable events. The foreign designer is not UAE-registered. The company reverse charges 5%, AED 1,500, as output VAT and, because the cost is for taxable supplies, recovers AED 1,500 as input VAT.",
+      narrative: "A retail shop pays a foreign designer AED 30,000 for packaging used entirely on its taxable goods. The designer is not UAE-registered. The shop reverse charges 5%, AED 1,500, as output VAT and, because the cost is for taxable supplies, recovers AED 1,500 as input VAT.",
       rows: [
         { label: "Net cost", value: "AED 30,000" },
         { label: "Output VAT (reverse charge)", value: "AED 1,500" },

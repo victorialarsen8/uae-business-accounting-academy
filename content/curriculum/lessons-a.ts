@@ -25,11 +25,11 @@ export const lessonsA: Lesson[] = [
     scenario: {
       title: "Lumen & Co's first month",
       place: "Dubai mainland",
-      narrative: "A new events company has a busy calendar and a messy inbox. The founder thinks the month was profitable because the bank balance rose. The accountant asks for invoices, not the bank app. The rise was a client deposit for a show that has not happened.",
+      narrative: "A new café has a busy week and a messy inbox. The founder thinks the month was profitable because the company bank account balance rose. The accountant asks for invoices, not the bank app. The rise was a customer deposit for a catering job that has not happened.",
       rows: [
         { label: "Cash in the bank account", value: "AED 180,000" },
         { label: "Of which is a client deposit for next quarter", value: "AED 105,000" },
-        { label: "Bills already owed to venues", value: "AED 40,000" },
+        { label: "Bills already owed to suppliers", value: "AED 40,000" },
       ],
     },
     visual: {
@@ -40,10 +40,10 @@ export const lessonsA: Lesson[] = [
     },
     exercise: {
       type: "choice",
-      prompt: "The company bank account balance went up by AED 105,000 because a client paid a deposit for a gala in three months. What is the honest description?",
+      prompt: "The company bank account balance went up by AED 105,000 because a customer paid a deposit for catering in three months. What is the honest description?",
       choices: [
         "The company has already earned AED 105,000 of profit.",
-        "The company has more cash, and it also has an obligation to deliver the gala or, depending on the contract, return the money. Profit is a separate question.",
+        "The company has more cash, and it also has an obligation to deliver the catering or, depending on the contract, return the money. Profit is a separate question.",
         "The deposit should be ignored until the bank statement is printed.",
       ],
       answer: 1,
@@ -88,18 +88,18 @@ export const lessonsA: Lesson[] = [
     terminology: [
       { term: "Gross profit", definition: "Revenue minus the direct cost of the goods or services sold." },
       { term: "Net profit", definition: "Gross profit minus the operating costs of the period." },
-      { term: "Direct cost", definition: "A cost that belongs to a particular job or product, such as the talent fee for that show." },
+      { term: "Direct cost", definition: "A cost that belongs to a particular job or product, such as the goods a trader sells, the ingredients in a restaurant dish, or the staff time on a client job." },
     ],
-    whyItMatters: "Pricing a Dubai production at 'a bit more than last time' without a gross profit target is how busy companies run out of cash. You can be fully booked and unprofitable.",
+    whyItMatters: "Pricing a job at a bit more than last time, without a gross profit target, is how busy companies run out of cash. You can be fully booked and unprofitable.",
     steps: [
       { title: "Write the selling price without VAT", detail: "If a client pays AED 105,000 including 5% VAT, the revenue is AED 100,000. The AED 5,000 is not yours." },
-      { title: "List the direct costs of that job", detail: "Venue, talent, production. Use the net amount if the VAT on those bills is recoverable." },
+      { title: "List the direct costs of that job", detail: "The goods, the ingredients, or the people on that job. Use the net amount if the VAT on those bills is recoverable." },
       { title: "Subtract, then look at overheads", detail: "What is left has to cover rent, salaries and your own time. If it does not, the job did not contribute." },
     ],
     scenario: {
       title: "One corporate dinner",
       place: "Dubai",
-      narrative: "Lumen & Co invoices a client AED 210,000 including 5% VAT for a dinner. The venue and production cost AED 126,000 including 5% VAT, and that VAT is recoverable. Ignore overheads for this single-job view.",
+      narrative: "A restaurant invoices a corporate booking AED 210,000 including 5% VAT for a dinner. Food and staffing cost AED 126,000 including 5% VAT, and that VAT is recoverable. Ignore overheads for this single-job view.",
       rows: [
         { label: "Revenue excluding VAT", value: "AED 200,000" },
         { label: "Direct cost excluding VAT", value: "AED 120,000" },
@@ -292,7 +292,7 @@ export const lessonsA: Lesson[] = [
         prompt: "A customer invoice issued on 30 December and paid on 4 January belongs, under accrual, to:",
         choices: ["January, because that is when the cash arrived", "December, because that is when it was earned", "Neither, until the VAT return"],
         answer: 1,
-        why: "Accrual follows earning, not the bank date. VAT may also be due based on the invoice or payment date. Those are related but not identical questions.",
+        why: "Accrual follows earning, not the date the cash arrived in the bank account. VAT may also be due based on the invoice or payment date. Those are related but not identical questions.",
       },
       {
         prompt: "Personal spending from the company is:",
@@ -391,15 +391,23 @@ export const lessonsA: Lesson[] = [
   {
     id: "m02-legal-forms",
     moduleId: "m02",
-    title: "LLCs, sole establishments, holdings and activities",
+    title: "LLCs, free zone entities, branches and activities",
     difficulty: "beginner",
-    minutes: 16,
+    minutes: 18,
     plainEnglish: [
-      "The legal form is the kind of person the law says you are. A limited liability company has shareholders and, generally, a separation between their personal wealth and the company's debts, subject to guarantees they sign. A sole establishment is closer to the owner. A free-zone limited liability company is still its own legal person, registered with the free zone. A holding company owns other companies. It is not a magic tax status.",
-      "The activity on the licence is what you are allowed to do: general trading, professional services, events, import and export. Selling outside that list is a licensing problem before it is an accounting problem. Accounting follows the contracts you actually sign. If you import, you will have customs documents. If you only provide services, you will not have stock, and you should not invent a cost-of-goods line to look like a trader.",
+      "The legal form is the kind of person the law says you are. A mainland limited liability company has shareholders and, generally, a separation between their personal wealth and the company's debts, subject to guarantees they sign. A sole establishment is closer to the owner. A holding company owns other companies. It is not a magic tax status.",
+      "An FZ-LLC is a limited liability company licensed by a free zone authority, not by the mainland department. Many zones allow one or more shareholders. The exact name a zone prints, including FZ-LLC, is to be verified. FZE and FZCO are older labels some zones used for one shareholder and for more than one. They are not a separate tax category. Whether a zone still uses them is to be verified. A branch of a UAE or foreign company is not a new legal person. The parent is responsible.",
+      "Mainland is the usual local-market route. A free zone licence does not by itself allow unrestricted mainland trading. A distributor, a branch or a permission, and any office or flexi-desk rule, are to be verified with that zone.",
+      "For corporate tax, a free zone entity is a taxable person and must register. A Qualifying Free Zone Person may pay 0% on qualifying income and 9% on other taxable income, only when the Corporate Tax Law and the later decisions are met. Ministerial Decision No. 229 of 2025 puts the de minimis test at non-qualifying revenue not over 5% of total revenue or AED 5,000,000, whichever is lower. Read the FTA Free Zone Persons guidance. Confirm it before you rely on 0%.",
+      "For VAT, a free zone is inside the UAE unless a Cabinet decision lists it as a designated zone and the conditions hold. Those rules are mainly about goods. Services are treated like the rest of the UAE. This course does not treat any named zone as designated. The list is to be verified. Tax records follow the laws that apply. Any extra zone audit rule is to be verified with the zone.",
+      "The activity on the licence is what you are allowed to do: general trading, professional services, a restaurant or café, a shop, real estate brokerage or leasing, or import and export. Selling outside that list is a licensing problem before it is an accounting problem. If you only provide services, you will not have stock, and you should not invent a cost-of-goods line to look like a trader.",
     ],
     terminology: [
       { term: "LLC", definition: "Limited liability company, the usual mainland company form for more than one owner, and often for one." },
+      { term: "FZ-LLC", definition: "A free zone limited liability company. The zone's exact name for it is to be verified." },
+      { term: "FZE", definition: "An older single-shareholder free zone label in some zones. Not a separate tax category. To be verified for the zone." },
+      { term: "FZCO", definition: "An older multiple-shareholder free zone label in some zones. Not a separate tax category. To be verified for the zone." },
+      { term: "Branch", definition: "An office of a parent company. Not a separate legal person." },
       { term: "Sole establishment", definition: "A business owned by one natural person, without a separate share capital in the same way as a company." },
       { term: "Activity", definition: "The licensed business the authority has approved." },
     ],
@@ -420,10 +428,17 @@ export const lessonsA: Lesson[] = [
       ],
     },
     visual: {
-      type: "flow",
-      title: "From licence to ledger",
-      caption: "The chart of accounts should be able to explain every licensed activity.",
-      steps: ["Legal form", "Licensed activities", "Bank account in that name", "Chart of accounts", "Tax registrations"],
+      type: "table",
+      title: "Mainland and free zone, side by side",
+      caption: "Classroom comparison. Cells marked to be verified are not a licence condition and not a tax figure.",
+      headers: ["Question", "Mainland", "Free zone"],
+      rows: [
+        ["Who licenses you", "The emirate's economic department", "The free zone authority"],
+        ["Who you can trade with", "The local market, within the licensed activities", "Unrestricted mainland trading is not automatic. A distributor, a branch or a permission is to be verified with the zone."],
+        ["VAT", "UAE VAT if you are a taxable person", "The same, unless the zone is designated and the goods rules apply. Whether a named zone is designated is to be verified."],
+        ["Corporate tax", "A taxable person. In this course, 0% up to AED 375,000 of taxable income and 9% above that, subject to the law.", "A taxable person that must register. A Qualifying Free Zone Person: 0% on qualifying income and 9% otherwise, if the conditions and the de minimis test hold."],
+        ["Audit and records", "The tax record rules that apply to that person", "The same tax record rules. Any extra zone audit rule is to be verified with the zone's own site."],
+      ],
     },
     exercise: {
       type: "choice",
@@ -450,13 +465,23 @@ export const lessonsA: Lesson[] = [
         answer: 1,
         why: "The licence, the contract and the invoice should tell the same story.",
       },
+      {
+        prompt: "An FZ-LLC is:",
+        choices: [
+          "Outside corporate tax because the licence is from a free zone",
+          "A taxable person that must register for corporate tax. A 0% rate needs the Qualifying Free Zone Person conditions",
+          "Automatically a designated zone for VAT",
+        ],
+        answer: 1,
+        why: "Free zone status is not a tax exemption. Qualifying income at 0% has conditions. Designated-zone VAT is a separate Cabinet list.",
+      },
     ],
     takeaways: [
-      "Each legal person has its own books.",
-      "Licensed activity drives the shape of the accounts.",
-      "Related companies charging each other create related-party records.",
+      "Each legal person has its own books. A branch is not a new person.",
+      "FZ-LLC, FZE and FZCO are licence labels, not a tax category.",
+      "Mainland trading rights, office rules and a zone's extra audit rule are to be verified.",
     ],
-    factIds: ["licence-authorities", "ct-transfer-pricing"],
+    factIds: ["licence-authorities", "ct-transfer-pricing", "ct-qfzp", "ct-de-minimis", "vat-free-zone-not-exempt", "vat-designated-zone-list"],
   },
   {
     id: "m02-opening-entries",
@@ -605,6 +630,12 @@ export const lessonsA: Lesson[] = [
         why: "Debited. Your bank account is an asset in your own books, and it went up. Share capital is credited.",
       },
       {
+        prompt: "The company pays AED 18,900 for office rent, including AED 900 of VAT, on a valid tax invoice. It is VAT-registered and the office is used for taxable supplies. The AED 900 is:",
+        choices: ["Extra rent that stays in the cost", "Input VAT the company may recover", "Output VAT it must keep"],
+        answer: 1,
+        why: "Registered, tax invoice, and use for taxable supplies. The AED 900 is input VAT. An unregistered business, or a cost used only for exempt supplies such as residential rent, could not recover it.",
+      },
+      {
         prompt: "In that same entry, share capital is:",
         choices: ["Debited", "Credited", "An expense"],
         answer: 1,
@@ -720,9 +751,9 @@ export const lessonsA: Lesson[] = [
       { title: "Reconcile the card like a bank account", detail: "Every swipe needs a receipt and an account." },
     ],
     scenario: {
-      title: "A talent invoice and a shareholder swipe",
+      title: "A shop invoice and a shareholder swipe",
       place: "Dubai",
-      narrative: "Lumen & Co invoices a client AED 52,500 including VAT. Later the founder uses the company card for AED 2,000 of personal shopping. The client then pays the invoice.",
+      narrative: "A retail shop invoices a customer AED 52,500 including VAT for goods. Later the founder uses the company card for AED 2,000 of personal shopping. The customer then pays the invoice.",
       rows: [
         { label: "Receivable when invoiced", value: "AED 52,500" },
         { label: "Revenue", value: "AED 50,000" },
@@ -862,7 +893,7 @@ export const lessonsA: Lesson[] = [
       { term: "Pro forma", definition: "A preview of the invoice, often for customs or advance payment. Not automatically your revenue entry." },
       { term: "LPO", definition: "Local purchase order. The customer's order document." },
     ],
-    whyItMatters: "Events and trading businesses both lose margin in the gap between the quote and the invoice. The document chain is how you notice the gap.",
+    whyItMatters: "Shops, restaurants and trading businesses all lose margin in the gap between the quote and the invoice. The document chain is how you notice the gap.",
     steps: [
       { title: "Quote the net price, the VAT and the gross", detail: "Say whether the figure is exclusive or inclusive. Do not make the customer do the 5% in their head." },
       { title: "Wait for an order or a signed quote", detail: "That is your authority to incur cost." },
@@ -945,10 +976,10 @@ export const lessonsA: Lesson[] = [
     scenario: {
       title: "A simplified case and a full case",
       place: "Dubai",
-      narrative: "A walk-in retail customer who is not VAT-registered buys AED 400 of goods. A simplified tax invoice can be considered. A VAT-registered corporate client books a AED 50,000 production. That needs a full tax invoice with their TRN.",
+      narrative: "A walk-in retail customer who is not VAT-registered buys AED 400 of goods. A simplified tax invoice can be considered. A VAT-registered clinic books a AED 50,000 service. That needs a full tax invoice with their TRN.",
       rows: [
         { label: "Retail sale", value: "Customer is not a registrant" },
-        { label: "Corporate production", value: "Full tax invoice" },
+        { label: "Clinic service", value: "Full tax invoice" },
         { label: "Simplified ceiling when the customer is registered", value: "AED 10,000 consideration" },
       ],
     },
@@ -1006,7 +1037,7 @@ export const lessonsA: Lesson[] = [
     difficulty: "intermediate",
     minutes: 18,
     plainEnglish: [
-      "After the order comes delivery. A delivery note says the goods left you. A goods received note, the GRN, says the buyer counted them in. For services and events, the equivalent is a completion sign-off or a run sheet the client accepts. Then the tax invoice. Then the receipt, or the credit on the bank statement. A statement of account lists what is still open. The bank statement is the external proof of cash. Contracts set the price, the deposit and the cancellation terms. An expense claim is how an employee gets reimbursed, and it needs receipts. Customs documents, the declaration and the duty assessment, support an import.",
+      "After the order comes delivery. A delivery note says the goods left you. A goods received note, the GRN, says the buyer counted them in. For a service, a fit-out, or a leasing handover, the equivalent is a completion sign-off the client accepts. Then the tax invoice. Then the receipt, or the credit on the bank statement. A statement of account lists what is still open. The bank statement is the external proof of cash. Contracts set the price, the deposit and the cancellation terms. An expense claim is how an employee gets reimbursed, and it needs receipts. Customs documents, the declaration and the duty assessment, support an import.",
       "The cycle is how you reconcile. Invoice without a delivery note is a question. Payment without an invoice is a question. A GRN without a supplier invoice is an accrual. None of these documents replace each other.",
     ],
     terminology: [
@@ -1022,9 +1053,9 @@ export const lessonsA: Lesson[] = [
       { title: "File customs papers with the import invoice", detail: "Duty and import VAT need the declaration, not just the supplier PDF." },
     ],
     scenario: {
-      title: "A shipment and a show",
+      title: "A shipment and a lease handover",
       place: "Ras Al Khaimah and Dubai",
-      narrative: "Creek & Dhow receives 200 units against a purchase order. The GRN says 190 arrived. The supplier invoice says 200. Lumen & Co, the same week, finishes a show. The client signs a completion note and the tax invoice follows. Both cases stop for the same reason if a document is missing.",
+      narrative: "A trader receives 200 units against a purchase order. The GRN says 190 arrived. The supplier invoice says 200. The same week, a brokerage finishes a leasing handover. The landlord signs a completion note and the tax invoice follows. Both cases stop for the same reason if a document is missing.",
       rows: [
         { label: "Ordered", value: "200 units" },
         { label: "Received", value: "190 units" },
