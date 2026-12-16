@@ -313,6 +313,7 @@ describe("levels, listen, stories and missions", () => {
     expect(GUIDE_CHARACTERS.find((character) => character.id === "male-kandura")?.description).toBe("White kandura");
     expect(picker).toContain("character.name");
     expect(picker).toContain("character.description");
+    expect(picker).not.toContain("{character.description}</span>");
     expect(picker).toContain("You'll learn with");
     expect(readFileSync("components/tutor/ChatBubble.tsx", "utf8")).toContain("Ask {guide.name}");
     expect(GUIDE_CHARACTERS.find((character) => character.id === "female-hijab")?.poses).toEqual(["present"]);
