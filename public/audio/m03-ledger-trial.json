@@ -2,7 +2,7 @@
   "model": "Kokoro-82M",
   "voice": "af_heart",
   "license": "Apache-2.0",
-  "hash": "6d1d6059",
+  "hash": "ad9c6446",
   "cards": [
     {
       "title": "In a minute",
@@ -32,7 +32,7 @@
     {
       "title": "Before you go",
       "start": 83.676,
-      "end": 93.212
+      "end": 108.316
     }
   ]
 }

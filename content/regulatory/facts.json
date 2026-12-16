@@ -277,13 +277,13 @@
   },
   {
     "id": "vat-return-boxes",
-    "title": "VAT return boxes used in the classroom simulator",
-    "statement": "The FTA VAT Returns User Guide of August 2021 describes box 1 as standard-rated supplies by emirate, box 2 as tourist refunds, box 3 as reverse-charge supplies, box 4 as zero-rated supplies, box 5 as exempt supplies, box 6 as goods imported through customs, box 7 as import adjustments, box 9 as standard-rated expenses, and box 10 as recoverable reverse-charge VAT. The net of due tax and recoverable tax is the amount to pay or the refund position. The live EmaraTax form is the authority if the screen has changed since that guide.",
+    "title": "VAT return lines used in the classroom",
+    "statement": "The FTA VAT Returns User Guide of 15 August 2021 describes each line of the VAT return in ordinary terms: standard-rated supplies by emirate, tourist refunds, reverse-charge supplies, zero-rated and exempt supplies, goods imported through customs and adjustments to those imports, standard-rated expenses, and recoverable reverse-charge VAT. The net of tax due and tax recoverable is the amount to pay or the refund position. The numbered lines are listed once in the VAT return lesson, under When you file your VAT return, and again in the glossary entry for VAT 201. The live EmaraTax form is the authority if the screen has changed since that guide.",
     "legalBasis": "FTA VAT Returns User Guide, August 2021",
     "sourceName": "Federal Tax Authority",
     "sourceUrl": "https://tax.gov.ae/DataFolder/Files/Pdf/VAT%20Returns%20User%20GuideEnglishV40%2015%2008%202021%20SEP2021.pdf",
     "effectiveDate": "2021-08-15",
-    "lastVerified": "2026-12-14",
+    "lastVerified": "2026-12-16",
     "scope": "Federal",
     "status": "sources-differ"
   },

@@ -46,10 +46,12 @@ export type LessonVisual =
   | { type: "equation"; title: string; caption: string; left: string; right: string }
   | { type: "bars"; title: string; caption: string; bars: { label: string; value: number }[] };
 
+export type ScenarioFact = { label: string; value: string };
+
 export type LessonExercise =
   | { type: "choice"; prompt: string; choices: string[]; answer: number; why: string }
-  | { type: "numeric"; prompt: string; answerAed: number; toleranceAed?: number; why: string; commonMistakes: { valueAed: number; hint: string }[] }
-  | { type: "journal"; prompt: string; lines: { account: string; side: "debit" | "credit"; amountAed: number }[]; why: string };
+  | { type: "numeric"; prompt: string; answerAed: number; toleranceAed?: number; why: string; commonMistakes: { valueAed: number; hint: string }[]; facts?: ScenarioFact[] }
+  | { type: "journal"; prompt: string; lines: { account: string; side: "debit" | "credit"; amountAed: number }[]; why: string; facts?: ScenarioFact[] };
 
 export interface Lesson {
   id: string;

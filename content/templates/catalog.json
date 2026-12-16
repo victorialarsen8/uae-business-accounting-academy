@@ -11,7 +11,7 @@
   {"id": "balance-sheet", "title": "Balance sheet", "format": "xlsx", "blurb": "Assets, liabilities and equity, with a tie-out line."},
   {"id": "cash-flow", "title": "Cash flow statement", "format": "xlsx", "blurb": "Operating, investing and financing columns."},
   {"id": "vat-register", "title": "VAT transaction register", "format": "xlsx", "blurb": "Sales and purchases with treatment and emirate."},
-  {"id": "vat-reconciliation", "title": "VAT reconciliation", "format": "xlsx", "blurb": "Ledger VAT against the return boxes."},
+  {"id": "vat-reconciliation", "title": "VAT reconciliation", "format": "xlsx", "blurb": "Ledger VAT against the lines of the return."},
   {"id": "ap-tracker", "title": "Accounts payable tracker", "format": "xlsx", "blurb": "Supplier, invoice, due date, paid."},
   {"id": "ar-tracker", "title": "Accounts receivable tracker", "format": "xlsx", "blurb": "Customer, invoice, due date, collected."},
   {"id": "management-report", "title": "Monthly management report", "format": "xlsx", "blurb": "Profit, cash, debtors and one decision."},

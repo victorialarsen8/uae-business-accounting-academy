@@ -12,6 +12,7 @@ import { FactList, VisualBlock } from "@/components/content/Blocks";
 import { DoneMark, doneCardStyle } from "@/components/completion/DoneMark";
 import { BankStatementNote, firstBankAccountParagraph } from "@/components/lesson/BankStatementNote";
 import { VatRecoveryNote } from "@/components/lesson/VatRecoveryNote";
+import { VatReturnFilingNote } from "@/components/lesson/VatReturnFilingNote";
 import { GuestPulse } from "@/components/guests/GuestPulse";
 import { ListenPlayer } from "@/components/listen/ListenPlayer";
 import { LessonSimulation } from "@/components/simulations/Sims";
@@ -222,6 +223,7 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       </section>
 
       <VisualBlock visual={lesson.visual} />
+      {lesson.id === "m07-return-boxes" ? <VatReturnFilingNote /> : null}
       </div>
 
       <div className={showStep(3)}>
@@ -354,6 +356,19 @@ function Exercise({ exercise, onCue }: { exercise: LessonExercise; onCue: (cue: 
   return (
     <section className="panel p-5">
       <h2 className="font-display text-3xl">Try it</h2>
+      {"facts" in exercise && exercise.facts?.length ? (
+        <div className="mt-3 rounded-2xl border border-line bg-bg p-3">
+          <p className="text-xs tracking-[0.14em] text-gold uppercase">Scenario</p>
+          <dl className="mt-2 grid gap-2 sm:grid-cols-2">
+            {exercise.facts.map((fact) => (
+              <div key={fact.label} className="rounded-xl bg-paper px-3 py-2">
+                <dt className="text-xs text-muted">{fact.label}</dt>
+                <dd className="font-medium">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : null}
       <p className="mt-2 leading-7">{exercise.prompt}</p>
       {exercise.type === "choice" ? (
         <div>
@@ -374,7 +389,7 @@ function Exercise({ exercise, onCue }: { exercise: LessonExercise; onCue: (cue: 
       {exercise.type === "numeric" ? (
         <div className="mt-3">
           <label className="block text-sm" htmlFor="try-it-amount">Your figure
-            <input id="try-it-amount" ref={amountRef} value={amount} onChange={(event) => setAmount(event.target.value)} inputMode="decimal" autoComplete="off" className="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2" placeholder="90,000" />
+            <input id="try-it-amount" ref={amountRef} value={amount} onChange={(event) => setAmount(event.target.value)} inputMode="decimal" autoComplete="off" className="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2" placeholder="Enter amount in AED" />
           </label>
           {numericPhase !== "correct" && numericPhase !== "answer" ? (
             <button type="button" className="mt-3 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0] disabled:opacity-40" disabled={!amount.trim()} onClick={() => {

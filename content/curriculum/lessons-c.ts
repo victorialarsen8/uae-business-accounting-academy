@@ -44,7 +44,12 @@ export const lessonsC: Lesson[] = [
     },
     exercise: {
       type: "numeric",
-      prompt: "Using the scenario, what is the inventory cost in dirhams if the import VAT is recoverable?",
+      prompt: "What is the inventory cost in dirhams if the import VAT is recoverable?",
+      facts: [
+        { label: "Goods, CIF", value: "AED 100,000" },
+        { label: "Duty at 5%", value: "AED 5,000" },
+        { label: "Import VAT (recoverable)", value: "AED 5,250" },
+      ],
       answerAed: 105000,
       why: "100,000 plus 5,000 duty. The 5,250 VAT is an asset, not stock.",
       commonMistakes: [

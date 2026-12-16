@@ -177,11 +177,11 @@ export const SCENARIOS: Scenario[] = [
         scene: "The return, the bank export, and a drawer of PDFs.",
         choices: [
           { id: "story", label: "A tidy summary you typed this morning, without the invoices", next: "bad", points: 0, consequence: "The summary is not the evidence." },
-          { id: "file", label: "The return, the tax invoices, the import papers, and the bank lines that match them", next: "good", points: 2, consequence: "Each box on the return can be walked back to a document." },
+          { id: "file", label: "The return, the tax invoices, the import papers, and the bank lines that match them", next: "good", points: 2, consequence: "Each line on the return can be walked back to a document." },
           { id: "delay", label: "Ask them to come back next quarter", next: "mid", points: 0, consequence: "The records were supposed to exist already." },
         ],
       },
-      good: { type: "end", title: "The return has a trail", debrief: "The best path is the documents behind the boxes: tax invoices with TRNs, import declarations, and the bank account lines. A fresh spreadsheet is a map, not the file.", best: true },
+      good: { type: "end", title: "The return has a trail", debrief: "The best path is the documents behind the return: tax invoices with TRNs, import declarations, and the bank account lines. A fresh spreadsheet is a map, not the file.", best: true },
       bad: { type: "end", title: "The story has no paper", debrief: "Hand over the records the return was built from. Do not substitute a narrative.", best: false },
       mid: { type: "end", title: "The file should already be there", debrief: "Delay does not create invoices. Gather the return, the tax invoices and the bank account lines, and say what is missing.", best: false },
     },

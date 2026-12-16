@@ -58,7 +58,7 @@ function columnsFor(id: string): string[] {
     "balance-sheet": ["Line", "AED", "Current or non-current"],
     "cash-flow": ["Line", "Operating", "Investing", "Financing"],
     "vat-register": ["Date", "Party", "TRN", "Emirate", "Treatment", "Net AED", "VAT AED"],
-    "vat-reconciliation": ["Box", "Ledger AED", "Return AED", "Difference"],
+    "vat-reconciliation": ["Line on the return", "Ledger AED", "Return AED", "Difference"],
     "ap-tracker": ["Supplier", "Invoice", "Date", "Due", "Net AED", "Paid?"],
     "ar-tracker": ["Customer", "Invoice", "Date", "Due", "Gross AED", "Collected?"],
     "management-report": ["Section", "Figure", "Comment"],

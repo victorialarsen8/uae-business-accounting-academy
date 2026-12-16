@@ -76,7 +76,7 @@ export function calculateVatReturn(input: VatReturnInput): VatReturnResult {
     const expected = Math.round(aedToFils(row.amountAed) * 0.05);
     const actual = aedToFils(row.vatAed);
     if (row.amountAed !== 0 && Math.abs(expected - actual) > 1) {
-      warnings.push(`${emirate.label} standard-rated VAT is not 5% of the net amount (nearest fil). Check the box.`);
+      warnings.push(`${emirate.label} standard-rated VAT is not 5% of the net amount (nearest fil). Check the amount.`);
     }
   }
 
@@ -91,7 +91,7 @@ export function calculateVatReturn(input: VatReturnInput): VatReturnResult {
     aedToFils(input.standardExpensesVatAed) + aedToFils(input.reverseChargeRecoverableVatAed);
 
   if (input.zeroRatedAed < 0 || input.exemptAed < 0) {
-    warnings.push("Zero-rated and exempt amounts are normally reported as positive supplies. Adjustments belong in the adjustment boxes.");
+    warnings.push("Zero-rated and exempt amounts are normally reported as positive supplies. Adjustments belong on the adjustment lines.");
   }
   if (input.reverseChargeRecoverableVatAed > input.reverseChargeVatAed + input.importsVatAed + input.importAdjustmentsVatAed) {
     warnings.push("Recoverable reverse-charge VAT is higher than the output VAT declared on reverse charge and imports. The 2021 guide says you cannot recover more than the VAT you declared on those supplies.");
