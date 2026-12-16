@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { GUIDE_CHARACTERS, guideById, guideIdOrDefault } from "@/lib/characters";
 
@@ -32,7 +31,19 @@ export function GuidePicker({ prompt = false }: { prompt?: boolean }) {
                 <span className="absolute top-2 right-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#fbf7f0] text-xs font-semibold text-[#6e1d2b]" aria-hidden="true">✓</span>
               ) : null}
               <span className="guide-picker-slot">
-                <Image src={character.thumbnail} alt={`${character.name}. ${character.description}`} width={192} height={160} unoptimized loading="lazy" className="guide-picker-figure" />
+                {/* Native img so the 192/384/576 srcset is kept. next/image drops it. */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={character.thumbnail}
+                  srcSet={`${character.thumbnail} 192w, ${character.thumbnail.replace("avatar.webp", "avatar@2x.webp")} 384w, ${character.thumbnail.replace("avatar.webp", "avatar@3x.webp")} 576w`}
+                  sizes="(max-width: 640px) 42vw, 168px"
+                  alt={`${character.name}. ${character.description}`}
+                  width={192}
+                  height={160}
+                  loading="lazy"
+                  decoding="async"
+                  className="guide-picker-figure"
+                />
               </span>
               <span className="text-sm font-medium leading-5">{character.name}</span>
             </button>
