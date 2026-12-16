@@ -13,7 +13,7 @@ export default function ScenariosPage() {
           <li key={scenario.id}>
             <Link className="panel block p-4" href={`/scenarios/${scenario.id}`}>
               <span className="text-xs text-gold">{difficultyLabel(scenario.difficulty)} · module {scenario.moduleId.slice(1)}</span>
-              <span className="mt-1 block text-lg">{scenario.title}</span>
+              <span className="mt-1 block text-lg">Start story · {scenario.title}</span>
             </Link>
           </li>
         ))}

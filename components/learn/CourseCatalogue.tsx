@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { CourseCta } from "@/components/actions/Actions";
 import { doneCardStyle, DoneMark } from "@/components/completion/DoneMark";
 import { lessons, lessonsInModule, modules } from "@/lib/content/index";
 import { isNextLesson } from "@/lib/guidance";
@@ -22,6 +23,7 @@ export function CourseCatalogue() {
       <p className="text-xs tracking-[0.18em] text-gold uppercase">Thirteen modules</p>
       <h1 className="font-display mt-2 text-5xl">Learn accounting</h1>
       <p className="mt-3 max-w-2xl leading-7 text-muted">Filter by level, or follow a path. A finished lesson, module or level picks up your completion colour and a tick.</p>
+      <div className="mt-5"><CourseCta /></div>
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Level filter">
         {FILTERS.map((item) => (
           <button key={item} type="button" aria-pressed={filter === item} className={`rounded-full border px-3 py-1 text-sm ${filter === item ? "border-[#6e1d2b] bg-[#6e1d2b] text-[#fbf7f0]" : "border-line"}`} onClick={() => setFilter(item)}>

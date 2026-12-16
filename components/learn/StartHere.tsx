@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { NextCue } from "@/components/guidance/NextCue";
+import { CourseCta, PathButton } from "@/components/actions/Actions";
+import { AUDIENCE_LINE } from "@/lib/brand";
 import { lessons, modules } from "@/lib/content/index";
 import { moduleMinutes } from "@/lib/learn/intro";
 import { PATHS } from "@/lib/paths";
@@ -18,15 +19,20 @@ export function StartHere({ compact = false }: { compact?: boolean }) {
         <p className="text-xs tracking-[0.18em] text-gold uppercase">Start here</p>
         <h1 className="font-display mt-2 text-5xl leading-none md:text-6xl">What you will learn, and where to begin</h1>
         <p className="mt-4 max-w-2xl leading-7 text-muted">
-          The academy teaches the books of a UAE company: the accounting equation, documents, the three statements, VAT at 5%, corporate tax at 0% up to AED 375,000 and 9% above, and the group questions that come after that. It is for business owners, founders, finance staff and students anywhere in the UAE. It is educational. It does not file anything with the FTA.
+          The academy teaches the books of a UAE company: the accounting equation, documents, the three statements, VAT at 5%, corporate tax at 0% up to AED 375,000 and 9% above, and the group questions that come after that. It is educational. It does not file anything with the FTA.
         </p>
+        <p className="mt-4 max-w-2xl leading-7">{AUDIENCE_LINE}</p>
+        <div className="mt-6">
+          <CourseCta />
+        </div>
       </header>
 
       {compact ? null : (
         <>
           <section className="panel p-5">
             <h2 className="font-display text-3xl">Who it is for</h2>
-            <p className="mt-2 leading-7">You own, found, or work in a company anywhere in the UAE, on the mainland or in a free zone, or you are studying the books before you do. You want to read the numbers, talk to a bookkeeper, and know which figures in this course are verified and which are still marked to be verified.</p>
+            <p className="mt-2 leading-7">{AUDIENCE_LINE}</p>
+            <p className="mt-2 leading-7">That includes the mainland and free zones. You want to read the numbers, talk to a bookkeeper, and know which figures in this course are verified and which are still marked to be verified.</p>
           </section>
           <section>
             <h2 className="font-display text-3xl">How the 13 modules are organised</h2>
@@ -64,9 +70,7 @@ export function StartHere({ compact = false }: { compact?: boolean }) {
                 <h3 className="font-display text-2xl">{path.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-6">{path.summary}</p>
                 <p className="mt-3 text-sm text-muted">Start with {start?.title}.</p>
-                <NextCue cueKey={path.id}>
-                  <Link href={pathStart(path.id)} className="mt-4 inline-block rounded-full bg-[#6e1d2b] px-4 py-2 text-center text-sm text-[#fbf7f0]">Start this path</Link>
-                </NextCue>
+                <PathButton pathId={path.id as "beginner" | "owner" | "advanced"} href={pathStart(path.id)}>Start this path</PathButton>
               </article>
             );
           })}

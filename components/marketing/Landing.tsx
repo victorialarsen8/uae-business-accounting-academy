@@ -6,6 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { modules } from "@/lib/content/index";
 import { PATHS } from "@/lib/paths";
+import { CourseCta } from "@/components/actions/Actions";
+import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_PURPOSE } from "@/lib/brand";
+import { courseAction } from "@/lib/learn/flow";
 import { recommendedLesson } from "@/lib/progress";
 
 const GROUPS = [
@@ -44,6 +47,7 @@ export function Landing() {
   const next = recommendedLesson(data);
   const returning = Boolean(user) || Object.keys(data.completedLessons).length > 0;
   const continueHref = next?.href ?? "/dashboard";
+  const action = courseAction(data);
 
   return (
     <div className="min-h-screen bg-bg text-ink">
@@ -64,12 +68,13 @@ export function Landing() {
             <p className="text-xs tracking-[0.22em] text-gold uppercase">UAE business accounting academy</p>
             <h1 className="font-display mt-3 text-5xl leading-none md:text-7xl">The Financial Founder</h1>
             <p className="font-display mt-4 text-3xl leading-tight md:text-4xl">Learn the books behind a UAE business.</p>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-muted">Accounting, VAT and corporate tax, taught interactively for business owners, founders, finance staff and students across the UAE. In dirhams. Educational, not a filing.</p>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-muted">{AUDIENCE_LINE}</p>
+            <p className="mt-3 text-sm text-muted">In dirhams. Educational, not a filing.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {returning ? (
                 <Link href={continueHref} className="rounded-full bg-[#6e1d2b] px-5 py-3 text-sm text-[#fbf7f0]">Continue where you left off</Link>
               ) : (
-                <Link href="/start" className="rounded-full bg-[#6e1d2b] px-5 py-3 text-sm text-[#fbf7f0]">Start learning</Link>
+                <CourseCta />
               )}
               <Link href={returning ? "/start" : "/sign-in"} className="rounded-full border border-line px-5 py-3 text-sm">{returning ? "Start learning" : "Sign in"}</Link>
             </div>
@@ -165,19 +170,26 @@ export function Landing() {
           </div>
         </Reveal>
 
+        <section id="about" className="mx-auto max-w-3xl px-5 py-12">
+          <h2 className="font-display text-4xl">About</h2>
+          <p className="mt-4 text-lg leading-8">{OWNER_ABOUT}</p>
+          <p className="mt-3 leading-7 text-muted">{OWNER_PURPOSE}</p>
+        </section>
+
         <section className="bg-[#6e1d2b] text-[#fbf7f0]">
           <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-6 px-5 py-14">
             <div>
               <h2 className="font-display text-4xl">Begin with one path.</h2>
               <p className="mt-2 max-w-lg text-sm leading-6 text-[#f3eee4]">Start here tells you which lesson to open first.</p>
             </div>
-            <Link href="/start" className="rounded-full bg-[#fbf7f0] px-5 py-3 text-sm text-[#6e1d2b]">Start learning</Link>
+            <Link href={action.href} className="rounded-full bg-[#fbf7f0] px-5 py-3 text-sm text-[#6e1d2b]">{action.label}</Link>
           </div>
         </section>
       </main>
 
       <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-xs leading-5 text-muted">
-        <p>Educational material for students across the UAE. Not tax, legal or audit advice.</p>
+        <p>{FOOTER_CREDIT}</p>
+        <p>Educational material. Not tax, legal or audit advice.</p>
         <Link href="/dashboard">Enter the academy</Link>
       </footer>
     </div>

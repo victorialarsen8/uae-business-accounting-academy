@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { primaryClass, secondaryClass } from "@/components/actions/Actions";
 import { ChoiceOption } from "@/components/choices/ChoiceOption";
+import { NextCue } from "@/components/guidance/NextCue";
 import { choiceOptionClass, choiceVisual } from "@/lib/choices";
 import { scoreMission, type Mission } from "@/content/missions";
 
@@ -114,8 +116,18 @@ export function MissionPlay({ mission }: { mission: Mission }) {
           <label className="mt-3 block text-sm">Recoverable input VAT
             <input className="mt-1 w-full rounded-xl border border-line bg-bg px-3 py-2" inputMode="decimal" value={inputAed} onChange={(event) => setInputAed(event.target.value)} />
           </label>
-          <button type="button" className="mt-4 rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]" onClick={finish}>Score this mission</button>
+          <NextCue cueKey="finish-mission"><button type="button" className={`${primaryClass} mt-4`} onClick={finish}>Finish</button></NextCue>
         </section>
+      ) : null}
+      {!result ? (
+        <div className="flex flex-wrap gap-2">
+          {step > 0 ? <button type="button" className={secondaryClass} onClick={() => setStep((current) => current - 1)}>Back</button> : null}
+          {step < 2 ? (
+            <NextCue cueKey={`mission-next-${step}`}>
+              <button type="button" className={primaryClass} onClick={() => setStep((current) => current + 1)}>Next</button>
+            </NextCue>
+          ) : null}
+        </div>
       ) : null}
       {result ? (
         <section className="panel p-5" aria-live="polite">

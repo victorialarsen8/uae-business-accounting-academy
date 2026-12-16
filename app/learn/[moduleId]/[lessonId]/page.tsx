@@ -10,5 +10,5 @@ export default async function LessonPage({ params }: { params: Promise<{ moduleI
   const { moduleId, lessonId } = await params;
   const lesson = getLesson(moduleId, lessonId);
   if (!lesson) notFound();
-  return <LessonView lesson={lesson} />;
+  return <LessonView key={lesson.id} lesson={lesson} />;
 }

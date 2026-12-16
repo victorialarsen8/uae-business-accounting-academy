@@ -1,4 +1,6 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
+import { AUDIENCE_LINE, FOOTER_CREDIT, OWNER_ABOUT, OWNER_LINE, OWNER_NAME } from "@/lib/brand";
+import { courseAction, lessonCanComplete, lessonStepLabel, moduleAction } from "@/lib/learn/flow";
 import { questionsLeft } from "@/lib/tutor/allowance";
 import { tutorPageContext } from "@/lib/tutor/page-context";
 import { isNextLesson } from "@/lib/guidance";
@@ -153,10 +155,51 @@ describe("levels, listen, stories and missions", () => {
     expect(navActive("/learn/m01", "/learn")).toBe(true);
     expect(navActive("/dashboard", "/")).toBe(false);
     expect(navActive("/", "/")).toBe(true);
-    const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8")) as { name: string; short_name: string };
+    const manifest = JSON.parse(readFileSync("public/manifest.webmanifest", "utf8")) as { name: string; short_name: string; author: string };
     expect(manifest.name).toBe("The Financial Founder");
     expect(manifest.short_name).toBe("Financial Founder");
-    expect(readFileSync("app/layout.tsx", "utf8")).toContain('title: "Financial Founder"');
+    expect(manifest.author).toBe(OWNER_NAME);
+    const layout = readFileSync("app/layout.tsx", "utf8");
+    expect(layout).toContain('title: "Financial Founder"');
+    expect(layout).toContain("authors: [{ name: OWNER_NAME }]");
+    expect(layout).toContain("creator: OWNER_NAME");
+  });
+
+  it("uses Victoria's audience line and names her as the owner", () => {
+    expect(AUDIENCE_LINE).toBe("Built for founders, business owners and anyone who wants to master their numbers, from first bookkeeping entries to VAT and corporate tax in the UAE.");
+    expect(OWNER_LINE).toBe("Academy owner: Victoria Larsen");
+    expect(OWNER_ABOUT).toBe("The Financial Founder is owned by Victoria Larsen.");
+    expect(FOOTER_CREDIT).toBe("© 2026 The Financial Founder · Academy owner: Victoria Larsen");
+    for (const file of ["components/dashboard/Dashboard.tsx", "components/marketing/Landing.tsx", "components/learn/StartHere.tsx"]) {
+      const source = readFileSync(file, "utf8");
+      expect(source).toContain("AUDIENCE_LINE");
+      expect(source).not.toContain("directors of operating companies");
+      expect(source).not.toContain("Built for Victoria Larsen");
+    }
+    expect(readFileSync("components/marketing/Landing.tsx", "utf8")).toContain("FOOTER_CREDIT");
+    expect(readFileSync("components/marketing/Landing.tsx", "utf8")).toContain("OWNER_ABOUT");
+    expect(readFileSync("components/shell/AppShell.tsx", "utf8")).toContain("OWNER_LINE");
+  });
+
+  it("starts, continues and completes through one set of actions", () => {
+    const fresh = emptyAcademyData();
+    const beginner = PATHS.find((path) => path.id === "beginner");
+    expect(beginner).toBeTruthy();
+    expect(courseAction(fresh)).toEqual({ label: "Start course", href: `/learn/${lessons.find((lesson) => lesson.id === beginner?.lessonIds[0])?.moduleId}/${beginner?.lessonIds[0]}`, tone: "primary" });
+    const started = { ...fresh, pathId: "advanced" as const, completedLessons: { [PATHS.find((path) => path.id === "advanced")!.lessonIds[0]]: "2026-12-16" } };
+    expect(courseAction(started).label.startsWith("Continue · ")).toBe(true);
+    expect(moduleAction(fresh, "m01").label).toBe("Start module");
+    const moduleLessons = lessons.filter((lesson) => lesson.moduleId === "m01");
+    const doneModule = { ...fresh, completedLessons: Object.fromEntries(moduleLessons.map((lesson) => [lesson.id, "2026-12-16"])) };
+    expect(moduleAction(doneModule, "m01")).toMatchObject({ label: "Review module", tone: "review" });
+    expect(lessonCanComplete(0, false)).toBe(true);
+    expect(lessonCanComplete(3, false)).toBe(false);
+    expect(lessonCanComplete(3, true)).toBe(true);
+    expect(lessonStepLabel(1)).toBe("Step 2 of 5");
+    const lessonView = readFileSync("components/lesson/LessonView.tsx", "utf8");
+    expect(lessonView).toContain("Start lesson");
+    expect(lessonView).toContain("Complete lesson");
+    expect(lessonView).toContain("Next lesson");
   });
 
   it("points at the next lesson and keeps the gold cue finite", () => {

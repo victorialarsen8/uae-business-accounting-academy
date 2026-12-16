@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
 import { searchAcademy } from "@/lib/search";
+import { OWNER_LINE } from "@/lib/brand";
 import { isLandingPath } from "@/lib/routes";
 import { NAV, navActive } from "@/components/shell/nav";
 import { ChatBubble } from "@/components/tutor/ChatBubble";
@@ -68,6 +69,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             })}
           </nav>
           <p className="mt-4 text-xs leading-5 text-muted">Educational material. Not tax, legal or audit advice. Certificates are not accredited.</p>
+          <p className="mt-2 text-xs text-muted">{OWNER_LINE}</p>
         </div>
       </aside>
       <div className="min-w-0">
@@ -88,7 +90,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
         <main className="px-4 py-6 md:px-8 md:py-8">{children}</main>
         <footer className="px-4 pb-8 text-xs leading-5 text-muted md:px-8">
-          Verified against official sources on 14 December 2026, with later cards dated on the card. Figures live in the regulatory files. Progress stays in this browser until you sign in, then it follows the account. For students across the UAE.
+          Verified against official sources on 14 December 2026, with later cards dated on the card. Figures live in the regulatory files. Progress stays in this browser until you sign in, then it follows the account. {OWNER_LINE}
         </footer>
       </div>
       <ChatBubble />

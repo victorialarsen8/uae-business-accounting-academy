@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useAcademy } from "@/components/academy/AcademyProvider";
+import { primaryClass, secondaryClass } from "@/components/actions/Actions";
 import { ChoiceOption } from "@/components/choices/ChoiceOption";
 import { NextCue } from "@/components/guidance/NextCue";
 import { FactList, VisualBlock } from "@/components/content/Blocks";
@@ -11,6 +12,7 @@ import { ListenPlayer } from "@/components/listen/ListenPlayer";
 import { LessonSimulation } from "@/components/simulations/Sims";
 import { scenarioForModule } from "@/content/scenarios";
 import { factsForLesson, getModule, nextLesson } from "@/lib/content/index";
+import { LESSON_STEP_COUNT, lessonCanComplete, lessonStepLabel } from "@/lib/learn/flow";
 import { lessonObjectives, whyLine } from "@/lib/learn/intro";
 import { difficultyLabel } from "@/lib/paths";
 import { lessonDone } from "@/lib/progress";
@@ -19,29 +21,44 @@ import type { Lesson, LessonExercise, QuizQuestion } from "@/lib/content/types";
 export function LessonView({ lesson }: { lesson: Lesson }) {
   const course = getModule(lesson.moduleId);
   const { data, update } = useAcademy();
+  const recorded = Boolean(data.completedLessons[lesson.id]);
   const finished = lessonDone(data, lesson.id);
-  const wasFinished = useRef(finished);
+  const wasFinished = useRef(recorded);
   const [justDone, setJustDone] = useState(false);
+  const [begun, setBegun] = useState(recorded);
+  const [step, setStep] = useState(0);
+  const [quizAnswered, setQuizAnswered] = useState(Boolean(data.quizResults[lesson.id]));
+  const canComplete = lessonCanComplete(lesson.quiz.length, quizAnswered);
   useEffect(() => {
-    if (!wasFinished.current && finished) {
+    if (!wasFinished.current && recorded) {
       setJustDone(true);
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       document.getElementById("next-lesson")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     }
-    wasFinished.current = finished;
-  }, [finished]);
+    wasFinished.current = recorded;
+  }, [recorded]);
+  function completeLesson() {
+    if (!canComplete) return;
+    update((current) => ({
+      ...current,
+      completedLessons: { ...current.completedLessons, [lesson.id]: current.completedLessons[lesson.id] ?? new Date().toISOString() },
+    }));
+  }
+  function showStep(index: number) {
+    return begun && step === index ? "space-y-8" : "hidden";
+  }
   const story = scenarioForModule(lesson.moduleId);
   const bookmarked = data.bookmarks.includes(lesson.id);
   const note = data.notes[lesson.id] ?? "";
   const following = nextLesson(lesson);
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8">
+    <article className="mx-auto max-w-3xl space-y-8 pb-28 md:pb-0">
       <header className={`rounded-3xl p-1 ${justDone ? "just-done" : ""}`} style={doneCardStyle(finished, data.completionColor)}>
         <p className="text-xs tracking-[0.18em] text-gold uppercase">{course ? `Module ${course.number}` : "Lesson"} · {lesson.minutes} min</p>
         <div className="mt-2 flex flex-wrap items-center gap-2">
           <span className="rounded-full border border-line px-2 py-0.5 text-xs">{difficultyLabel(lesson.difficulty)}</span>
-          {finished ? <DoneMark color={data.completionColor} /> : null}
+          {recorded || finished ? <DoneMark color={data.completionColor} /> : null}
         </div>
         <h1 className="font-display mt-2 text-4xl md:text-5xl">{lesson.title}</h1>
         <section className="mt-4 rounded-2xl border border-line bg-bg p-4">
@@ -68,6 +85,15 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         </div>
       </header>
 
+      {!begun ? (
+        <NextCue cueKey={`start-${lesson.id}`}>
+          <button type="button" className={primaryClass} onClick={() => setBegun(true)}>Start lesson</button>
+        </NextCue>
+      ) : (
+        <p id="lesson-step" className="text-xs tracking-[0.16em] text-gold uppercase">{lessonStepLabel(step, LESSON_STEP_COUNT)}</p>
+      )}
+
+      <div className={showStep(0)}>
       <ListenPlayer key={lesson.id} lesson={lesson} />
       <LessonSimulation lessonId={lesson.id} />
       {story ? <p className="text-sm"><Link className="text-gold" href={`/scenarios/${story.id}`}>What would you do? {story.title}</Link></p> : null}
@@ -76,7 +102,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         <h2 className="font-display text-3xl">In plain English</h2>
         {lesson.plainEnglish.map((paragraph) => <p key={paragraph.slice(0, 40)} className="leading-7">{paragraph}</p>)}
       </section>
+      </div>
 
+      <div className={showStep(1)}>
       <section>
         <h2 className="font-display text-3xl">The words</h2>
         <dl className="mt-3 space-y-3">
@@ -93,7 +121,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
         <h2 className="font-display text-3xl">Why it matters</h2>
         <p className="mt-2 leading-7">{lesson.whyItMatters}</p>
       </section>
+      </div>
 
+      <div className={showStep(2)}>
       <section>
         <h2 className="font-display text-3xl">Do it in order</h2>
         <ol className="mt-3 space-y-3">
@@ -122,6 +152,9 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
       </section>
 
       <VisualBlock visual={lesson.visual} />
+      </div>
+
+      <div className={showStep(3)}>
       <Exercise exercise={lesson.exercise} />
 
       <section>
@@ -135,8 +168,10 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           ))}
         </ul>
       </section>
+      </div>
 
-      <Quiz lessonId={lesson.id} questions={lesson.quiz} />
+      <div className={showStep(4)}>
+      <Quiz lessonId={lesson.id} questions={lesson.quiz} onAnswered={() => setQuizAnswered(true)} />
 
       <section>
         <h2 className="font-display text-3xl">Take with you</h2>
@@ -161,13 +196,37 @@ export function LessonView({ lesson }: { lesson: Lesson }) {
           placeholder="What will you ask your accountant?"
         />
       </section>
+      </div>
 
-      {following ? (
-        <NextCue cueKey={following.id}>
-          <Link id="next-lesson" href={`/learn/${following.moduleId}/${following.id}`} className="inline-block rounded-full bg-[#6e1d2b] px-4 py-2 text-sm text-[#fbf7f0]">
-            Next: {following.title}
-          </Link>
-        </NextCue>
+      {begun ? (
+        <div className="fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center gap-2 border-t border-line bg-paper px-4 py-3 md:static md:border-0 md:bg-transparent md:px-0">
+          {step > 0 ? <button type="button" className={secondaryClass} onClick={() => setStep((current) => current - 1)}>Back</button> : null}
+          {step < LESSON_STEP_COUNT - 1 ? (
+            <NextCue cueKey={`next-${lesson.id}-${step}`}>
+              <button type="button" className={primaryClass} onClick={() => setStep((current) => current + 1)}>Next</button>
+            </NextCue>
+          ) : recorded ? (
+            <>
+              {following ? (
+                <NextCue cueKey={following.id}>
+                  <Link id="next-lesson" href={`/learn/${following.moduleId}/${following.id}`} className={primaryClass}>Next lesson</Link>
+                </NextCue>
+              ) : null}
+              <Link href={`/learn/${lesson.moduleId}`} className={secondaryClass}>Back to module</Link>
+            </>
+          ) : (
+            <>
+              {canComplete ? (
+                <NextCue cueKey={`complete-${lesson.id}`}>
+                  <button type="button" className={primaryClass} onClick={completeLesson}>Complete lesson</button>
+                </NextCue>
+              ) : (
+                <button type="button" className={primaryClass} disabled>Complete lesson</button>
+              )}
+              {!canComplete ? <p className="w-full text-xs text-muted">Answer the quiz, then complete the lesson.</p> : null}
+            </>
+          )}
+        </div>
       ) : null}
       <ScrollCue />
     </article>
@@ -251,7 +310,7 @@ function Exercise({ exercise }: { exercise: LessonExercise }) {
   );
 }
 
-function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuestion[] }) {
+function Quiz({ lessonId, questions, onAnswered }: { lessonId: string; questions: QuizQuestion[]; onAnswered: () => void }) {
   const { update } = useAcademy();
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -277,8 +336,8 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
       update((current) => ({
         ...current,
         quizResults: { ...current.quizResults, [lessonId]: { score, total: questions.length, at: new Date().toISOString() } },
-        completedLessons: { ...current.completedLessons, [lessonId]: new Date().toISOString() },
       }));
+      onAnswered();
       setDone(true);
       return;
     }
@@ -291,7 +350,7 @@ function Quiz({ lessonId, questions }: { lessonId: string; questions: QuizQuesti
     return (
       <section className="panel p-5">
         <h2 className="font-display text-3xl">Quiz saved</h2>
-        <p className="mt-2">You scored {score} out of {questions.length}. The lesson is marked complete on this device.</p>
+        <p className="mt-2">You scored {score} out of {questions.length}. You can complete the lesson now.</p>
       </section>
     );
   }

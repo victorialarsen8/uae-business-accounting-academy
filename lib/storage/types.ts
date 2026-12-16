@@ -45,6 +45,7 @@ export interface AcademyData {
   notebook: string;
   missions: Record<string, MissionSave>;
   scenarios: Record<string, ScenarioSave>;
+  pathId?: "beginner" | "owner" | "advanced";
 }
 
 export const STORAGE_KEY = "uaa.v1";
